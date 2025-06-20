@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" version="27.1.6">
   <diagram name="Pagina-1" id="ZiIr8Vj-V1qC4vO0i04v">
-    <mxGraphModel dx="26" dy="719" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="none" math="0" shadow="0">
+    <mxGraphModel dx="-217" dy="146" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -700,6 +700,15 @@
         </mxCell>
         <mxCell id="Vj0507n9mAoSBHBSIf6t-46" value="(0, 1)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;labelBackgroundColor=none;fontColor=#1A1A1A;" parent="1" vertex="1">
           <mxGeometry x="1821" y="1749" width="47" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="OQgSwjbCFCFl9TsTv1tT-3" value="" style="startArrow=oval;startFill=0;endArrow=none;html=1;rounded=0;strokeColor=#736CA8;curved=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;labelBackgroundColor=none;fontColor=default;" edge="1" parent="1" target="VUU7LEJLMwGjTE59Jv3k-58">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1774" y="1192" as="sourcePoint" />
+            <mxPoint x="1591" y="1225" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="OQgSwjbCFCFl9TsTv1tT-4" value="data_ordine" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1786" y="1175" width="60" height="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

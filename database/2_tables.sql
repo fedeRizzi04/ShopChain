@@ -1,5 +1,4 @@
-
-
+set search_path to progetto_negozi;
 
 create table giorno(
     giorno integer primary key,
@@ -7,8 +6,8 @@ create table giorno(
 );
 
 create table cliente(
-    id uuid primary key default get_random_uuid(),
-    CF char(16) unique not null, 
+    id uuid primary key default gen_random_uuid(),
+    CF char(16) unique, 
     nome varchar(30) not null,
     cognome varchar(30) not null, 
     via_civico varchar(100) not null, 
@@ -16,25 +15,28 @@ create table cliente(
 ); 
 
 create table utente(
-    username varchar(32) primary key,
+    id uuid primary key default gen_random_uuid(),
+    username varchar(32) not null unique,
     password text not null, 
     disabilitato boolean not null default false,
-    cliente uuid references cliente(id) on update cascade on delete cascade
+    cliente uuid unique references cliente(id) on update cascade on delete cascade
 );
 
 
 create table negozio(
-    codice uuid primary key default get_random_uuid(),
+    codice char(6) primary key,
     via_civico varchar(100) not null,
     citta varchar(30) not null, 
     attivo boolean not null default true
+    check (codice ~ '^N[0-9]{4}[A-Z]')
 );
 
 create table orario(
-    negozio uuid references negozio(codice) on update cascade on delete cascade,
+    negozio char(6) references negozio(codice) on update cascade on delete cascade,
     giorno integer references giorno(giorno), 
     apertura time(0) not null,
     chiusura time(0) not null,
+    primary key(negozio, giorno),
     check(chiusura > apertura) 
 );
 
@@ -43,14 +45,16 @@ create table tessera(
     cliente uuid primary key references cliente(id) on update cascade,
     data_richiesta date not null, 
     punti integer not null, 
-    negozio uuid not null references negozio(codice) on update cascade,
+    negozio char(6) not null references negozio(codice) on update cascade,
     check (punti >= 0) 
 ); 
 
+-- generated ... funziona solo da PostreSQL 10 in poi, se no si deve usare serial con una sequenza che parte da 1000
 create table ordine(
-    codice uuid primary key default get_random_uuid(), 
+    codice int generated always as identity (start with 1000) primary key, 
     citta varchar(30) not null, 
     via_civico varchar(100) not null, 
+    data_ordine date not null, 
     data_consegna date not null, 
     sconto integer not null, 
     cliente uuid not null references cliente(id) on update cascade,
@@ -59,21 +63,22 @@ create table ordine(
 
 
 create table prodotto(
-    codice uuid primary key default get_random_uuid(),
+    codice char(6) primary key,
     nome varchar(30) not null, 
     descrizione text not null, 
-    immagine varchar(30)
+    immagine varchar(30), 
+    check(codice ~ '^P[A-Z0-9]{5}')
 ); 
 
 create table fornitore(
-    PIVA char(11) primary key, -- pensare se mettere UUID
+    PIVA char(11) primary key, 
     citta varchar(30) not null, 
     via_civico varchar(100) not null 
 );
 
 create table fornisce(
-    prodotto uuid references prodotto(codice) on update cascade, 
-    fornitore char(11) references fornitore(PIVA) on update cascade on delete cascade, -- se hai messo uuid fornitore cambiare
+    prodotto char(6) references prodotto(codice) on update cascade, 
+    fornitore char(11) references fornitore(PIVA) on update cascade on delete cascade, 
     prezzo numeric(8, 2) not null,
     pezzi integer not null,
     check(prezzo >= 0), 
@@ -82,9 +87,9 @@ create table fornisce(
 );
 
 create table fattura(
-    negozio uuid references negozio(codice) on update cascade, 
-    fornitore char(11) references fornitore(PIVA) on update cascade, --anche qua
-    prodotto uuid references prodotto(codice) on update cascade, 
+    negozio char(6) references negozio(codice) on update cascade, 
+    fornitore char(11) references fornitore(PIVA) on update cascade, 
+    prodotto char(6) references prodotto(codice) on update cascade, 
     dataora timestamp, 
     pezzi integer not null, 
     totale numeric(10, 2) not null, 
@@ -94,8 +99,8 @@ create table fattura(
 ); 
 
 create table inventario(
-    prodotto uuid references prodotto(codice) on update cascade, 
-    negozio uuid references negozio(codice) on update cascade, 
+    prodotto char(6) references prodotto(codice) on update cascade, 
+    negozio char(6) references negozio(codice) on update cascade, 
     prezzo numeric(8, 2) not null, 
     pezzi integer not null, 
     primary key(prodotto, negozio), 
@@ -106,8 +111,8 @@ create table inventario(
 
 create table carrello(
     cliente uuid references cliente(id) on update cascade on delete cascade, 
-    negozio uuid references negozio(codice) on update cascade on delete cascade, 
-    prodotto uuid references prodotto(codice) on update cascade on delete cascade, 
+    negozio char(6) references negozio(codice) on update cascade on delete cascade, 
+    prodotto char(6) references prodotto(codice) on update cascade on delete cascade, 
     pezzi integer not null, 
     primary key (cliente, negozio, prodotto), 
     check(pezzi > 0)
@@ -116,9 +121,9 @@ create table carrello(
 
 create table dettaglio(
 
-    ordine uuid references ordine(codice) on update cascade,
-    negozio uuid references negozio(codice) on update cascade, 
-    prodotto uuid references prodotto(codice) on update cascade, 
+    ordine int references ordine(codice) on update cascade,
+    negozio char(6) references negozio(codice) on update cascade, 
+    prodotto char(6) references prodotto(codice) on update cascade, 
     prezzoUnitario numeric(8, 2) not null, 
     pezzi integer not null,
     primary key (ordine, negozio, prodotto),
