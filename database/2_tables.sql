@@ -76,7 +76,7 @@ create table fornitore(
     via_civico varchar(100) not null 
 );
 
-create table fornisce(
+create table magazzino(
     prodotto char(6) references prodotto(codice) on update cascade, 
     fornitore char(11) references fornitore(PIVA) on update cascade on delete cascade, 
     prezzo numeric(8, 2) not null,
