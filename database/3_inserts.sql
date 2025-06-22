@@ -33,7 +33,7 @@ SELECT id, '2024-03-15', 50, 'N0002B' FROM cliente WHERE CF = 'BNCLRA92T41A662Z'
 
 -- Ordini
 INSERT INTO ordine (citta, via_civico, data_ordine, data_consegna, sconto, cliente)
-SELECT 'Milano', 'Via Milano 100', '2025-06-01', '2025-06-03', 15, id FROM cliente WHERE CF = 'RSSMRA85M01H501Z';
+SELECT 'Milano', 'Via Milano 100', '2025-06-01', '2025-06-03', 0, id FROM cliente WHERE CF = 'RSSMRA85M01H501Z';
 
 -- Prodotti
 INSERT INTO prodotto (codice, nome, descrizione, immagine)

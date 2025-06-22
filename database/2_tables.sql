@@ -59,7 +59,7 @@ create table ordine(
     data_consegna date not null, 
     sconto integer not null, 
     cliente uuid not null references cliente(id) on update cascade,
-    check (sconto in (5, 15, 30)) -- percentuale 
+    check (sconto in (0, 5, 15, 30)) -- percentuale 
 ); 
 
 
