@@ -111,3 +111,39 @@ before insert on ordine
 for each row execute procedure inserimento_sconto_ordine_function(); 
 
 -- decidere se metterlo anche in update per aggiornare i punti. 
+
+
+
+-- Aggiornamento disponibilità prodotti dei fornitori: quando si inserisce una fattura verso un fornitore per un dato prodotto,
+-- controllo che il fornitore abbia quel prodotto e lo abbia in quantità sufficienti. A questo punto se è tutto corretto allora
+-- faccio l'update delle disponibilità. 
+
+
+create or replace function aggiornamento_magazzino_fornitori_function() returns trigger as
+$$
+declare
+    pezziDisponibili magazzino.pezzi%TYPE;
+begin 
+
+    select pezzi into pezziDisponibili
+    from magazzino
+    where prodotto = new.prodotto and fornitore = new.fornitore;
+
+    if found then
+        if pezziDisponibili < new.pezzi then
+            raise info 'Il fornitore selezionato non ha abbastanza pezzi del prodotto scelto';
+            return null;
+        end if;
+        update magazzino set pezzi = pezzi - new.pezzi where fornitore = new.fornitore and prodotto = new.prodotto;
+    else
+        raise info 'Il fornitore selezionato non dispone al momento del prodotto scelto';
+        return null;
+    end if;
+
+    return new;
+end;
+$$ language 'plpgsql'; 
+
+create trigger aggiornamento_magazzino_fornitori_trigger
+before insert on fattura
+for each row execute procedure aggiornamento_magazzino_fornitori_function(); 
