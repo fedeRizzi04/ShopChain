@@ -27,7 +27,8 @@ create table negozio(
     codice char(6) primary key,
     via_civico varchar(100) not null,
     citta varchar(30) not null, 
-    attivo boolean not null default true
+    attivo boolean not null default true,
+    responsabile varchar(50) not null,
     check (codice ~ '^N[0-9]{4}[A-Z]')
 );
 
