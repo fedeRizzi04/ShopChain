@@ -229,3 +229,38 @@ create trigger refresh_azioni_tessera_trigger
 after insert or update or delete on tessera 
 for each row execute procedure refresh_azioni_tessera_function();
 
+
+
+-- Quando si inserisce un record in dettaglio, bisogna controllare che il negozio abbia il prodotto nella quantità necessaria. 
+-- Nel caso bisogna poi diminuire l'inventario. 
+
+
+create or replace function aggiornamento_inventario_function() returns trigger as
+$$
+declare 
+    pezziDisponibili inventario.pezzi%TYPE;
+begin
+
+    select pezzi into pezziDisponibili
+    from inventario
+    where prodotto = new.prodotto and negozio = new.negozio;
+
+    if found then
+        if pezziDisponibili >= new.pezzi then 
+            update inventario set pezzi = pezzi - new.pezzi where negozio = new.negozio and prodotto = new.prodotto;
+        else
+            raise info 'Impossibile completare questo inserimento: il negozio non ha un numero di pezzi sufficiente del prodotto'; 
+            return null;
+        end if;
+    else    
+        raise info 'Impossibile completare questo inserimento: il negozio non ha il prodotto nel suo inventario in questo momento';
+        return null;
+    end if;
+
+    return new; 
+end;
+$$ language 'plpgsql'; 
+
+create trigger aggiornamento_inventario_trigger 
+before insert on dettaglio
+for each row execute procedure aggiornamento_inventario_function(); 
