@@ -147,3 +147,7 @@ $$ language 'plpgsql';
 create trigger aggiornamento_magazzino_fornitori_trigger
 before insert on fattura
 for each row execute procedure aggiornamento_magazzino_fornitori_function(); 
+
+
+
+
