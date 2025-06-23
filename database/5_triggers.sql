@@ -149,5 +149,83 @@ before insert on fattura
 for each row execute procedure aggiornamento_magazzino_fornitori_function(); 
 
 
+-- Mantenimento tessere emesse da negozi chiusi: quando viene chiuso un negozio viene fatta una soft delete. 
+-- Occorre implementare un trigger che ad ogni cancellazione di un negozio, setta a false l'attributo attivo e abortisce
+-- la delete. 
 
+create or replace function soft_delete_negozio_function() returns trigger as 
+$$
+begin
+
+    if old.attivo = true then
+        update negozio set attivo = false where codice = old.codice;
+    end if;
+    return null; 
+end;
+$$ language 'plpgsql'; 
+
+create trigger soft_delete_negozio_trigger 
+before delete on negozio
+for each row execute procedure soft_delete_negozio_function();
+
+-- Ad ogni update della tabella negozio in cui l'attributo attivo cambia di valore, bisogna fare un refresh della vista
+-- materializzata che salva le tessere emesse da negozi chiusi.
+
+create or replace function refresh_aggiornamento_negozio_function() returns trigger as
+$$
+begin
+    if old.attivo <> new.attivo then
+        refresh materialized view tessere_negozi_chiusi;
+    end if;
+    return new;
+
+end;
+$$ language 'plpgsql';
+
+
+create trigger refresh_aggiornamento_negozio_trigger
+after update on negozio
+for each row execute procedure refresh_aggiornamento_negozio_function(); 
+
+
+
+
+-- se sta venendo inserita una tessera bisogna controllare se essa è associata ad un negozio chiuso. Lo stesso se sta venendo
+--- eliminata e lo stesso se sta venendo aggiornata. In questi casi bisogna fare il refresh della view materializzata che contiene
+-- le tessere emesse da negozi chiusi
+
+create or replace function refresh_azioni_tessera_function() returns trigger as
+$$
+declare 
+    attivoYN negozio.attivo%TYPE; 
+begin
+
+    if TG_OP = 'INSERT' then
+        select n.attivo into attivoYN
+        from tessera t inner join negozio n on t.negozio = n.codice
+        where n.codice = new.negozio; 
+    elsif TG_OP = 'DELETE' then
+        select n.attivo into attivoYN
+        from tessera t inner join negozio n on t.negozio = n.codice
+        where n.codice = old.negozio;
+    else -- update
+
+        if new.negozio = old.negozio then
+            return null;
+        else
+            attivoYN := false; -- se passo da un negozio attivo ad uno non attivo o viceversa, devo aggiornare la matview
+        end if;
+    end if;
+
+    if attivoYM = false then
+        refresh materialized view tessere_negozi_chiusi;
+    end if;
+    return null; 
+end;
+$$ language = 'plpgsql'; 
+
+
+create trigger refresh_azioni_tessera_trigger
+after insert or update or delete on tessera 
+for each row execute procedure refresh_azioni_tessera_function();
 
