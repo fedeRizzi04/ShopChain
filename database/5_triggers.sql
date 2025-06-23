@@ -201,13 +201,13 @@ declare
 begin
 
     if TG_OP = 'INSERT' then
-        select n.attivo into attivoYN
-        from tessera t inner join negozio n on t.negozio = n.codice
-        where n.codice = new.negozio; 
+        select attivo into attivoYN
+        from negozio
+        where codice = new.negozio;
     elsif TG_OP = 'DELETE' then
-        select n.attivo into attivoYN
-        from tessera t inner join negozio n on t.negozio = n.codice
-        where n.codice = old.negozio;
+        select attivo into attivoYN
+        from negozio
+        where codice = old.negozio;
     else -- update
 
         if new.negozio = old.negozio then
@@ -217,12 +217,12 @@ begin
         end if;
     end if;
 
-    if attivoYM = false then
+    if not attivoYN then
         refresh materialized view tessere_negozi_chiusi;
     end if;
     return null; 
 end;
-$$ language = 'plpgsql'; 
+$$ language 'plpgsql'; 
 
 
 create trigger refresh_azioni_tessera_trigger
