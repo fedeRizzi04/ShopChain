@@ -159,19 +159,6 @@ before insert on fattura
 for each row execute procedure aggiornamento_magazzino_fornitori_function(); 
 
 
--- anche per quanto riguarda l'update bisogna aggiornare la disponibilità del fornitore 
-create or replace function aggiornamento_magazzino_update_fattura_function() returns trigger as
-$$
-declare
-    pezziDisponibili magazzino.pezzi%TYPE;
-begin
-
-    
-
-
-end;
-$$ language 'plpgsql'; 
-
 
 -- Mantenimento tessere emesse da negozi chiusi: quando viene chiuso un negozio viene fatta una soft delete. 
 -- Occorre implementare un trigger che ad ogni cancellazione di un negozio, setta a false l'attributo attivo e abortisce

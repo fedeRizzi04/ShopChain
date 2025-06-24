@@ -36,3 +36,37 @@ begin
     return;
 end;
 $$ language plpgsql;
+
+
+-- Ordine di un negozio relativo ad un dato prodotto. Quando un negozio deve effettuare un ordine di un dato prodotto
+-- per una data quantità, il fornitore viene scelto sulla base dell'economicità (oltre a scegliere quello che ha a disposizione 
+-- la quantità indicata). 
+
+-- $1 = negozio, $2 = prodotto, $3 = pezzi 
+create or replace function ordine_negozio_prodotto_fornitore(char(6), char(6), integer) returns void as
+$$
+declare
+    fornitoreFattura magazzino.fornitore%TYPE;
+    prezzoProdotto magazzino.prezzo%TYPE;
+begin 
+    if $3 <= 0 then
+        raise info 'Impossibile piazzare un ordine da parte di un negozio verso un fornitore per un prodotto in quantità nulla o negativa';
+        return;
+    end if;
+
+    select fornitore, prezzo into fornitoreFattura, prezzoProdotto
+    from magazzino
+    where prodotto = $2 and pezzi >= $3
+    order by prezzo asc; 
+
+    if not found then 
+        raise info 'Non sono presenti fornitori che hanno disponibilità a sufficienza del prodotto richiesto';
+        return;
+    end if;
+
+    insert into fattura (negozio, fornitore, prodotto, dataora, pezzi, totale)
+    values ($1, fornitoreFattura, $2, now()::timestamp, $3, prezzoProdotto * $3);
+
+end;
+$$ language 'plpgsql'; 
+
