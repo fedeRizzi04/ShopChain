@@ -127,9 +127,12 @@ create table dettaglio(
     prodotto char(6) references prodotto(codice) on update cascade, 
     prezzoUnitario numeric(8, 2) not null, 
     pezzi integer not null,
+    totale_scontato integer default 0,
     primary key (ordine, negozio, prodotto),
     check (prezzoUnitario >= 0), 
-    check (pezzi > 0)
+    check (pezzi > 0),
+    check (totale_scontato >= 0 and totale_scontato <= 100),
+    check (sconto <> 0 or totale_scontato = 0)
 ); 
 
 
