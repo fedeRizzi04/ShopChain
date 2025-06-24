@@ -135,6 +135,16 @@ begin
             return null;
         end if;
         update magazzino set pezzi = pezzi - new.pezzi where fornitore = new.fornitore and prodotto = new.prodotto;
+        -- ora devo aggiungere anche i prodotti al negozio
+        perform *
+        from inventario 
+        where negozio = new.negozio and prodotto = new.prodotto; 
+        if not found then
+            -- se non c'è di default metto come prezzo quello di acquisto, poi sarà il manager a cambiarlo
+            insert into inventario (prodotto, negozio, prezzo, pezzi) values (new.prodotto, new.negozio, new.totale / new.pezzi, new.pezzi); 
+        else
+            update inventario set pezzi = pezzi + new.pezzi where negozio = new.negozio and prodotto = new.prodotto;
+        end if;
     else
         raise info 'Il fornitore selezionato non dispone al momento del prodotto scelto';
         return null;
@@ -147,6 +157,20 @@ $$ language 'plpgsql';
 create trigger aggiornamento_magazzino_fornitori_trigger
 before insert on fattura
 for each row execute procedure aggiornamento_magazzino_fornitori_function(); 
+
+
+-- anche per quanto riguarda l'update bisogna aggiornare la disponibilità del fornitore 
+create or replace function aggiornamento_magazzino_update_fattura_function() returns trigger as
+$$
+declare
+    pezziDisponibili magazzino.pezzi%TYPE;
+begin
+
+    
+
+
+end;
+$$ language 'plpgsql'; 
 
 
 -- Mantenimento tessere emesse da negozi chiusi: quando viene chiuso un negozio viene fatta una soft delete. 
