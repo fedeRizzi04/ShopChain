@@ -57,9 +57,12 @@ create table ordine(
     via_civico varchar(100) not null, 
     data_ordine date not null, 
     data_consegna date not null, 
+    totale_scontato integer default 0 not null,
     sconto integer not null, 
     cliente uuid not null references cliente(id) on update cascade,
-    check (sconto in (0, 5, 15, 30)) -- percentuale 
+    check (sconto in (0, 5, 15, 30)), -- percentuale 
+    check (totale_scontato >= 0 and totale_scontato <= 100),
+    check (sconto <> 0 or totale_scontato = 0)
 ); 
 
 
@@ -125,14 +128,11 @@ create table dettaglio(
     ordine int references ordine(codice) on update cascade,
     negozio char(6) references negozio(codice) on update cascade, 
     prodotto char(6) references prodotto(codice) on update cascade, 
-    prezzoUnitario numeric(8, 2) not null, 
+    prezzo_totale numeric(8, 2) not null, 
     pezzi integer not null,
-    totale_scontato integer default 0,
     primary key (ordine, negozio, prodotto),
-    check (prezzoUnitario >= 0), 
-    check (pezzi > 0),
-    check (totale_scontato >= 0 and totale_scontato <= 100),
-    check (sconto <> 0 or totale_scontato = 0)
+    check (prezzo_totale >= 0), 
+    check (pezzi > 0)
 ); 
 
 
