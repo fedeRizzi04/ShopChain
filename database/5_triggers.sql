@@ -21,7 +21,7 @@ begin
     from tessera t 
     where cliente = idcliente;
     if found then
-        update tessera set punti = punti + floor(new.prezzoUnitario * new.pezzi) where cliente = idcliente;
+        update tessera set punti = punti + floor(new.prezzo_totale) where cliente = idcliente;
     end if;
     return new;
 end;
@@ -39,9 +39,9 @@ declare
     puntiOra numeric;
     idcliente cliente.id%TYPE; 
 begin
-    if new.prezzoUnitario <> old.PrezzoUnitario or new.pezzi <> old.pezzi then
-        puntiPrima := floor(old.prezzoUnitario * old.pezzi);
-        puntiOra := floor(new.prezzoUnitario * new.pezzi);
+    if new.prezzo_totale <> old.prezzo_totale then
+        puntiPrima := floor(old.prezzo_totale);
+        puntiOra := floor(new.prezzo_totale);
 
         if puntiOra = puntiPrima then
             return new;
@@ -246,10 +246,15 @@ for each row execute procedure refresh_azioni_tessera_function();
 -- Nel caso bisogna poi diminuire l'inventario. 
 
 
+-- inoltre devo controllare se l'ordine è scontato. In tal caso mettere il prezzo scontato, altrimenti il cliente prende i punti 
+-- anche del totale scontato non pagato.
+
 create or replace function aggiornamento_inventario_function() returns trigger as
 $$
 declare 
     pezziDisponibili inventario.pezzi%TYPE;
+    scontoOrdine ordine.sconto%TYPE; 
+    totScontato ordine.totale_scontato%TYPE; 
 begin
 
     select pezzi into pezziDisponibili
@@ -267,6 +272,19 @@ begin
         raise info 'Impossibile completare questo inserimento: il negozio non ha il prodotto nel suo inventario in questo momento';
         return null;
     end if;
+
+    -- ora devo controllare se l'ordine ha uno sconto, se sì aggiornare il prezzo, solo se il totale scontato non supera i 100
+    -- euro. 
+
+    select sconto, totale_scontato into scontoOrdine, totScontato
+    from ordine 
+    where codice = new.ordine;
+
+    if sconto = 0 then 
+        return new;
+    else
+        if 100 - totScontato >= new.
+
 
     return new; 
 end;
