@@ -255,6 +255,7 @@ declare
     pezziDisponibili inventario.pezzi%TYPE;
     scontoOrdine ordine.sconto%TYPE; 
     totScontato ordine.totale_scontato%TYPE; 
+    scontoApplicabile numeric(8,2); 
 begin
 
     select pezzi into pezziDisponibili
@@ -280,10 +281,21 @@ begin
     from ordine 
     where codice = new.ordine;
 
-    if sconto = 0 then 
+    if scontoOrdine = 0 then 
         return new;
     else
-        if 100 - totScontato >= new.
+        scontoApplicabile := (new.prezzo_totale / 100.0) * scontoOrdine;
+        if 100 - totScontato >= scontoApplicabile then
+            update ordine set totale_scontato = totale_scontato + scontoApplicabile where codice = new.ordine;
+            new.prezzo_totale := new.prezzo_totale - scontoApplicabile; 
+            return new;
+        else
+            -- Non si può scontare più di 100 euro l'intero ordine, sconto quello che si può al massimo:
+            update ordine set totale_scontato = 100 where codice = new.ordine;
+            new.prezzo_totale := new.prezzo_totale - (100 - totScontato);
+            return new;
+        end if;
+    end if;
 
 
     return new; 
