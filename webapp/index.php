@@ -4,7 +4,6 @@ ini_set("error_reporting", E_ALL);
 
 session_start(); 
 $logged = null;
-$registration = null;
 $arr = null;
 $error_msg = ''; 
 include_once('lib/functions.php');
@@ -58,7 +57,7 @@ if(!is_null($logged)){
 ?>
 
 <?php
-if(is_null($logged) && is_null($registration)){
+if(is_null($logged)){
 
 ?>
 <body>
@@ -84,16 +83,22 @@ if(is_null($logged) && is_null($registration)){
         </div>
         <button type="submit" class="btn btn-primary">Login</button>
       </form>
+
+    <!-- registrazione -->
+    <div class="mt-3">
+      <span>Non hai un account?</span>
+      <a href="registration.php" class="btn btn-outline-secondary ms-2">Registrati come cliente</a>
+    </div>
     </div>
 
+    
 <?php
 }
-?>
 
-</body>
-
-<?php
 include_once('components/script_bstrp.php'); 
 ?>
+</body>
+
+
 
 

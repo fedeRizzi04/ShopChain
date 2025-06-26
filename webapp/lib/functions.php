@@ -40,17 +40,16 @@ function login($user, $pw) {
             echo "dentro";
             echo $row['disabilitato']; 
             if($row['disabilitato'] === 'f' || !$row['disabilitato']){
-                echo "dentro12"; 
                 $usr = $row['username'];
-                $role = ($row['cliente'] === null) ? "manager" : "cliente"; 
+                $role = ($row['cliente'] === null) ? "manager" : "customer"; 
             }else{
                 $disabled_message = "L'utente è stato disabilitato";
             }
         }
     }
 
-    echo $usr;
-    echo $role; 
+
+    close_pg_connection($conn); 
 
     return array($usr, $role, $disabled_message); 
 }
@@ -59,6 +58,47 @@ function redirect($path){
     header("Location: " . $path); 
     exit;
 }
+
+
+function insert_customer($cf, $nome, $cognome, $via, $citta, $usr, $psw){
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $insert_cliente = "
+        insert into cliente (cf, nome, cognome, via_civico, citta)
+        values ($1, $2, $3, $4, $5)
+        returning id
+    ";
+
+    $params_cliente = array($cf, $nome, $cognome, $via, $citta);
+
+    $res_cliente = pg_prepare($conn, "insert_cliente", $insert_cliente);
+    $res_cliente = pg_execute($conn, "insert_cliente", $params_cliente);
+
+    if ($res_cliente && $row = pg_fetch_assoc($res_cliente)) {
+        $cliente_id = $row['id'];
+
+        $insert_utente = "
+            insert into utente (username, password, cliente)
+            values ($1, crypt($2, gen_salt('bf')), $3)
+        ";
+        $params_utente = array($usr, $psw, $cliente_id);
+
+        $res_utente = pg_prepare($conn, "insert_utente", $insert_utente);
+        $res_utente = pg_execute($conn, "insert_utente", $params_utente);
+
+        if ($res_utente) {
+            return '';
+        } else {
+            return "Errore inserimento utente: " . pg_last_error($conn);
+        }
+    } else {
+        return "Errore inserimento cliente: " . pg_last_error($conn);
+    }
+
+    return '';
+}
+
 
 
 
