@@ -70,3 +70,18 @@ begin
 end;
 $$ language 'plpgsql'; 
 
+
+-- funzione di login
+create or replace function login(varchar(32), text) returns utente as
+$$
+declare
+    record utente;
+begin
+    select * into record
+    from utente
+    where username = $1 and password = crypt($2, password); 
+
+    return record; 
+end;
+$$ language 'plpgsql'; 
+
