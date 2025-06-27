@@ -70,7 +70,7 @@ create table prodotto(
     codice char(6) primary key,
     nome varchar(30) not null, 
     descrizione text not null, 
-    immagine varchar(30), 
+    immagine varchar, 
     check(codice ~ '^P[A-Z0-9]{5}')
 ); 
 

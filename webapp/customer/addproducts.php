@@ -38,8 +38,7 @@ if(isset($_POST) && isset($_POST['sort'], $_POST['prodname'], $_POST['negozio'])
 }
 
 $result = select_prodotti($negozio, $nomeprod, $ordinamento); 
-// i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
-if($result){
+if($result && pg_num_rows($result) > 0){
     echo '<div class="container mt-5">
             <div class="row justify-content-center gx-2 gy-3">';
     while($row = pg_fetch_assoc($result)){
@@ -85,7 +84,7 @@ if($result){
 
 }else{
 ?>
-    <div class="alert alert-danger" role="alert">
+    <div class="alert alert-danger container mt-5" role="alert">
         <p>Nessun prodotto disponibile con i filtri di ricerca<p>
     </div>
 <?php 
