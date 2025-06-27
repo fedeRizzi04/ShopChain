@@ -14,22 +14,23 @@ include_once("../lib/query_functions.php");
     </div>
   </div>
 
-  
+    <!-- Negozio -->
     <div class="row mb-3">
         <label for="negozio" class="col-sm-4 col-form-label">Filtra per negozio</label>
         <div class="col-sm-8">
             <select name="negozio" id="negozio" class="form-select">
-            <option value="tutti">Tutti i negozi</option>
+            <option value="">Tutti i negozi</option>
             <?php option_negozio(); ?>
             </select>
         </div>
     </div>
 
-
+    <!-- Ordinamento -->
     <div class="row mb-3">
     <label for="sort" class="col-sm-4 col-form-label">Ordina per</label>
     <div class="col-sm-8">
         <select name="sort" id="sort" class="form-select">
+        <option value="">Nessun ordinamento</option>
         <option value="prezzo asc">Prezzo crescente</option>
         <option value="prezzo desc">Prezzo decrescente</option>
         <option value="pezzi asc">Numero pezzi crescente</option>
