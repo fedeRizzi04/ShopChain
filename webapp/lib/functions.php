@@ -21,6 +21,7 @@ function login($user, $pw) {
     $usr = null;
     $role = null;
     $disabled_message = '';
+    $custid = null;
 
 
     $conn = open_pg_connection();
@@ -37,11 +38,11 @@ function login($user, $pw) {
     if($row = pg_fetch_assoc($result)){
         
         if(!is_null($row['id'])){
-            echo "dentro";
             echo $row['disabilitato']; 
             if($row['disabilitato'] === 'f' || !$row['disabilitato']){
                 $usr = $row['username'];
                 $role = ($row['cliente'] === null) ? "manager" : "customer"; 
+                $custid = $row['cliente']; 
             }else{
                 $disabled_message = "L'utente è stato disabilitato";
             }
@@ -51,7 +52,7 @@ function login($user, $pw) {
 
     close_pg_connection($conn); 
 
-    return array($usr, $role, $disabled_message); 
+    return array($usr, $role, $disabled_message, $custid); 
 }
 
 function redirect($path){
@@ -97,6 +98,17 @@ function insert_customer($cf, $nome, $cognome, $via, $citta, $usr, $psw){
     }
 
     return '';
+}
+
+function check_login(){
+
+    if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+    }
+
+    if(!isset($_SESSION['user']) || !isset($_SESSION['role'])){
+        redirect("/index.php");
+    }
 }
 
 

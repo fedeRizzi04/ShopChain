@@ -1,0 +1,32 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+}
+?>
+
+<div class="container mt-5">
+    <h1> Benvenuto <?php echo $_SESSION['user']?></h1>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link" href="/customer/home.php">Home</a>
+                </li>
+<!-- 
+                <li class="nav-item">
+                  <a class="nav-link" href="addproducts.php">Aggiungi prodotti</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="viewcart.php">Visualizza carrello</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="vieworders.php">Visualizza ordini</a>
+                </li>
+-->             
+                <li class="nav-item">
+                  <a class="nav-link" href="/index.php?log=del">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</div> 

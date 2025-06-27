@@ -29,6 +29,13 @@ if(isset($_POST) && isset($_POST['usr']) && isset($_POST['psw'])){
 
 }
 
+if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
+  unset($_SESSION['user']);
+  unset($_SESSION['role']);
+  unset($_SESSION['cid']);
+  $logged = null;
+}
+
 
 if(!empty($error_msg)){
 ?>
@@ -49,6 +56,7 @@ if(!is_null($logged)){
 
     $_SESSION['user'] = $arr[0];
     $_SESSION['role'] = $arr[1];
+    $_SESSION['cid'] = $arr[3];
     redirect($_SESSION['role'] . "/home.php");
 }
 
