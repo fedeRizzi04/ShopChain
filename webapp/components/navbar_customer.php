@@ -12,10 +12,11 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item">
                   <a class="nav-link" href="/customer/home.php">Home</a>
                 </li>
-<!-- 
+
                 <li class="nav-item">
-                  <a class="nav-link" href="addproducts.php">Aggiungi prodotti</a>
+                  <a class="nav-link" href="/customer/addproducts.php">Aggiungi prodotti</a>
                 </li>
+<!-- 
                 <li class="nav-item">
                   <a class="nav-link" href="viewcart.php">Visualizza carrello</a>
                 </li>

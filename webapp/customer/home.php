@@ -18,7 +18,7 @@ include_once("../components/navbar_customer.php");
 ?>
 
 
-
+<!-- Qua statistiche e visualizzazione punti tessera-->
 
 
 <?php
