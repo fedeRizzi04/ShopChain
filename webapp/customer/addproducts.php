@@ -40,29 +40,30 @@ if(isset($_POST) && isset($_POST['sort'], $_POST['prodname'], $_POST['negozio'])
 $result = select_prodotti($negozio, $nomeprod, $ordinamento); 
 // i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
 if($result){
-
+    echo '<div class="container mt-5">
+            <div class="row justify-content-center gx-2 gy-3">';
     while($row = pg_fetch_assoc($result)){
         ?>
-        <div class="col-md-4 mb-4">
-            <div class="card h-100">
+        <div class="col-sm-6 col-md-4 mb-2">
+            <div class="card h-100" style="max-width: 16rem;">
                 <?php 
                 if(!is_null($row['immagine'])){ ?>
-                <img src="<?php echo $row['immagine']; ?>" class="card-img-top" alt="Immagine prodotto" style="height:200px;object-fit:contain;">
+                <img src="<?php echo $row['immagine']; ?>" class="card-img-top" alt="Immagine prodotto" style="height:100px;object-fit:contain;">
                 <?php 
                 }
                 ?>
-                <div class="card-body">
-                    <h5 class="card-title"><?php echo $row['nome_prod']; ?></h5>
-                    <p class="card-text"><?php echo $row['descrizione']; ?></p>
-                    <p class="card-text">
+                <div class="card-body p-2">
+                    <h5 class="card-title" style="font-size:1rem;"><?php echo $row['nome_prod']; ?></h5>
+                    <p class="card-text" style="font-size:0.9rem;"><?php echo $row['descrizione']; ?></p>
+                    <p class="card-text" style="font-size:0.9rem;">
                         <small class="text-muted">
-                            Venduto da: <?php echo $row['via']; ?>, <?php echo $row['citta']; ?>
+                            <strong>Negozio in:</strong> <?php echo $row['via']; ?>, <?php echo $row['citta']; ?> <br>
                         </small>
                         <small class="text-muted">
-                            Prezzo: <?php echo $row['prezzo']; ?>
+                            <strong>Prezzo:</strong> <?php echo $row['prezzo']; ?>€ <br>
                         </small>
                         <small class="text-muted">
-                            Disponibilità: <?php echo $row['pezzi']; ?>
+                            <strong>Disponibilità:</strong> <?php echo $row['pezzi']; ?> <br>
                         </small>
                     </p>
                 
@@ -79,6 +80,7 @@ if($result){
         </div>
         <?php
     }
+    echo '</div></div>';
 
 
 }else{
