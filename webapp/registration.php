@@ -2,6 +2,7 @@
 ini_set ("display_errors", "On"); 
 ini_set("error_reporting", E_ALL);
 
+session_start(); 
 $error_msg = ''; 
 $success_msg = ''; 
 
@@ -32,6 +33,10 @@ if(isset($_POST) && isset(
     }
 }
 
+if(isset($_SESSION['user']) && isset($_SESSION['role'])){
+    redirect($_SESSION['role'] . "/home.php");    
+}
+
 if(!empty($error_msg)){
 ?>
 <div class="alert alert-danger" role="alert">
@@ -48,7 +53,9 @@ if(!empty($success_msg)){
 <?php 
 }
 ?>
-<div class="container mt-5 border p-4 rounded">
+
+
+<div class="container border rounded mt-5">
 
 <?php
 include_once('components/form_customer.php');
@@ -56,7 +63,7 @@ include_once('components/form_customer.php');
 
 include_once('components/script_bstrp.php');
 ?>
-    <div class="mt-3">
+    <div class="mt-3 container">
         <span>Hai già un account?</span>
         <a href="index.php" class="btn btn-outline-secondary ms-2">Accedi</a>
     </div>

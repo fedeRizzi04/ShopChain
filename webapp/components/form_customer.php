@@ -1,50 +1,66 @@
 <h3 class="text-center mb-4">Registrazione</h3>
-<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-    <!-- Codice fiscale -->
-    <div class="mb-3">
-    <label for="cf" class="form-label">Codice fiscale</label>
-    <input type="text" class="form-control" id="cf" name="cf" maxlength="16" required>
-    </div>
 
-    <!-- Nome -->
-    <div class="mb-3">
-    <label for="nome" class="form-label">Nome</label>
-    <input type="text" class="form-control" id="nome" name="nome" required>
-    </div>
+<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" 
+      class="container">
 
-    <!-- Cognome -->
-    <div class="mb-3">
-    <label for="cognome" class="form-label">Cognome</label>
-    <input type="text" class="form-control" id="cognome" name="cognome" required>
+  <!-- Codice fiscale -->
+  <div class="row mb-3">
+    <label for="cf" class="col-sm-4 col-form-label">Codice fiscale</label>
+    <div class="col-sm-8">
+      <input type="text" class="form-control" id="cf" name="cf" maxlength="16" required>
     </div>
+  </div>
 
-    <!-- Via con civico -->
-    <div class="mb-3">
-    <label for="indirizzo" class="form-label">Via e civico</label>
-    <input type="text" class="form-control" id="via" name="via" required>
+  <!-- Nome -->
+  <div class="row mb-3">
+    <label for="nome" class="col-sm-4 col-form-label">Nome</label>
+    <div class="col-sm-8">
+      <input type="text" class="form-control" id="nome" name="nome" required>
     </div>
+  </div>
 
-    <!-- Città -->
-    <div class="mb-3">
-    <label for="citta" class="form-label">Città</label>
-    <input type="text" class="form-control" id="citta" name="citta" required>
+  <!-- Cognome -->
+  <div class="row mb-3">
+    <label for="cognome" class="col-sm-4 col-form-label">Cognome</label>
+    <div class="col-sm-8">
+      <input type="text" class="form-control" id="cognome" name="cognome" required>
     </div>
+  </div>
 
-    <!-- Username -->
-    <div class="mb-3">
-    <label for="usr" class="form-label">Username</label>
-    <input type="text" class="form-control" id="usr" name="usr" required>
+  <!-- Via e civico -->
+  <div class="row mb-3">
+    <label for="via" class="col-sm-4 col-form-label">Via e civico</label>
+    <div class="col-sm-8">
+      <input type="text" class="form-control" id="via" name="via" required>
     </div>
+  </div>
 
-    <!-- Password -->
-    <div class="mb-3">
-    <label for="psw" class="form-label">Password</label>
-    <input type="password" class="form-control" id="psw" name="psw" required>
+  <!-- Città -->
+  <div class="row mb-3">
+    <label for="citta" class="col-sm-4 col-form-label">Città</label>
+    <div class="col-sm-8">
+      <input type="text" class="form-control" id="citta" name="citta" required>
     </div>
+  </div>
 
-    <!-- Submit -->
-    <div class="text-center">
-    <button type="submit" class="btn btn-success">Registrati</button>
+  <!-- Username -->
+  <div class="row mb-3">
+    <label for="usr" class="col-sm-4 col-form-label">Username</label>
+    <div class="col-sm-8">
+      <input type="text" class="form-control" id="usr" name="usr" required>
     </div>
+  </div>
+
+  <!-- Password -->
+  <div class="row mb-4">
+    <label for="psw" class="col-sm-4 col-form-label">Password</label>
+    <div class="col-sm-8">
+      <input type="password" class="form-control" id="psw" name="psw" required>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="text-center">
+    <button type="submit" class="btn btn-primary">Registrati</button>
+  </div>
 </form>
-

@@ -63,33 +63,40 @@ if(is_null($logged)){
 <body>
     
 
-<div class="container mt-5 border text-center">
-      <h3 class="text-center">Autenticazione</h3>
-        </br>
-      <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-        <!-- user -->
-        <div class="row mb-3">
-          <label for="user-usr" class="col-sm-2 col-form-label">Username</label>
-          <div class="col-sm-10">
-            <input type="text" class="form-control" id="user-usr" name="usr">
-          </div>
-        </div>
-        <!-- password -->
-        <div class="row mb-3">
-          <label for="user-psw" class="col-sm-2 col-form-label">Password</label>
-          <div class="col-sm-10">
-            <input type="password" class="form-control" id="user-psw" name="psw">
-          </div>
-        </div>
-        <button type="submit" class="btn btn-primary">Login</button>
-      </form>
+<div class="container mt-5">
+  <div class="border rounded p-4 shadow-sm mx-auto">
+    <h3 class="text-center mb-4">Autenticazione</h3>
 
-    <!-- registrazione -->
-    <div class="mt-3">
+    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+      <!-- Username -->
+      <div class="row mb-3">
+        <label for="user-usr" class="col-sm-3 col-form-label">Username</label>
+        <div class="col-sm-9">
+          <input type="text" class="form-control" id="user-usr" name="usr">
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="row mb-4">
+        <label for="user-psw" class="col-sm-3 col-form-label">Password</label>
+        <div class="col-sm-9">
+          <input type="password" class="form-control" id="user-psw" name="psw">
+        </div>
+      </div>
+
+      <!-- Login Button -->
+      <div class="text-center mb-3">
+        <button type="submit" class="btn btn-primary">Login</button>
+      </div>
+    </form>
+
+    <!-- Registrazione link -->
+    <div class="text-start">
       <span>Non hai un account?</span>
       <a href="registration.php" class="btn btn-outline-secondary ms-2">Registrati come cliente</a>
     </div>
-    </div>
+  </div>
+</div>
 
     
 <?php
