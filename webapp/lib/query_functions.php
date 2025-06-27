@@ -10,22 +10,22 @@ function select_prodotti($negozio, $nomeprod, $ordinamento){
 
     set_search_path($conn);
 
-    $sql = " i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
-        select i.prezzo, i.pezzi 
+    $sql = " 
+        select i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
         from inventario i inner join negozio n on i.negozio = n.codice
         inner join prodotto p on i.prodotto = p.codice
     ";
     $params = [];
 
-    if(!is_null($negozio)){
+    if(!empty($negozio)){
         $sql = $sql . " where n.codice = $1 ";
         $params[] = $negozio;
     }
-    if(!is_null($nomeprod)){
+    if(!empty($nomeprod)){
         $sql = $sql . "and p.nome ilike '%$2%' "; 
         $params[] = $nomeprod;
     }
-    if(!is_null($ordinamento)){
+    if(!empty($ordinamento)){
         $sql = $sql . "order by $3 "; 
         $params[] = $ordinamento;
     }
