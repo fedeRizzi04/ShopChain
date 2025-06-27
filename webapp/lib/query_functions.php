@@ -4,38 +4,47 @@ ini_set("error_reporting", E_ALL);
 include_once('functions.php');
 
 
+
+
 function select_prodotti($negozio, $nomeprod, $ordinamento){
-
     $conn = open_pg_connection();
-
     set_search_path($conn);
 
-    $sql = " 
-        select i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
-        from inventario i inner join negozio n on i.negozio = n.codice
-        inner join prodotto p on i.prodotto = p.codice
-    ";
+    $sql = "select i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
+            from inventario i inner join negozio n on i.negozio = n.codice
+            inner join prodotto p ON i.prodotto = p.codice";
+
+    $where = [];
     $params = [];
+    $idparam = 1;
 
     if(!empty($negozio)){
-        $sql = $sql . " where n.codice = $1 ";
+        $where[] = "n.codice = $".$idparam;
         $params[] = $negozio;
+        $idparam++;
     }
     if(!empty($nomeprod)){
-        $sql = $sql . "and p.nome ilike '%$2%' "; 
-        $params[] = $nomeprod;
-    }
-    if(!empty($ordinamento)){
-        $sql = $sql . "order by $3 "; 
-        $params[] = $ordinamento;
+        $where[] = "p.nome ilike $".$idparam;
+        $params[] = "%" . $nomeprod . "%";
+        $idparam++;
     }
 
-    $result = pg_prepare($conn, "sel_prod", $sql);
-    $result = pg_execute($conn, "sel_prod", $params); 
+    if(count($where) > 0){
+        $sql .= " where " . implode(" and ", $where);
+    }
+
+    
+    if(!empty($ordinamento)){
+        $sql .= " order by " . $ordinamento;
+    }
+
+    $result = pg_prepare($conn, "", $sql);
+    $result = pg_execute($conn, "", $params);
 
     close_pg_connection($conn); 
     return $result;
 }
+
 
 
 function option_negozio(){
