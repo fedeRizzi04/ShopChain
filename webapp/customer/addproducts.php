@@ -6,9 +6,16 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$negozio = "";
-$nomeprod = "";
-$ordinamento = ""; 
+$negozio = isset($_SESSION['negozio_filtri']) ? $_SESSION['negozio_filtri'] : "";
+$nomeprod =isset($_SESSION['nomeprod_filtri']) ? $_SESSION['nomeprod_filtri'] : "";
+$ordinamento = isset($_SESSION['ordinamento_filtri']) ? $_SESSION['ordinamento_filtri'] : "";
+
+
+$mostramodale = false;
+$modelem = []; 
+
+$success_msg = "";
+$error_msg = "";
 
 include_once("../lib/functions.php");
 check_login();
@@ -38,6 +45,58 @@ if(isset($_POST) && isset($_POST['sort'], $_POST['prodname'], $_POST['negozio'])
     $ordinamento = $_POST['sort'];
 }
 
+if(isset($_POST['mostramodale'])){
+    $modelem = [
+        'idprod'    => $_POST['idprod'],
+        'idnegozio' => $_POST['idnegozio'],
+        'pezzi'     => $_POST['pezzi'],
+        'nome_prod' => $_POST['nomeprod'],
+        'immagine'  => $_POST['immagine'],
+    ];
+    $mostramodale = true;
+    unset($_POST['mostramodale']); 
+}
+
+if(isset($_POST['aggiungi_carrello'])){
+    $array = [
+        'idprod' => $_POST['idprod'],
+        'idnegozio' => $_POST['idnegozio'],
+        'qt' => $_POST['quantita']
+    ];
+
+    $res = aggiungicarrello($_SESSION['cid'], $array['idnegozio'], $array['idprod'], $array['qt']);
+
+    if(!$res){
+        $success_msg = "Prodotto inserito nel carrello con successo";
+    }else{
+        $error_msg = "Errore: " . $res; 
+    }
+
+    unset($_POST['aggiungi_carrello']);
+}
+
+if(!empty($success_msg)){?>
+<div class="container mt-5">
+        <div class="alert alert-success" role="alert">
+            <p><?php echo $success_msg;?> </p>
+        </div>
+    </div>
+<?php
+}
+
+if(!empty($error_msg)){?>
+<div class="container mt-5">
+        <div class="alert alert-danger" role="alert">
+            <p><?php echo $error_msg;?> </p>
+        </div>
+    </div>
+<?php
+}
+
+$_SESSION['negozio_filtri'] = $negozio;
+$_SESSION['nomeprod_filtri'] = $nomeprod;
+$_SESSION['ordinamento_filtri'] = $ordinamento;
+
 $result = select_prodotti($negozio, $nomeprod, $ordinamento); 
 if($result && pg_num_rows($result) > 0){
     echo '<div class="container mt-5">
@@ -57,8 +116,8 @@ if($result && pg_num_rows($result) > 0){
                 </div>
 
                 <div class="card-body p-3 d-flex flex-column">
-                    <h5 class="scheda-titolo"><?php echo htmlspecialchars($row['nome_prod']); ?></h5>
-                    <p class="scheda-descrizione"><?php echo htmlspecialchars($row['descrizione']); ?></p>
+                    <h5 class="scheda-titolo"><?php echo $row['nome_prod']; ?></h5>
+                    <p class="scheda-descrizione"><?php echo $row['descrizione']; ?></p>
                     
                     <div class="scheda-dettagli">
                         <small><strong>Negozio in:</strong> <?php echo $row['via']; ?>, <?php $row['citta']; ?></small>
@@ -70,12 +129,13 @@ if($result && pg_num_rows($result) > 0){
                     </div>
                 
                     <div class="scheda-pulsante-wrapper">
-                        <form method="POST" action="/customer/addtocart.php">
+                        <form method="POST" action="<?php $_SERVER['PHP_SELF'];?>">
                             <input type="hidden" name="idprod" value="<?php echo $row['prodotto']; ?>">
                             <input type="hidden" name="idnegozio" value="<?php echo $row['negozio']; ?>">
-                            <input type="hidden" name="prezzo" value="<?php echo $row['prezzo']; ?>">
+                            <input type="hidden" name="immagine" value="<?php echo $row['immagine']; ?>">
+                            <input type="hidden" name="nomeprod" value="<?php echo $row['nome_prod']; ?>">
                             <input type="hidden" name="pezzi" value="<?php echo $row['pezzi']; ?>">
-                            <button type="submit" class="btn">Aggiungi al carrello</button>
+                            <button type="submit" name="mostramodale" class="btn">Aggiungi al carrello</button>
                         </form>
                     </div>
                 </div>
@@ -94,7 +154,41 @@ if($result && pg_num_rows($result) > 0){
     </div>
 <?php 
 }
+
+
+
+if($mostramodale){ ?>
+
+<div class="overlay-modale">
+    <div class="contenuto-modale">
+        <form method="POST" action="">
+            <div class="text-center mb-3">
+                <?php if(!empty($modelem['immagine'])){ ?>
+                    <img src="<?php echo $modelem['immagine']; ?>" alt="Immagine prodotto" style="max-height:120px;">
+                <?php }else{ ?>
+                    <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile" style="max-height:120px;">
+                <?php } ?>
+            </div>
+            <h5 class="mb-2"><?php echo $modelem['nome_prod']; ?></h5>
+            <div class="mb-3">
+                <label for="quantita">Quantità:</label>
+                <input type="number" name="quantita" id="quantita" min="1" max="<?php echo $modelem['pezzi']; ?>" value="1" class="form-control" style="width:100px;display:inline-block;" required>
+                <strong class="ms-2">Disponibilità: <?php echo $modelem['pezzi']; ?></strong>
+            </div>
+            <input type="hidden" name="idprod" value="<?php echo $modelem['idprod']; ?>">
+            <input type="hidden" name="idnegozio" value="<?php echo $modelem['idnegozio']; ?>">
+            <button type="submit" name="aggiungi_carrello" class="btn btn-success">Conferma</button>
+            <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary ms-2">Annulla</a>
+        </form>
+    </div>
+</div>
+
+
+<?php
+}
 ?>
+
+
 
 <?php
 include_once("../components/script_bstrp.php");

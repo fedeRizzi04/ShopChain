@@ -71,4 +71,29 @@ function option_negozio(){
 
 }
 
+
+function aggiungicarrello($cliente, $negozio, $prod, $qt){
+
+    $ret = false;
+
+    // echo $cliente . " " . $prod . " " . $negozio . " " . $qt . "\n";
+
+    $conn = open_pg_connection();
+    set_search_path($conn);
+    
+    $sql = "select * from aggiorna_inserisci_carrello($1, $2, $3, $4)"; 
+
+    $result = pg_prepare($conn, "ins_car", $sql);
+    $result = pg_execute($conn, "ins_car", array($cliente, $negozio, $prod, $qt)); 
+
+    if(!$result){
+        $ret = pg_last_error($conn);
+    }
+
+    close_pg_connection($conn); 
+
+    return $ret;
+
+}
+
 ?>
