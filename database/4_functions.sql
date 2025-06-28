@@ -85,3 +85,22 @@ begin
 end;
 $$ language 'plpgsql'; 
 
+-- funzione di inserimento o aggiornamento carrello
+create or replace function aggiorna_inserisci_carrello(uuid, char(6), char(6), integer) returns bool as 
+$$
+begin
+    perform *
+    from carrello
+    where cliente = $1 and negozio = $2 and prodotto = $3;
+    
+    if found then
+        update carrello set pezzi = pezzi + $4 where cliente = $1 and negozio = $2 and prodotto = $3;
+    else
+        insert into carrello (cliente, negozio, prodotto, pezzi) values ($1, $2, $3, $4);
+    end if;
+
+    return true;
+
+end;
+$$ language 'plpgsql'; 
+
