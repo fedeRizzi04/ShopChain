@@ -8,7 +8,7 @@ include_once("../lib/query_functions.php");
 
   <!-- Nome del prodotto -->
   <div class="row mb-3">
-    <label for="prodname" class="col-sm-4 col-form-label">Cerca per nome del prodotto</label>
+    <label for="prodname" class="col-sm-4 col-form-label form-label">Cerca per nome del prodotto</label>
     <div class="col-sm-8">
       <input type="text" class="form-control" id="prodname" name="prodname">
     </div>
@@ -16,7 +16,7 @@ include_once("../lib/query_functions.php");
 
     <!-- Negozio -->
     <div class="row mb-3">
-        <label for="negozio" class="col-sm-4 col-form-label">Filtra per negozio</label>
+        <label for="negozio" class="col-sm-4 col-form-label form-label">Filtra per negozio</label>
         <div class="col-sm-8">
             <select name="negozio" id="negozio" class="form-select">
             <option value="">Tutti i negozi</option>
@@ -27,7 +27,7 @@ include_once("../lib/query_functions.php");
 
     <!-- Ordinamento -->
     <div class="row mb-3">
-    <label for="sort" class="col-sm-4 col-form-label">Ordina per</label>
+    <label for="sort" class="col-sm-4 col-form-label form-label">Ordina per</label>
     <div class="col-sm-8">
         <select name="sort" id="sort" class="form-select">
         <option value="">Nessun ordinamento</option>

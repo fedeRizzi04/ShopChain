@@ -12,7 +12,7 @@ function select_prodotti($negozio, $nomeprod, $ordinamento){
 
     $sql = "select i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
             from inventario i inner join negozio n on i.negozio = n.codice
-            inner join prodotto p ON i.prodotto = p.codice";
+            inner join prodotto p on i.prodotto = p.codice";
 
     $where = [];
     $params = [];
