@@ -126,21 +126,27 @@ begin
 
     -- controllo se il carrello è vuoto
     perform 1
-    from ordine 
+    from carrello 
     where cliente = $1;
     
     if not found then
+        raise info 'Il cliente non ha nulla nel carrello';
         return;
     end if;
 
     insert into ordine(citta, via_civico, data_ordine, data_consegna, sconto, cliente) 
     values (citta_cliente, via_cliente, NOW()::date, NOW()::date + 5, $2, $1) returning codice into codice_ordine;
 
+    if codice_ordine is null then
+        raise info 'Valore dello sconto non valido';
+        return;
+    end if;
+
     for r in
         select c.negozio, c.prodotto, c.pezzi, i.prezzo
         from carrello c inner join inventario i on 
         c.negozio = i.negozio and c.prodotto = i.prodotto
-        where cliente = $1;
+        where cliente = $1
     loop
         insert into dettaglio(ordine, negozio, prodotto, prezzo_totale, pezzi) values
         (codice_ordine, r.negozio, r.prodotto, r.pezzi * r.prezzo, r.pezzi); 
