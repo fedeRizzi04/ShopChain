@@ -104,3 +104,51 @@ begin
 end;
 $$ language 'plpgsql'; 
 
+
+-- funzione per far piazzare un ordine ad un utente. Tutto ciò che ha nel carrello viene ordinato
+create or replace function ordine_utente_carrello(uuid, integer) returns void as
+$$
+declare
+    citta_cliente cliente.citta%TYPE;
+    via_cliente cliente.via_civico%TYPE;
+    codice_ordine ordine.codice%TYPE;
+    r record;
+begin
+
+    select citta, via_civico into citta_cliente, via_cliente
+    from cliente
+    where id = $1;
+
+    if not found then
+        raise info 'Cliente passato come parametro non esistente';
+        return;
+    end if;
+
+    -- controllo se il carrello è vuoto
+    perform 1
+    from ordine 
+    where cliente = $1;
+    
+    if not found then
+        return;
+    end if;
+
+    insert into ordine(citta, via_civico, data_ordine, data_consegna, sconto, cliente) 
+    values (citta_cliente, via_cliente, NOW()::date, NOW()::date + 5, $2, $1) returning codice into codice_ordine;
+
+    for r in
+        select c.negozio, c.prodotto, c.pezzi, i.prezzo
+        from carrello c inner join inventario i on 
+        c.negozio = i.negozio and c.prodotto = i.prodotto
+        where cliente = $1;
+    loop
+        insert into dettaglio(ordine, negozio, prodotto, prezzo_totale, pezzi) values
+        (codice_ordine, r.negozio, r.prodotto, r.pezzi * r.prezzo, r.pezzi); 
+    end loop;
+
+    delete from carrello where cliente = $1;
+
+    return; 
+end;
+$$ language 'plpgsql';
+
