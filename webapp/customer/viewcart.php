@@ -24,6 +24,21 @@ if(isset($_POST, $_POST['modifica_quant'])){
     unset($_POST['modifica_quant']);
 }
 
+if(isset($_POST, $_POST['piazza_ordine'])){
+
+    // per ora sconto = 0 sempre. 
+    piazza_ordine($_POST['cid'], 0); 
+    unset($_POST['piazza_ordine']);
+    ?>
+    <!-- qua sarebbe un if, se è andato bene success, se no danger-->
+    <div class="container mt-4">
+        <div class="alert alert-success" role="alert">
+            <p>Ordine effettuato con successo!</p>
+        </div>
+    </div> 
+<?php
+}
+
 
 $cart = Array();
 $totale = 0;
@@ -102,7 +117,7 @@ if(count($cart) == 0){
 
     <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
         <input type="hidden" name="cid" value="<?php echo $_SESSION['cid'];?>">
-        <button type="submit" class="btn btn-success">Piazza ordine</button>
+        <button type="submit" name="piazza_ordine" class="btn btn-success">Piazza ordine</button>
     </form>
 
 
@@ -111,16 +126,8 @@ if(count($cart) == 0){
 
 
 
-
-
 <?php
 }?>
-
-
-
-
-
-
 
 
 
