@@ -12,8 +12,8 @@ function close_pg_connection($conn){
 }
 
 function set_search_path($conn) {
-    pg_prepare($conn, "set", "set search_path to progettonegozi");
-    pg_execute($conn, "set", []);
+    pg_prepare($conn, "set_path", "set search_path to progettonegozi");
+    pg_execute($conn, "set_path", []);
 }
 
 function login($user, $pw) {

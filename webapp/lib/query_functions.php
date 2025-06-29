@@ -128,6 +128,8 @@ function rimozione_elementi_carrello($cliente, $negozio, $prodotto){
     $result = pg_prepare($conn, "del_cmd", $sql);
     $result = pg_execute($conn, "del_cmd", $params);
 
+    close_pg_connection($conn); 
+
     return $result;
 
 }
