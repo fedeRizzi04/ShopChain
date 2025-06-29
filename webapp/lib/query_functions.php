@@ -117,4 +117,19 @@ function visualizzacarrello($cliente){
     return $result;
 }
 
+function rimozione_elementi_carrello($cliente, $negozio, $prodotto){
+
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $sql = "delete from carrello where cliente = $1 and negozio = $2 and prodotto = $3";
+    $params = array($cliente, $negozio, $prodotto); 
+
+    $result = pg_prepare($conn, "del_cmd", $sql);
+    $result = pg_execute($conn, "del_cmd", $params);
+
+    return $result;
+
+}
+
 ?>
