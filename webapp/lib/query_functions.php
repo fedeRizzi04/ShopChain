@@ -101,7 +101,7 @@ function visualizzacarrello($cliente){
     set_search_path($conn);
 
     $sql = "
-    select c.prodotto, c.negozio, p.nome as nomeprod, n.via_civico, n.citta, i.prezzo, c.pezzi
+    select c.prodotto, c.negozio, p.nome as nomeprod, n.via_civico, n.citta, i.prezzo, c.pezzi, i.pezzi as disp
     from carrello c inner join inventario i on i.negozio = c.negozio and i.prodotto = c.prodotto
     inner join prodotto p on c.prodotto = p.codice
     inner join negozio n on c.negozio = n.codice
