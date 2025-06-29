@@ -134,4 +134,20 @@ function rimozione_elementi_carrello($cliente, $negozio, $prodotto){
 
 }
 
+function modifica_pezzi_carrello($cliente, $negozio, $prodotto, $pezzi){
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $sql = "update carrello set pezzi = $1 where cliente = $2 and negozio = $3 and prodotto = $4";
+    $params = array($pezzi, $cliente, $negozio, $prodotto); 
+
+    $result = pg_prepare($conn, "upd_cmd", $sql);
+    $result = pg_execute($conn, "upd_cmd", $params);
+
+    close_pg_connection($conn); 
+
+    return $result;
+
+}
+
 ?>
