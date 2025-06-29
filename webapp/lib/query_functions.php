@@ -76,7 +76,6 @@ function aggiungicarrello($cliente, $negozio, $prod, $qt){
 
     $ret = false;
 
-    // echo $cliente . " " . $prod . " " . $negozio . " " . $qt . "\n";
 
     $conn = open_pg_connection();
     set_search_path($conn);
@@ -94,6 +93,28 @@ function aggiungicarrello($cliente, $negozio, $prod, $qt){
 
     return $ret;
 
+}
+
+function visualizzacarrello($cliente){
+    
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $sql = "
+    select c.prodotto, c.negozio, p.nome as nomeprod, n.via_civico, n.citta, i.prezzo, c.pezzi
+    from carrello c inner join inventario i on i.negozio = c.negozio and i.prodotto = c.prodotto
+    inner join prodotto p on c.prodotto = p.codice
+    inner join negozio n on c.negozio = n.codice
+    where cliente = $1 
+    "; 
+
+    $params = array($cliente);
+
+    $result = pg_prepare($conn, "sel_cmd", $sql);
+    $result = pg_execute($conn, "sel_cmd", $params);
+
+    close_pg_connection($conn);
+    return $result;
 }
 
 ?>
