@@ -1,0 +1,119 @@
+<?php
+ini_set("display_errors", "On"); 
+ini_set("error_reporting", E_ALL);
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+include_once("../lib/query_functions.php"); 
+check_login(); 
+
+include_once("../components/head.php");
+include_once("../components/navbar_customer.php"); 
+
+echo "<body>"; 
+
+
+
+
+$cart = Array();
+$totale = 0;
+$res = visualizzacarrello($_SESSION['cid']); 
+
+if($res){
+    while($row = pg_fetch_assoc($res)){
+        $cart[] = $row;
+        $totale += $row['prezzo'] * $row['pezzi'];
+    }
+}
+if(count($cart) == 0){
+?>
+<div class="container mt-4">
+
+    <div class="alert alert-warning" role="alert">
+        <p>Il tuo carrello è vuoto</p>
+    </div>
+</div>
+<?php } else{ ?>
+
+<div class="container mt-4">
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Prodotto</th>
+                <th>Negozio</th>
+                <th>Prezzo</th>
+                <th>Quantità</th>
+                <th>Totale</th>
+                <th>Rimuovi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php
+            foreach($cart as $record){ ?>
+                <tr>
+                    <td> <?php echo $record['nomeprod'];?> </td>
+                    <td> <?php echo $record['via_civico'] . ", " . $record['citta'];?> </td>
+                    <td> <?php echo $record['prezzo'] . "€";?> </td>
+                    <td> 
+                        <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+                            <input type="hidden" name="prod_modifica" value=<?php $record['prodotto'];?>>
+                            <input type="hidden" name="negozio_modifica" value=<?php $record['negozio'];?>>
+                            <input type="hidden" name="cliente_modifica" value=<?php $_SESSION['cid'];?>>
+                            <input type="number" name="pezzi_modifica" value="<?php echo $record['pezzi'];?>" min="1" max="<?php echo $record['disp'];?>" class="input-piccolo">
+                            <button type="submit" name="modifica_quant" class="btn btn-sm btn-warning">Modifica</button>
+                        </form>    
+                    </td>
+                    <td> <?php echo number_format($record['prezzo'] * $record['pezzi'], 2) .  "€";?> </td>
+                    <td>
+                        <form action="<?php echo $_SERVER['PHP_SELF'];?>">
+                            <input type="hidden" name="prod_id" value="<?php echo $record['prodotto'];?>">
+                            <input type="hidden" name="negozio_id" value="<?php echo $record['negozio'];?>">
+                            <button type="submit" name="rimuovi_carrello" class="btn btn-sm btn-danger">Rimuovi</button>
+                        </form>
+                    </td>
+                </tr>
+
+            <?php
+            } 
+            ?>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4" class="text-end">Totale</th>
+                <th><?php echo number_format($totale, 2) . "€"; ?></th>
+                <th colspan="2"></th>
+            </tr>
+        </tfoot>
+    </table>
+
+
+
+    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+        <input type="hidden" name="cid" value="<?php echo $_SESSION['cid'];?>">
+        <button type="submit" class="btn btn-success">Piazza ordine</button>
+    </form>
+
+
+
+</div>
+
+
+
+
+
+<?php
+}?>
+
+
+
+
+
+
+
+
+
+<?php include_once("../components/script_bstrp.php");?>
+</body>

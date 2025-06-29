@@ -233,3 +233,9 @@ body {
     min-width: 320px;
     max-width: 90vw;
 }
+
+.input-piccolo {
+    width: 50px;
+    font-size: 15px;
+    padding: 2px;
+}
