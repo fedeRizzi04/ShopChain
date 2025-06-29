@@ -19,6 +19,11 @@ if(isset($_POST, $_POST['rimuovi_carrello'])){
     unset($_POST['rimuovi_carrello']);
 }
 
+if(isset($_POST, $_POST['modifica_quant'])){
+    modifica_pezzi_carrello(intval($_POST['pezzi_modifica']), $_POST['cliente_modifica'], $_POST['negozio_modifica'], $_POST['prod_modifica']);
+    unset($_POST['modifica_quant']);
+}
+
 
 $cart = Array();
 $totale = 0;
@@ -62,9 +67,9 @@ if(count($cart) == 0){
                     <td> <?php echo $record['prezzo'] . "€";?> </td>
                     <td> 
                         <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                            <input type="hidden" name="prod_modifica" value=<?php $record['prodotto'];?>>
-                            <input type="hidden" name="negozio_modifica" value=<?php $record['negozio'];?>>
-                            <input type="hidden" name="cliente_modifica" value=<?php $_SESSION['cid'];?>>
+                            <input type="hidden" name="prod_modifica" value=<?php echo $record['prodotto'];?>>
+                            <input type="hidden" name="negozio_modifica" value=<?php echo $record['negozio'];?>>
+                            <input type="hidden" name="cliente_modifica" value=<?php echo $_SESSION['cid'];?>>
                             <input type="number" name="pezzi_modifica" value="<?php echo $record['pezzi'];?>" min="1" max="<?php echo $record['disp'];?>" class="input-piccolo">
                             <button type="submit" name="modifica_quant" class="btn btn-sm btn-warning">Modifica</button>
                         </form>    

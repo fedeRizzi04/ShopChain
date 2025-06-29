@@ -134,7 +134,7 @@ function rimozione_elementi_carrello($cliente, $negozio, $prodotto){
 
 }
 
-function modifica_pezzi_carrello($cliente, $negozio, $prodotto, $pezzi){
+function modifica_pezzi_carrello($pezzi, $cliente, $negozio, $prodotto){
     $conn = open_pg_connection();
     set_search_path($conn);
 
