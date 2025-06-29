@@ -57,7 +57,7 @@ create table ordine(
     via_civico varchar(100) not null, 
     data_ordine date not null, 
     data_consegna date not null, 
-    totale_scontato integer default 0 not null,
+    totale_scontato numeric default 0 not null,
     sconto integer not null, 
     cliente uuid not null references cliente(id) on update cascade,
     check (sconto in (0, 5, 15, 30)), -- percentuale 
