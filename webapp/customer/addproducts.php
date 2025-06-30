@@ -120,7 +120,7 @@ if($result && pg_num_rows($result) > 0){
                     <p class="scheda-descrizione"><?php echo $row['descrizione']; ?></p>
                     
                     <div class="scheda-dettagli">
-                        <small><strong>Negozio in:</strong> <?php echo $row['via']; ?>, <?php $row['citta']; ?></small>
+                        <small><strong>Negozio in:</strong> <?php echo $row['via']; ?>, <?php echo $row['citta']; ?></small>
                         <small><strong>Disponibilità:</strong> <?php echo $row['pezzi']; ?> pz.</small>
                     </div>
 
