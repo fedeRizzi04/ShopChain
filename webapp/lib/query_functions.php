@@ -56,6 +56,7 @@ function option_negozio(){
     $sql = "
         select codice, via_civico, citta
         from negozio
+        where attivo = true
     ";
 
     $result = pg_prepare($conn, "sel", $sql); 
