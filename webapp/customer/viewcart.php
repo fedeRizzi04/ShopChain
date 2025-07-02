@@ -27,15 +27,23 @@ if(isset($_POST, $_POST['modifica_quant'])){
 if(isset($_POST, $_POST['piazza_ordine'])){
 
     $sconto = isset($_POST['sconto_ordine']) ? intval($_POST['sconto_ordine']) : 0;  
-    piazza_ordine($_POST['cid'], $sconto); 
+    $msg = piazza_ordine($_POST['cid'], $sconto); 
     unset($_POST['piazza_ordine']);
+    if(empty($msg)){
     ?>
-    <!-- qua sarebbe un if, se è andato bene success, se no danger-->
-    <div class="container mt-4">
-        <div class="alert alert-success" role="alert">
-            <p>Ordine effettuato con successo!</p>
-        </div>
-    </div> 
+        
+        <div class="container mt-4">
+            <div class="alert alert-success" role="alert">
+                <p>Ordine effettuato con successo!</p>
+            </div>
+        </div> 
+    <?php } else{ ?> 
+        <div class="container mt-4">
+            <div class="alert alert-danger" role="alert">
+                <p><?php echo $msg;?></p>
+            </div>
+        </div> 
+    <?php } ?> 
 <?php
 }
 

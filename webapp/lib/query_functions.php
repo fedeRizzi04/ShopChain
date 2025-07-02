@@ -153,22 +153,27 @@ function modifica_pezzi_carrello($pezzi, $cliente, $negozio, $prodotto){
 
 }
 
-function piazza_ordine($cliente, $sconto){
 
+function piazza_ordine($cliente, $sconto){
     $conn = open_pg_connection();
     set_search_path($conn);
+    $ritorno = null;
 
     $sql = "select * from ordine_utente_carrello($1, $2)";
     $params = array($cliente, $sconto); 
 
-    $result = pg_prepare($conn, "sel_cmd", $sql);
-    $result = pg_execute($conn, "sel_cmd", $params);
+    $result = @pg_prepare($conn, "sel_cmd", $sql);
+    $result = @pg_execute($conn, "sel_cmd", $params);
 
-    // qua poi andare a vedere il flag ritornato dalla select, quindi cambiare returns void in returns boolean alla funzione plpgsql. Poi alert danger se false, se no alert success. 
+    if(!$result){
+        $err = pg_last_error($conn);
+        $ritorno = strtok($err, "\n");
+    }else{
+        $ritorno = "";
+    }
 
-    close_pg_connection($conn); 
-
-    return $result;
+    close_pg_connection($conn);
+    return $ritorno;
 
 }
 
@@ -207,10 +212,6 @@ function option_sconto($punti){
     if($punti >= 300){
         echo '<option value="30">Sconto del 30% (-300 punti)</option>';
     }
-
-    
-
-
 
 }
 
