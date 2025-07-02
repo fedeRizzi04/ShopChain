@@ -18,6 +18,8 @@ function select_prodotti($negozio, $nomeprod, $ordinamento){
     $params = [];
     $idparam = 1;
 
+    $where[] = "i.pezzi > 0"; 
+
     if(!empty($negozio)){
         $where[] = "n.codice = $".$idparam;
         $params[] = $negozio;
