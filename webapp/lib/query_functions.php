@@ -215,4 +215,28 @@ function option_sconto($punti){
 
 }
 
+// $cliente = null --> nessun filtro sulla tabella ordine
+function visualizza_ordini($cliente){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select codice, data_ordine, data_consegna, cliente
+        from ordine
+    ";
+    $params = Array();
+
+    if(!is_null($cliente)){
+        $sql = $sql . " where cliente = $1";
+        $params[] = $cliente;
+    }
+
+    $result = pg_prepare($conn, "sel_ord", $sql);
+    $result = pg_execute($conn, "sel_ord", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
 ?>

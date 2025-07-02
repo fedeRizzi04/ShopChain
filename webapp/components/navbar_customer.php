@@ -19,11 +19,11 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item">
                   <a class="nav-link" href="viewcart.php">Visualizza carrello</a>
                 </li>
-<!-- 
+ 
                 <li class="nav-item">
                   <a class="nav-link" href="vieworders.php">Visualizza ordini</a>
                 </li>
--->             
+          
                 <li class="nav-item">
                   <a class="nav-link" href="/index.php?log=del">Logout</a>
                 </li>
