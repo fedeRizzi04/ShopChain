@@ -158,3 +158,22 @@ begin
 end;
 $$ language 'plpgsql';
 
+
+-- Funzione che restituisce i punti sulla tessera del cliente. Restituisce -1 se non ha la tessera
+create or replace function punti_tessera(uuid) returns integer as
+$$
+declare puntiTessera tessera.punti%TYPE;
+begin
+
+    select punti into puntiTessera 
+    from tessera
+    where cliente = $1;
+
+    if not found then
+        return -1;
+    end if;
+
+    return puntiTessera;
+end;
+$$ language 'plpgsql'; 
+
