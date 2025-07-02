@@ -39,7 +39,7 @@ if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
 
 if(!empty($error_msg)){
 ?>
- <div class="alert alert-danger" role="alert">
+ <div class="alert alert-danger text-center" role="alert">
     <p><?php echo $error_msg; ?></p>
   </div>
   <?php 

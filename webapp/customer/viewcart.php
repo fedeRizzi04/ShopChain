@@ -33,13 +33,13 @@ if(isset($_POST, $_POST['piazza_ordine'])){
     ?>
         
         <div class="container mt-4">
-            <div class="alert alert-success" role="alert">
+            <div class="alert alert-success text-center" role="alert">
                 <p>Ordine effettuato con successo!</p>
             </div>
         </div> 
     <?php } else{ ?> 
         <div class="container mt-4">
-            <div class="alert alert-danger" role="alert">
+            <div class="alert alert-danger text-center" role="alert">
                 <p><?php echo $msg;?></p>
             </div>
         </div> 
@@ -62,7 +62,7 @@ if(count($cart) == 0){
 ?>
 <div class="container mt-4">
 
-    <div class="alert alert-warning" role="alert">
+    <div class="alert alert-warning text-center" role="alert">
         <p>Il tuo carrello è vuoto</p>
     </div>
 </div>

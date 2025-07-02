@@ -232,6 +232,8 @@ function visualizza_ordini($cliente){
         $params[] = $cliente;
     }
 
+    $sql = $sql . " order by codice"; 
+
     $result = pg_prepare($conn, "sel_ord", $sql);
     $result = pg_execute($conn, "sel_ord", $params);
 

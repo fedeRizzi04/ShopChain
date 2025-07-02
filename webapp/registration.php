@@ -39,7 +39,7 @@ if(isset($_SESSION['user']) && isset($_SESSION['role'])){
 
 if(!empty($error_msg)){
 ?>
-<div class="alert alert-danger" role="alert">
+<div class="alert alert-danger text-center" role="alert">
     <p><?php echo $error_msg; ?></p>
 </div>
 <?php 
@@ -47,7 +47,7 @@ if(!empty($error_msg)){
 
 if(!empty($success_msg)){
 ?>
-<div class="alert alert-success" role="alert">
+<div class="alert alert-success text-center" role="alert">
     <p><?php echo $success_msg; ?></p>
 </div>
 <?php 

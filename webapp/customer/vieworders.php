@@ -31,7 +31,7 @@ if(isset($_POST, $_POST['ordine_id'])){
 
     if(count($ordini) == 0){ ?>
         <div class="container mt-4">
-            <div class="alert alert-danger text-center" role="alert">
+            <div class="alert alert-warning text-center" role="alert">
                     <p>Non hai effettuato ordini.</p>
             </div>
         </div>
@@ -40,7 +40,7 @@ if(isset($_POST, $_POST['ordine_id'])){
 
     <div class="container mt-4">
 
-        <table class="table table-bordered table-striped">
+        <table class="table table-bordered table-striped text-center">
             <thead class="table-dark">
                 <tr>
                     <th>Numero ordine</th>

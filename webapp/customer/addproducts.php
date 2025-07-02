@@ -77,7 +77,7 @@ if(isset($_POST['aggiungi_carrello'])){
 
 if(!empty($success_msg)){?>
 <div class="container mt-5">
-        <div class="alert alert-success" role="alert">
+        <div class="alert alert-success text-center" role="alert">
             <p><?php echo $success_msg;?> </p>
         </div>
     </div>
@@ -86,7 +86,7 @@ if(!empty($success_msg)){?>
 
 if(!empty($error_msg)){?>
 <div class="container mt-5">
-        <div class="alert alert-danger" role="alert">
+        <div class="alert alert-danger text-center" role="alert">
             <p><?php echo $error_msg;?> </p>
         </div>
     </div>
@@ -148,7 +148,7 @@ if($result && pg_num_rows($result) > 0){
 } else {
 ?>
     <div class="container mt-5">
-        <div class="alert alert-danger" role="alert">
+        <div class="alert alert-danger text-center" role="alert">
             <p>Nessun prodotto disponibile con i filtri di ricerca impostati.</p>
         </div>
     </div>
