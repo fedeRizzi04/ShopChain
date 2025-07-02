@@ -252,25 +252,25 @@ for each row execute procedure refresh_azioni_tessera_function();
 create or replace function aggiornamento_inventario_function() returns trigger as
 $$
 declare 
-    pezziDisponibili inventario.pezzi%TYPE;
+    r record;
     scontoOrdine ordine.sconto%TYPE; 
     totScontato ordine.totale_scontato%TYPE; 
     scontoApplicabile numeric(8,2); 
 begin
 
-    select pezzi into pezziDisponibili
-    from inventario
+    select pezzi, p.nome as nome_prod, n.via_civico, n.citta  into r
+    from inventario i inner join prodotto p on p.codice = i.prodotto inner join negozio n on n.codice = i.negozio
     where prodotto = new.prodotto and negozio = new.negozio;
 
     if found then
-        if pezziDisponibili >= new.pezzi then 
+        if r.pezzi >= new.pezzi then 
             update inventario set pezzi = pezzi - new.pezzi where negozio = new.negozio and prodotto = new.prodotto;
         else
-            raise info 'Impossibile completare questo inserimento: il negozio non ha un numero di pezzi sufficiente del prodotto'; 
+            raise exception 'Impossibile completare questa operazione: il negozio in %, % non ha un numero di pezzi sufficiente del prodotto %', r.via_civico, r.citta, r.nome_prod; 
             return null;
         end if;
     else    
-        raise info 'Impossibile completare questo inserimento: il negozio non ha il prodotto nel suo inventario in questo momento';
+        raise exception 'Impossibile completare questa operazione: il negozio in %, % non ha il prodotto % nel suo inventario in questo momento', r.via_civico, r.citta, r.nome_prod;
         return null;
     end if;
 
