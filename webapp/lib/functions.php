@@ -111,6 +111,20 @@ function check_login(){
     }
 }
 
+function fetch_query($res){
+
+    $app = Array();
+
+    if($res){
+        while($row = pg_fetch_assoc($res)){
+            $app[] = $row;
+        }
+    }
+
+    return $app;
+
+}
+
 
 
 

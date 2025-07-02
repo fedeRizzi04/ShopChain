@@ -16,7 +16,69 @@ echo "<body>";
 
 if(isset($_POST, $_POST['ordine_id'])){
 
-    
+
+    $arr = dettagli_ordine($_POST['ordine_id']); 
+    $tot = 0;
+
+    $det_prod = fetch_query($arr[0]);
+    $det_cliente = fetch_query($arr[1]); // solo una riga ha, $det_cliente[0] contiene le informazioni.
+
+    if(count($det_prod) == 0){
+    ?>    
+        <div class="alert alert-warning text-center mt-5" role="alert">
+                <p>L'ordine non contiene alcun prodotto</p>
+        </div>
+    <?php
+    }else{
+    ?>  
+        <div class="container">
+            <table class="table table-bordered table-striped text-center mt-5">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Prodotto</th>
+                        <th>Negozio</th>
+                        <th>Prezzo unitario</th>
+                        <th>Pezzi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    foreach($det_prod as $record){ 
+                        $tot += $record['pezzi'] * $record['prezzo_unitario']; ?>
+                        <tr>
+                            <td><?php echo $record['nome']; ?></td>
+                            <td><?php echo $record['via_civico'] . ", " . $record['citta']; ?></td>
+                            <td><?php echo $record['prezzo_unitario']; ?> €</td>
+                            <td><?php echo $record['pezzi']; ?></td>
+                        </tr>
+                    <?php } ?>
+                    <tr class="table-secondary">
+                        <td colspan="3" class="text-end">Totale:</td>
+                        <td><?php echo number_format($tot, 2, ',', '.'); ?> €</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <div class="alert alert-info text-center" role="alert">
+                <?php
+                if($det_cliente[0]['sconto'] > 0){ ?>
+                    <p>Sconto applicato: <?php echo $det_cliente[0]['sconto']; ?>%</p>
+                    <p>Totale scontato: <?php echo $det_cliente[0]['totale_scontato']?> €</p>
+                <?php }else{ ?>
+                    <p>Nessuno sconto applicato</p>
+                <?php } ?>
+                <p>Consegna a: <?php echo $det_cliente[0]['via_civico'] . ", " . $det_cliente[0]['citta']; ?></p>
+                <p>Intestatario: <?php echo $det_cliente[0]['nome'] . " " . $det_cliente[0]['cognome']; ?></p>
+            </div>
+                
+            <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+                <button type="submit" class="btn btn-link p-0">Torna agli ordini</button>
+            </form>
+
+        </div>
+    <?php    
+    }
 
 }else{
 

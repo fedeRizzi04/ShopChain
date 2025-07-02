@@ -241,4 +241,40 @@ function visualizza_ordini($cliente){
     return $result;
 }
 
+
+function dettagli_ordine($nordine){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    //dettagli su prodotti, pezzi e prezzi
+
+    $sql = "
+        select p.nome, n.via_civico, n.citta, d.pezzi, round((prezzo_totale / pezzi) :: numeric, 2) as prezzo_unitario
+        from dettaglio d inner join negozio n on d.negozio = n.codice 
+        inner join prodotto p on d.prodotto = p.codice 
+        where d.ordine = $1
+        ";
+    $params1 = array($nordine);
+
+    $result1 = pg_prepare($conn, "sel_det", $sql);
+    $result1 = pg_execute($conn, "sel_det", $params1);
+
+    // altre info su ordine
+    $sql2 = "
+        select sconto, totale_scontato, o.via_civico, o.citta, nome, cognome
+        from ordine o inner join cliente c on o.cliente = c.id 
+        where o.codice = $1
+    ";
+
+    $params2 = array($nordine);
+
+    $result2 = pg_prepare($conn, "sel_det2", $sql2);
+    $result2 = pg_execute($conn, "sel_det2", $params2);
+
+
+    close_pg_connection($conn);
+    return array($result1, $result2);
+}
+
 ?>
