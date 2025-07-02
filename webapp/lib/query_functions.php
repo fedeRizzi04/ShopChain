@@ -172,4 +172,46 @@ function piazza_ordine($cliente, $sconto){
 
 }
 
+function punti_tessera_cliente($cliente){
+
+    $punti = -1;
+
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $sql = "select * from punti_tessera($1)";
+    $params = array($cliente);
+    
+    $result = pg_prepare($conn, "sel_pnt", $sql);
+    $result = pg_execute($conn, "sel_pnt", $params); 
+
+    if($result && $row = pg_fetch_assoc($result)){
+        $punti = $row['punti_tessera']; 
+    }
+
+    close_pg_connection($conn); 
+    return $punti; 
+}
+
+
+function option_sconto($punti){
+
+    if($punti >= 100){
+        echo '<option value="5">Sconto del 5% (-100 punti)</option>';
+    }
+    
+    if($punti >= 200){
+        echo '<option value="15">Sconto del 15% (-200 punti)</option>';
+    }
+
+    if($punti >= 300){
+        echo '<option value="30">Sconto del 30% (-300 punti)</option>';
+    }
+
+    
+
+
+
+}
+
 ?>

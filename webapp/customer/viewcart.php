@@ -26,8 +26,8 @@ if(isset($_POST, $_POST['modifica_quant'])){
 
 if(isset($_POST, $_POST['piazza_ordine'])){
 
-    // per ora sconto = 0 sempre. 
-    piazza_ordine($_POST['cid'], 0); 
+    $sconto = isset($_POST['sconto_ordine']) ? intval($_POST['sconto_ordine']) : 0;  
+    piazza_ordine($_POST['cid'], $sconto); 
     unset($_POST['piazza_ordine']);
     ?>
     <!-- qua sarebbe un if, se è andato bene success, se no danger-->
@@ -115,9 +115,23 @@ if(count($cart) == 0){
 
 
 
-    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="d-flex align-items-center gap-3 mt-3">
         <input type="hidden" name="cid" value="<?php echo $_SESSION['cid'];?>">
         <button type="submit" name="piazza_ordine" class="btn btn-success">Piazza ordine</button>
+
+        <?php
+        $puntitessera = punti_tessera_cliente($_SESSION['cid']);
+
+        if($puntitessera >= 100){ ?>
+            <div class="ms-2">
+                <label for="sconto_ordine" class="form-label mb-0 me-2">Applica sconto:</label>
+
+                <select name="sconto_ordine" id="sconto_ordine" class="form-select d-inline-block" style="width:auto; min-width:180px;">
+                    <option value="0">Nessuno</option>
+                    <?php option_sconto($puntitessera);?> 
+                </select>
+            </div>
+        <?php } ?>
     </form>
 
 
