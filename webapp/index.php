@@ -33,6 +33,7 @@ if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
   unset($_SESSION['user']);
   unset($_SESSION['role']);
   unset($_SESSION['cid']);
+  unset($_SESSION['filtri_customer']); 
   $logged = null;
 }
 
@@ -76,7 +77,7 @@ if(is_null($logged)){
     <h3 class="text-center mb-4">Autenticazione</h3>
 
     <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-      
+
       <div class="row mb-3">
         <label for="user-usr" class="col-sm-3 col-form-label">Username</label>
         <div class="col-sm-9">

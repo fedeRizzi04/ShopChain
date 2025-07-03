@@ -125,7 +125,7 @@ if(count($cart) == 0){
 
     <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="d-flex align-items-center gap-3 mt-3">
         <input type="hidden" name="cid" value="<?php echo $_SESSION['cid'];?>">
-        <button type="submit" name="piazza_ordine" class="btn btn-success">Piazza ordine</button>
+        <button type="submit" name="piazza_ordine" class="btn btn-success">Conferma ordine</button>
 
         <?php
         $puntitessera = punti_tessera_cliente($_SESSION['cid']);

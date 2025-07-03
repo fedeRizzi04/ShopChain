@@ -9,12 +9,10 @@ if (session_status() === PHP_SESSION_NONE) {
     <nav class="navbar navbar-expand-lg bg-body-tertiary navbar-personalizzata">
         <div class="container-fluid">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                  <a class="nav-link" href="/customer/home.php">Home</a>
-                </li>
+                
 
                 <li class="nav-item">
-                  <a class="nav-link" href="/customer/addproducts.php">Aggiungi prodotti</a>
+                  <a class="nav-link" href="/customer/home.php">Aggiungi prodotti</a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="viewcart.php">Visualizza carrello</a>

@@ -109,7 +109,7 @@ function visualizzacarrello($cliente){
     inner join prodotto p on c.prodotto = p.codice
     inner join negozio n on c.negozio = n.codice
     where cliente = $1 
-    order by c.prodotto
+    order by c.prodotto, c.negozio
     "; 
 
     $params = array($cliente);
