@@ -34,6 +34,10 @@ if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
   unset($_SESSION['role']);
   unset($_SESSION['cid']);
   unset($_SESSION['filtri_customer']); 
+  unset($_SESSION['negozio_filtri']);
+  unset($_SESSION['nomeprod_filtri']);
+  unset($_SESSION['ordinamento_filtri']);
+
   $logged = null;
 }
 
