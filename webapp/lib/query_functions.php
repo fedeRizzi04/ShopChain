@@ -399,7 +399,7 @@ function inventario_negozio($negozio){
 
 // modifica il prezzo di un prodotto nell'inventario di un negozio
 function modifica_prezzo_inventario($negozio, $prodotto, $prezzo){
-    
+
     $conn = open_pg_connection();
     set_search_path($conn); 
 
@@ -411,5 +411,22 @@ function modifica_prezzo_inventario($negozio, $prodotto, $prezzo){
 
     close_pg_connection($conn);
     return $result;
+}
+
+
+function info_prodotto_modale($codprodotto){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "select nome, immagine from prodotto where codice = $1"; 
+    $params = array($codprodotto);
+
+    $result = pg_prepare($conn, "sel_prod", $sql);
+    $result = pg_execute($conn, "sel_prod", $params);
+
+    close_pg_connection($conn);
+    return $result;
+
 }
 ?>

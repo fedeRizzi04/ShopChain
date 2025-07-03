@@ -12,6 +12,9 @@ include_once("../lib/query_functions.php");
 
 include_once("../components/head.php"); 
 
+$mostramodale = false;
+$modelem = [];
+
 
 echo "<body>";
 ?>
@@ -63,6 +66,18 @@ if(isset($_POST, $_POST['modifica_prezzo'])){
 }
 
 
+if(isset($_POST, $_POST['modale_rif'])){
+
+  $mostramodale = true;
+  $modelem = [
+        'codnegozio'    => $_POST['negozio_rif'],
+        'codprodotto' => $_POST['prodotto_rif']
+    ];
+  unset($_POST['modale_rif']); 
+
+}
+
+
 if(isset($_POST, $_POST['codnegozio'])){
   $codnegozio = $_POST['codnegozio'];
   $res = info_negozio($codnegozio); 
@@ -111,7 +126,7 @@ if(isset($_POST, $_POST['codnegozio'])){
                 <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
                   <input type="hidden" name="negozio_rif" value="<?php echo $record['negozio'];?>">
                   <input type="hidden" name="prodotto_rif" value="<?php echo $record['codice'];?>">
-                  <button type="submit" name="ordine_fornitore" class="btn btn-sm btn-success">Rifornisci</button>
+                  <button type="submit" name="modale_rif" class="btn btn-sm btn-success">Rifornisci</button>
                   <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
                 </form>
               </td>
@@ -125,6 +140,47 @@ if(isset($_POST, $_POST['codnegozio'])){
   <?php
   }
 
+}
+
+
+
+if($mostramodale){ 
+  
+  $res = info_prodotto_modale($modelem['codprodotto']); 
+  $prod = fetch_query($res);
+  ?>
+
+  <div class="overlay-modale">
+    <div class="contenuto-modale">
+        <form method="POST" action="">
+          <input type="hidden" name="codnegozio" value="<?php $modelem['codnegozio']; ?>">
+
+            <div class="text-center mb-3">
+                <?php if(!empty($prod[0]['immagine'])){ ?>
+                    <img src="<?php echo $prod[0]['immagine']; ?>" alt="Immagine prodotto" style="max-height:120px;">
+                <?php }else{ ?>
+                    <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile" style="max-height:120px;">
+                <?php } ?>
+            </div>
+            <h5 class="mb-2"><?php echo $prod[0]['nome']; ?></h5>
+            <div class="mb-3">
+                <label for="quantita">Quantità da rifornire:</label>
+                <input type="number" name="quantita" id="quantita" min="1" value="1" class="form-control" style="width:100px;display:inline-block;" required>
+            </div>
+
+            <input type="hidden" name="idprod" value="<?php echo $modelem['codprodotto']; ?>">
+            <input type="hidden" name="idnegozio" value="<?php echo $modelem['codnegozio']; ?>">
+            <button type="submit" name="rifornisci_prodotto" class="btn btn-success">Conferma</button>
+
+            <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" style="display:inline;">
+              <input type="hidden" name="codnegozio" value="<?php echo $modelem['codnegozio']; ?>">
+              <button type="submit" class="btn btn-secondary ms-2">Annulla</button>
+            </form>
+        </form>
+    </div>
+  </div>
+
+<?php
 }
 
 ?>
