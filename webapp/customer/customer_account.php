@@ -15,6 +15,7 @@ check_login();
 include_once("../components/head.php");
 include_once("../components/navbar_customer.php"); 
 $mostramodale = false;
+$tessera = false;
 
 echo "<body>";
 
@@ -60,7 +61,7 @@ if(isset($_POST, $_POST['cambia_password'])){
     if(!empty($error_msg)){
         ?>
         <div class="container">
-            <div class="alert alert-danger text-center" role="alert">
+            <div class="alert alert-danger text-center mt-2" role="alert">
                 <p><?php echo $error_msg; ?></p>
             </div>
         </div>
@@ -73,7 +74,7 @@ if(isset($_POST, $_POST['cambia_password'])){
         if($res){
             ?>
         <div class="container">
-            <div class="alert alert-success text-center" role="alert">
+            <div class="alert alert-success text-center mt-2" role="alert">
                 <p>Password modificata correttamente</p>
             </div>
         </div>
@@ -154,6 +155,39 @@ if($mostramodale){ ?>
 <?php 
 } 
 
+$res = restituisci_tessera($_SESSION['cid']);
+if(pg_num_rows($res) > 0){
+    $record_tessera = fetch_query($res); 
+    ?>
+    <div class="container mt-2">
+        <div class="d-flex justify-content-center">
+                <div class="card h-100 scheda-prodotto">
+                    
+                    <div class="scheda-immagine-wrapper">
+                        
+                        <img src="../images/tessera.png" alt="Immagine non disponibile">
+                        
+                    </div>
+
+                    <div class="card-body p-3 d-flex flex-column">
+                        
+                        
+                        <div class="scheda-dettagli">
+                            <small><strong>Tessera emessa dal negozio in </strong> <?php echo $record_tessera[0]['via_civico']; ?>, <?php echo $record_tessera[0]['citta']; ?></small>
+                            <small><strong>Emessa in data:</strong> <?php echo $record_tessera[0]['data_richiesta']; ?></small>
+                        </div>
+
+                        <div class="scheda-prezzo">
+                            <?php echo $record_tessera[0]['punti']; ?> pt
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+<?php
+}
 include_once("../components/script_bstrp.php");
 ?>
 </body>

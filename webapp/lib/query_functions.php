@@ -314,4 +314,25 @@ function modifica_indirizzo_cliente($cliente, $via_civico, $citta){
     return $result;
 }
 
+// restituisce la tessera (se esiste) di un cliente
+function restituisci_tessera($cliente){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select t.punti, t.data_richiesta, n.via_civico, n.citta
+        from tessera t inner join negozio n on t.negozio = n.codice
+        where t.cliente = $1
+    ";
+    $params = array($cliente); 
+
+    $result = pg_prepare($conn, "sel_tes", $sql);
+    $result = pg_execute($conn, "sel_tes", $params); 
+
+    close_pg_connection($conn);
+
+    return $result;
+}
+
 ?>
