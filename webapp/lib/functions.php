@@ -38,7 +38,6 @@ function login($user, $pw) {
     if($row = pg_fetch_assoc($result)){
         
         if(!is_null($row['id'])){
-            echo $row['disabilitato']; 
             if($row['disabilitato'] === 'f' || !$row['disabilitato']){
                 $usr = $row['username'];
                 $role = ($row['cliente'] === null) ? "manager" : "customer"; 

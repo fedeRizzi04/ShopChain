@@ -23,15 +23,21 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item">
                   <a class="nav-link" href="vieworders.php">Visualizza ordini</a>
                 </li>
-          
-                <li class="nav-item">
-                  <a class="nav-link" href="/index.php?log=del">Logout</a>
-                </li>
-
-                <li class="nav-item">
-                  <a class="nav-link" href="customer_account.php"><i class="bi bi-person-circle icona-account"></i></a>
-                </li>
             </ul>
-        </div>
+
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+            <li class="nav-item">
+                <a class="nav-link" href="customer_account.php">
+                  <i class="bi bi-person-circle icona-account"></i>
+                </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="/index.php?log=del"><i class="bi bi-box-arrow-right icona-account"></i></a>
+            </li>
+
+        </ul>
+      </div>
     </nav>
 </div> 

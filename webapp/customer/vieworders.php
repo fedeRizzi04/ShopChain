@@ -73,7 +73,7 @@ if(isset($_POST, $_POST['ordine_id'])){
             </div>
                 
             <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                <button type="submit" class="btn btn-link p-0">Torna agli ordini</button>
+                <button type="submit" class="btn btn-link p-0 "><i class="bi bi-arrow-left freccia-indietro"></i></button>
             </form>
 
         </div>

@@ -6,6 +6,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+$error_msg = "";
+$success_msg = "";
+
 include_once("../lib/query_functions.php"); 
 check_login(); 
 
@@ -40,6 +43,47 @@ if(isset($_POST, $_POST['modifica_indirizzo'])){
     unset($_POST['modifica_indirizzo']); 
 }
 
+if(isset($_POST, $_POST['cambia_password'])){
+
+    
+    $usr = $_SESSION['user'];
+    $psw = $_POST['oldpsw'];
+    $arr = login($usr, $psw); 
+    if(is_null($arr[0]) || is_null($arr[1])){
+        $error_msg = "Credenziali errate, ripetere il login"; 
+    }else if(!empty($arr[2])){
+        $error_msg = $arr[2]; 
+    }else{
+        $success_msg = "loggato"; 
+    }
+
+    if(!empty($error_msg)){
+        ?>
+        <div class="container">
+            <div class="alert alert-danger text-center" role="alert">
+                <p><?php echo $error_msg; ?></p>
+            </div>
+        </div>
+        <?php
+    }
+
+    if(!empty($success_msg)){
+        $res = cambia_password($_SESSION['user'], $_POST['newpsw']); 
+
+        if($res){
+            ?>
+        <div class="container">
+            <div class="alert alert-success text-center" role="alert">
+                <p>Password modificata correttamente</p>
+            </div>
+        </div>
+        <?php
+        }
+    }
+
+
+}
+
 
 ?>
 <div class="container mt-3">
@@ -50,7 +94,7 @@ if(isset($_POST, $_POST['modifica_indirizzo'])){
     ?>
 
     <div class="row">
-        <div class="card p-3 col-4">
+        <div class="card p-3 col-6">
 
             <div class="mb-2">
                 <p>Le tue informazioni di consegna</p>
@@ -72,6 +116,14 @@ if(isset($_POST, $_POST['modifica_indirizzo'])){
                     </form>
                 </div>
             </div>
+        </div>
+
+
+
+        <div class="col-6">
+            <?php
+            include_once("../components/card_cp.php");
+            ?>
         </div>
 
     </div>
