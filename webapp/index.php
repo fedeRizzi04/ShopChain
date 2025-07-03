@@ -76,7 +76,7 @@ if(is_null($logged)){
     <h3 class="text-center mb-4">Autenticazione</h3>
 
     <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-      <!-- Username -->
+      
       <div class="row mb-3">
         <label for="user-usr" class="col-sm-3 col-form-label">Username</label>
         <div class="col-sm-9">
@@ -84,7 +84,6 @@ if(is_null($logged)){
         </div>
       </div>
 
-      <!-- Password -->
       <div class="row mb-4">
         <label for="user-psw" class="col-sm-3 col-form-label">Password</label>
         <div class="col-sm-9">
@@ -92,13 +91,11 @@ if(is_null($logged)){
         </div>
       </div>
 
-      <!-- Login Button -->
       <div class="text-center mb-3">
         <button type="submit" class="btn btn-primary">Login</button>
       </div>
     </form>
 
-    <!-- Registrazione link -->
     <div class="text-start">
       <span>Non hai un account?</span>
       <a href="registration.php" class="btn btn-outline-secondary ms-2">Registrati come cliente</a>

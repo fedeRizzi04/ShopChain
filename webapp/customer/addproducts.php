@@ -66,13 +66,19 @@ if(isset($_POST['aggiungi_carrello'])){
 
     $res = aggiungicarrello($_SESSION['cid'], $array['idnegozio'], $array['idprod'], $array['qt']);
 
-    if(!$res){
+    unset($_POST['aggiungi_carrello']);
+    $_SESSION['msg'] = $res;
+    redirect($_SERVER['PHP_SELF']); 
+}
+
+if(isset($_SESSION['msg'])){
+
+    if(!$_SESSION['msg']){
         $success_msg = "Prodotto inserito nel carrello con successo";
     }else{
         $error_msg = "Errore: " . $res; 
     }
-
-    unset($_POST['aggiungi_carrello']);
+    unset($_SESSION['msg']); 
 }
 
 if(!empty($success_msg)){?>

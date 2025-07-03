@@ -125,6 +125,21 @@ function fetch_query($res){
 
 }
 
+function cambia_password($user, $pass){
+
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+
+    $sql = "update utente set password = crypt($1, gen_salt('bf')) where username = $2";
+    $params = array($pass, $user);
+
+    $result = pg_prepare($conn, "upd_psw", $sql);
+    $result = pg_execute($conn, "upd_psw", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
 
 
 
