@@ -15,11 +15,50 @@ include_once("../components/head.php");
 echo "<body>";
 
 include_once("../components/navbar_manager.php");
+
+
+$res = negozi_attivi();
+$negozi = fetch_query($res); 
+
+if(count($negozi) == 0){
+
 ?>
 
+<div class="container mt-2">
+        <div class="alert alert-danger text-center" role="alert">
+            <p>Nessun negozio disponibile con i filtri di ricerca impostati.</p>
+        </div>
+</div>
 
-
-
+<?php
+}else{
+    echo '<div class="container mt-3">
+            <div class="row gx-4 gy-5">';
+    foreach($negozi as $record){ 
+?>
+        <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
+            <div class="card h-100 scheda-prodotto">
+                <div class="scheda-immagine-wrapper">
+                    <img src="../images/negozio.png" alt="Immagine non disponibile">
+                </div>
+                <div class="card-body p-3 d-flex flex-column">
+                    <h5 class="scheda-titolo"><?php echo $record['via_civico'] . ", " . $record['citta']; ?></h5>
+                    <div class="scheda-dettagli">
+                        <small><strong>Responsabile:</strong> <?php echo $record['responsabile']; ?></small>
+                    </div>
+                    <div class="scheda-pulsante-wrapper">
+                        <form method="POST" action="/manager/viewproducts.php">
+                            <input type="hidden" name="codnegozio" value="<?php echo $record['codice']; ?>">
+                            <button type="submit" name="mostraprodotti" class="btn">Mostra inventario</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+<?php
+    }    echo '</div></div>';
+}
+?>
 
 <?php
 include_once("../components/script_bstrp.php");

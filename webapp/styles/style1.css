@@ -236,7 +236,7 @@ body {
 }
 
 .input-piccolo {
-    width: 50px;
+    width: 60px;
     font-size: 15px;
     padding: 2px;
 }
@@ -264,4 +264,18 @@ body {
     font-size: 2.2rem !important;
     color: var(--colore-primario, #094067);
     vertical-align: middle;
+}
+
+.breadcrumb-personalizzata {
+  background: #f8f9fa;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.breadcrumb-personalizzata .breadcrumb-item + .breadcrumb-item::before {
+  content: " > ";
+  color: #007bff;
+  font-weight: bold;
+  font-size: 1.2em;
 }

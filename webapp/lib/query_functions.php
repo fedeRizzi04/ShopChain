@@ -335,4 +335,64 @@ function restituisci_tessera($cliente){
     return $result;
 }
 
+
+// funzioni per manager
+
+
+//restituisce i negozi attivi
+function negozi_attivi(){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+
+    $sql = " 
+        select codice, via_civico, citta, responsabile
+        from negozio
+        where attivo = true
+    "; 
+
+    $result = pg_prepare($conn, "sel_negozi", $sql);
+    $result = pg_execute($conn, "sel_negozi", []);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+function info_negozio($negozio){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+
+    $sql = "select via_civico, citta from negozio where codice = $1";
+    $params = array($negozio);
+
+    $result = pg_prepare($conn, "sel_negozio", $sql); 
+    $result = pg_execute($conn, "sel_negozio", $params);
+    
+    close_pg_connection($conn);
+    return $result;
+}
+
+// prodotti nell'inventario di un negozio:
+function inventario_negozio($negozio){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+
+    $sql = "
+        select p.codice, p.nome, i.prezzo, i.pezzi, n.codice as negozio
+        from inventario i inner join negozio n on i.negozio = n.codice
+        inner join prodotto p on p.codice = i.prodotto
+        where negozio = $1
+        order by p.codice, p.nome
+    ";
+    $params = array($negozio);
+
+    $result = pg_prepare($conn, "sel_inventario", $sql); 
+    $result = pg_execute($conn, "sel_inventario", $params);
+    
+    close_pg_connection($conn);
+    return $result;
+}
 ?>
