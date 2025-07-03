@@ -68,7 +68,7 @@ if(isset($_POST, $_POST['ordine_id'])){
                 <?php }else{ ?>
                     <p>Nessuno sconto applicato</p>
                 <?php } ?>
-                <p>Consegna a: <?php echo $det_cliente[0]['via_civico'] . ", " . $det_cliente[0]['citta']; ?></p>
+                <p>Consegna in: <?php echo $det_cliente[0]['via_civico'] . ", " . $det_cliente[0]['citta']; ?></p>
                 <p>Intestatario: <?php echo $det_cliente[0]['nome'] . " " . $det_cliente[0]['cognome']; ?></p>
             </div>
                 

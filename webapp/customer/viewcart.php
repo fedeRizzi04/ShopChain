@@ -114,9 +114,9 @@ if(count($cart) == 0){
         </tbody>
         <tfoot>
             <tr>
-                <th colspan="4" class="text-end">Totale</th>
-                <th><?php echo number_format($totale, 2) . "€"; ?></th>
-                <th colspan="2"></th>
+                <th colspan="4" class="text-end table-secondary">Totale</th>
+                <th class="table-secondary"><?php echo number_format($totale, 2) . "€"; ?></th>
+                <th colspan="2" class="table-secondary"></th>
             </tr>
         </tfoot>
     </table>
