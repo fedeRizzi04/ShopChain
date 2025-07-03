@@ -395,4 +395,21 @@ function inventario_negozio($negozio){
     close_pg_connection($conn);
     return $result;
 }
+
+
+// modifica il prezzo di un prodotto nell'inventario di un negozio
+function modifica_prezzo_inventario($negozio, $prodotto, $prezzo){
+    
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "update inventario set prezzo = $1 where negozio = $2 and prodotto = $3";
+    $params = array($prezzo, $negozio, $prodotto);  
+
+    $result = pg_prepare($conn, "upd_prezzo", $sql);
+    $result = pg_execute($conn, "upd_prezzo", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
 ?>

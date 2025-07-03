@@ -28,7 +28,42 @@ echo "<body>";
 
 
 <?php
-if(isset($_POST, $_POST['mostraprodotti'])){
+
+if(isset($_POST, $_POST['modifica_prezzo'])){
+
+  $prezzo = floatval($_POST['nuovo_prezzo']);
+  $negozio = $_POST['negozio_modifica'];
+  $prodotto = $_POST['prodotto_modifica'];
+
+  if($prezzo < 0){
+    ?>
+    <div class="alert alert-danger text-center" role="alert">
+      <p>Il prezzo non può essere negativo</p>
+    </div>
+
+    <?php
+  }else{
+    $res = modifica_prezzo_inventario($negozio, $prodotto, $prezzo);
+    if($res){
+      ?>
+      <div class="alert alert-success text-center" role="alert">
+        <p>Prezzo del prodotto modificato con successo</p>
+      </div>
+      <?php
+    }else{
+      ?>
+      <div class="alert alert-danger text-center" role="alert">
+        <p>Errore nella modifica del prezzo del prodotto</p>
+      </div>
+      <?php 
+    }
+
+  }
+  unset($_POST['modifica_prezzo']);
+}
+
+
+if(isset($_POST, $_POST['codnegozio'])){
   $codnegozio = $_POST['codnegozio'];
   $res = info_negozio($codnegozio); 
   $negozio = fetch_query($res);
@@ -63,10 +98,11 @@ if(isset($_POST, $_POST['mostraprodotti'])){
               <td><?php echo $record['nome'];?></td>
               <td>
                 <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                  <input type="number" name="nuovo_prezzo" value="<?php echo $record['prezzo'];?>" min="0" class="input-piccolo">
+                  <input type="number" name="nuovo_prezzo" value="<?php echo $record['prezzo'];?>" min="0" step="0.01" inputmode="decimale" class="input-piccolo">
                   <input type="hidden" name="negozio_modifica" value="<?php echo $record['negozio'];?>">
                   <input type="hidden" name="prodotto_modifica" value="<?php echo $record['codice'];?>">
                   <button type="submit" name="modifica_prezzo" class="btn btn-sm btn-warning">Modifica</button>
+                  <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
                 </form>
               </td>
 
@@ -76,6 +112,7 @@ if(isset($_POST, $_POST['mostraprodotti'])){
                   <input type="hidden" name="negozio_rif" value="<?php echo $record['negozio'];?>">
                   <input type="hidden" name="prodotto_rif" value="<?php echo $record['codice'];?>">
                   <button type="submit" name="ordine_fornitore" class="btn btn-sm btn-success">Rifornisci</button>
+                  <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
                 </form>
               </td>
             </tr>
