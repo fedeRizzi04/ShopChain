@@ -50,17 +50,18 @@ declare
     prezzoProdotto magazzino.prezzo%TYPE;
 begin 
     if $3 <= 0 then
-        raise info 'Impossibile piazzare un ordine da parte di un negozio verso un fornitore per un prodotto in quantità nulla o negativa';
+        raise exception 'Impossibile piazzare un ordine da parte di un negozio verso un fornitore per un prodotto in quantità nulla o negativa';
         return;
     end if;
 
     select fornitore, prezzo into fornitoreFattura, prezzoProdotto
     from magazzino
     where prodotto = $2 and pezzi >= $3
-    order by prezzo asc; 
+    order by prezzo asc
+    limit 1; 
 
     if not found then 
-        raise info 'Non sono presenti fornitori che hanno disponibilità a sufficienza del prodotto richiesto';
+        raise exception 'Non sono presenti fornitori che al momento hanno disponibilità a sufficienza del prodotto richiesto';
         return;
     end if;
 
