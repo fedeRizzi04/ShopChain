@@ -23,14 +23,14 @@ if(isset($_POST, $_POST['modale_indirizzo'])){
 if(isset($_POST, $_POST['modifica_indirizzo'])){
     $res = modifica_indirizzo_cliente($_POST['idcliente'], $_POST['via_civico'], $_POST['citta']);
     if($res){?>
-       <div class="container mt-5">
+       <div class="container mt-2">
             <div class="alert alert-success text-center" role="alert">
                 <p>Indirizzo di consegna modificato correttamente</p>
             </div>
         </div>
     <?php
     }else{ ?>
-         <div class="container mt-5">
+         <div class="container mt-2">
             <div class="alert alert-warning text-center" role="alert">
                 <p><?php pg_last_error(); ?></p>
             </div>

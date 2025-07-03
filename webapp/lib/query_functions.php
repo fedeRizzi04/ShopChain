@@ -303,7 +303,7 @@ function modifica_indirizzo_cliente($cliente, $via_civico, $citta){
     set_search_path($conn); 
 
 
-    $sql = "update cliente set via_civico = $1, $citta = $2 where id = $3";
+    $sql = "update cliente set via_civico = $1, citta = $2 where id = $3";
     $params = array($via_civico, $citta, $cliente); 
 
     $result = pg_prepare($conn, "upd_indirizzo", $sql);
