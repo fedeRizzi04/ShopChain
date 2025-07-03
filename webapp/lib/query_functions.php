@@ -277,4 +277,40 @@ function dettagli_ordine($nordine){
     return array($result1, $result2);
 }
 
+function indirizzo_cliente($cliente){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+
+    $sql = "
+        select via_civico, citta
+        from cliente
+        where id = $1
+    "; 
+    $params = array($cliente); 
+
+    $result = pg_prepare($conn, "sel_indirizzo", $sql); 
+    $result = pg_execute($conn, "sel_indirizzo", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+function modifica_indirizzo_cliente($cliente, $via_civico, $citta){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+
+    $sql = "update cliente set via_civico = $1, $citta = $2 where id = $3";
+    $params = array($via_civico, $citta, $cliente); 
+
+    $result = pg_prepare($conn, "upd_indirizzo", $sql);
+    $result = pg_execute($conn, "upd_indirizzo", $params); 
+
+    close_pg_connection($conn);
+    return $result;
+}
+
 ?>

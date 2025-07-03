@@ -27,6 +27,10 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item">
                   <a class="nav-link" href="/index.php?log=del">Logout</a>
                 </li>
+
+                <li class="nav-item">
+                  <a class="nav-link" href="customer_account.php"><i class="bi bi-person-circle icona-account"></i></a>
+                </li>
             </ul>
         </div>
     </nav>

@@ -1,0 +1,106 @@
+<?php
+ini_set("display_errors", "On"); 
+ini_set("error_reporting", E_ALL);
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+include_once("../lib/query_functions.php"); 
+check_login(); 
+
+include_once("../components/head.php");
+include_once("../components/navbar_customer.php"); 
+$mostramodale = false;
+
+echo "<body>";
+
+if(isset($_POST, $_POST['modale_indirizzo'])){ 
+    $mostramodale = true;
+    unset($_POST['modale_indirizzo']);
+}
+
+if(isset($_POST, $_POST['modifica_indirizzo'])){
+    $res = modifica_indirizzo_cliente($_POST['idcliente'], $_POST['via_civico'], $_POST['citta']);
+    if($res){?>
+       <div class="container mt-5">
+            <div class="alert alert-success text-center" role="alert">
+                <p>Indirizzo di consegna modificato correttamente</p>
+            </div>
+        </div>
+    <?php
+    }else{ ?>
+         <div class="container mt-5">
+            <div class="alert alert-warning text-center" role="alert">
+                <p><?php pg_last_error(); ?></p>
+            </div>
+        </div>
+    <?php }
+
+    unset($_POST['modifica_indirizzo']); 
+}
+
+
+?>
+<div class="container mt-3">
+
+    <?php
+    $res = indirizzo_cliente($_SESSION['cid']);
+    $indirizzo = fetch_query($res); 
+    ?>
+
+    <div class="row">
+        <div class="card p-3 col-4">
+
+            <div class="mb-2">
+                <p>Le tue informazioni di consegna</p>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-2">
+                    <strong>Indirizzo:</strong>
+                    <span><?php echo $indirizzo[0]['via_civico']; ?></span>
+                </div>
+                <div class="mb-2">
+                    <strong>Città:</strong>
+                    <span><?php echo $indirizzo[0]['citta']; ?></span>
+                </div>
+                <div class="scheda-pulsante-wrapper">
+                    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+                        <button type="submit" name="modale_indirizzo" class="btn btn-primary btn-sm">
+                            Modifica indirizzo
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<?php 
+if($mostramodale){ ?>
+    <div class="overlay-modale">
+        <div class="contenuto-modale">
+            <form method="POST" action="" class="p-3">
+                <div class="mb-3">
+                    <input type="text" id="via_civico" name="via_civico" maxlength="100" class="form-control" placeholder="Inserisci il tuo indirizzo">
+                </div>
+                <div class="mb-3">
+                    <input type="text" id="citta" name="citta" maxlength="30" class="form-control" placeholder="Inserisci la città">
+                </div>
+
+                <input type="hidden" name="idcliente" value="<?php echo $_SESSION['cid']; ?>">
+
+                <div class="d-flex justify-content-center">
+                    <input type="submit" name="modifica_indirizzo" class="btn btn-success me-2" value="Salva">
+                    <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary">Annulla</a>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php 
+} 
+
+include_once("../components/script_bstrp.php");
+?>
+</body>

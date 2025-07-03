@@ -239,3 +239,22 @@ body {
     font-size: 15px;
     padding: 2px;
 }
+
+.icona-account {
+    color: var(--colore-primario, #094067);
+    font-size: 1.7rem;
+    vertical-align: middle;
+    line-height: 1;
+    display: inline-block;
+}
+
+.stile-header {
+    color: var(--colore-primario);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(61, 169, 252, 0.07);
+}
