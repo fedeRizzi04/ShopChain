@@ -13,11 +13,13 @@ include_once("../lib/query_functions.php");
 check_login(); 
 
 include_once("../components/head.php");
+
+echo "<body>";
+
 include_once("../components/navbar_customer.php"); 
 $mostramodale = false;
 $tessera = false;
 
-echo "<body>";
 
 if(isset($_POST, $_POST['modale_indirizzo'])){ 
     $mostramodale = true;
@@ -51,7 +53,7 @@ if(isset($_POST, $_POST['cambia_password'])){
     $psw = $_POST['oldpsw'];
     $arr = login($usr, $psw); 
     if(is_null($arr[0]) || is_null($arr[1])){
-        $error_msg = "Credenziali errate, ripetere il login"; 
+        $error_msg = "Password errata, ripetere la procedura"; 
     }else if(!empty($arr[2])){
         $error_msg = $arr[2]; 
     }else{
@@ -191,3 +193,4 @@ if(pg_num_rows($res) > 0){
 include_once("../components/script_bstrp.php");
 ?>
 </body>
+</html>
