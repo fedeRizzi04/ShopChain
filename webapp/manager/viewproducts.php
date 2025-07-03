@@ -32,6 +32,31 @@ echo "<body>";
 
 <?php
 
+if(isset($_POST, $_POST['rifornisci_prodotto'])){
+
+  $negozio = $_POST['idnegozio_rif'];
+  $prodotto = $_POST['idprodotto_rif']; 
+  $pezzi =  $_POST['quantita_rif']; 
+
+  $res = rifornimento_prodotto($negozio, $prodotto, $pezzi);
+
+  if(empty($res)){ ?>
+    <div class="alert alert-success text-center" role="alert">
+      <p>Rifornimento effettuato con successo</p>
+    </div>
+  <?php
+  }else{ ?>
+
+    <div class="alert alert-danger text-center" role="alert">
+      <p><?php echo $res; ?></p>
+    </div>
+    
+  <?php
+  }
+
+  unset($_POST['rifornisci_prodotto']);
+}
+
 if(isset($_POST, $_POST['modifica_prezzo'])){
 
   $prezzo = floatval($_POST['nuovo_prezzo']);
@@ -165,11 +190,11 @@ if($mostramodale){
             <h5 class="mb-2"><?php echo $prod[0]['nome']; ?></h5>
             <div class="mb-3">
                 <label for="quantita">Quantità da rifornire:</label>
-                <input type="number" name="quantita" id="quantita" min="1" value="1" class="form-control" style="width:100px;display:inline-block;" required>
+                <input type="number" name="quantita_rif" id="quantita" min="1" value="1" class="form-control" style="width:100px;display:inline-block;" required>
             </div>
 
-            <input type="hidden" name="idprod" value="<?php echo $modelem['codprodotto']; ?>">
-            <input type="hidden" name="idnegozio" value="<?php echo $modelem['codnegozio']; ?>">
+            <input type="hidden" name="idprodotto_rif" value="<?php echo $modelem['codprodotto']; ?>">
+            <input type="hidden" name="idnegozio_rif" value="<?php echo $modelem['codnegozio']; ?>">
             <button type="submit" name="rifornisci_prodotto" class="btn btn-success">Conferma</button>
 
             <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" style="display:inline;">

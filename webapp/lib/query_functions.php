@@ -429,4 +429,27 @@ function info_prodotto_modale($codprodotto){
     return $result;
 
 }
+
+
+//rifornimento di un prodotto da parte di un negozio
+function rifornimento_prodotto($negozio, $prodotto, $pezzi){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "select * from ordine_negozio_prodotto_fornitore($1, $2, $3)";
+    $params = array($negozio, $prodotto, $pezzi);
+
+    $result = @pg_prepare($conn, "rif", $sql);
+    $result = @pg_execute($conn, "rif", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        $ritorno = strtok($err, "\n");
+    }else{
+        $ritorno = "";
+    }
+
+    close_pg_connection($conn);
+    return $ritorno;
+}
 ?>
