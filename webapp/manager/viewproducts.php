@@ -139,6 +139,7 @@ if(isset($_POST, $_POST['modale_rif'])){
 
 if(isset($_POST, $_POST['codnegozio'])){
   $codnegozio = $_POST['codnegozio'];
+  $_SESSION['negozio_inventario'] = $codnegozio;
   $res = info_negozio($codnegozio); 
   $negozio = fetch_query($res);
 
@@ -212,9 +213,18 @@ if(isset($_POST, $_POST['codnegozio'])){
         </tbody>
     </table>
   <?php
-  }
+  }?>
 
+<div class="d-flex justify-content-end mb-3">
+  <a href="/manager/addproducts.php" class="btn btn-primary">
+    <i class="bi bi-bag-plus-fill"></i> Aggiungi prodotti
+  </a>
+</div>
+
+<?php
 }
+
+
 
 
 

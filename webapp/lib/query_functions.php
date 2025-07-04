@@ -469,4 +469,12 @@ function rimuovi_prodotto_inventario($prodotto, $negozio){
     return $result;
 
 }
+
+//funzione che restituisce i prodotti che un negozio non ha nell'inventario (con un eventuale filtro sul nome)
+function select_prodotti_non_inventario($negozio, $nome){
+    
+    // se nome è vuoto allora non c'è il filtro sul nome
+
+
+}
 ?>
