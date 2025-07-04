@@ -82,21 +82,13 @@ if(is_null($logged)){
   <div class="border rounded p-4 shadow-sm mx-auto">
     <h3 class="text-center mb-4">Autenticazione</h3>
 
-    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
 
-      <div class="row mb-3">
-        <label for="user-usr" class="col-sm-3 col-form-label">Username</label>
-        <div class="col-sm-9">
-          <input type="text" class="form-control" id="user-usr" name="usr">
-        </div>
-      </div>
+        <label for="user-usr" class="col-sm-3 col-form-label">Username</label> <br>
+          <input type="text" class="form-control" id="user-usr" name="usr" required>
 
-      <div class="row mb-4">
-        <label for="user-psw" class="col-sm-3 col-form-label">Password</label>
-        <div class="col-sm-9">
-          <input type="password" class="form-control" id="user-psw" name="psw">
-        </div>
-      </div>
+        <label for="user-psw" class="col-sm-3 col-form-label">Password</label> <br>
+        <input type="password" class="form-control" id="user-psw" name="psw" required>
 
       <div class="text-center mb-3">
         <button type="submit" class="btn btn-primary">Login</button>

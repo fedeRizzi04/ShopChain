@@ -187,7 +187,7 @@ if($mostramodale){ ?>
 
 <div class="overlay-modale">
     <div class="contenuto-modale">
-        <form method="POST" action="">
+        <form method="POST" action="" class="form-personalizzata">
             <div class="text-center mb-3">
                 <?php if(!empty($modelem['immagine'])){ ?>
                     <img src="<?php echo $modelem['immagine']; ?>" alt="Immagine prodotto" style="max-height:120px;">

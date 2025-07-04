@@ -1,5 +1,5 @@
 <div class="card p-3">
-    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
 
         <div class="mb-2">
             <p>Vuoi modificare la tua password?</p>

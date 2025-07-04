@@ -14,11 +14,11 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item">
                   <a class="nav-link" href="/manager/home.php">Gestisci negozi</a>
                 </li>
-<!--                
+              
                 <li class="nav-item">
-                  <a class="nav-link" href="viewcart.php">Visualizza carrello</a>
+                  <a class="nav-link" href="/manager/insertproducts.php">Inserisci prodotti</a>
                 </li>
- 
+<!--   
                 <li class="nav-item">
                   <a class="nav-link" href="vieworders.php">Visualizza ordini</a>
                 </li>

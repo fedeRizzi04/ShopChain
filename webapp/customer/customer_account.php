@@ -112,7 +112,7 @@ if(isset($_POST, $_POST['cambia_password'])){
                     <span><?php echo $indirizzo[0]['citta']; ?></span>
                 </div>
                 <div class="scheda-pulsante-wrapper">
-                    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+                    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
                         <button type="submit" name="modale_indirizzo" class="btn btn-primary btn-sm">
                             Modifica indirizzo
                         </button>
@@ -137,7 +137,7 @@ if(isset($_POST, $_POST['cambia_password'])){
 if($mostramodale){ ?>
     <div class="overlay-modale">
         <div class="contenuto-modale">
-            <form method="POST" action="" class="p-3">
+            <form method="POST" action="<?php $_SERVER['PHP_SELF'];?>" class="form-personalizzata P-3">
                 <div class="mb-3">
                     <input type="text" id="via_civico" name="via_civico" maxlength="100" class="form-control" placeholder="Inserisci il tuo indirizzo">
                 </div>

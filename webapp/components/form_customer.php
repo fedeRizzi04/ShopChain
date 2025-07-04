@@ -1,7 +1,7 @@
 <h3 class="text-center mb-4">Registrazione</h3>
 
 <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" 
-      class="container">
+      class="container form-personalizzata">
 
   <div class="row mb-3">
     <label for="cf" class="col-sm-4 col-form-label">Codice fiscale</label>

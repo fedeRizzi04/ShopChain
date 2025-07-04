@@ -4,9 +4,8 @@ ini_set("error_reporting", E_ALL);
 include_once("../lib/query_functions.php");
 ?>
 
-<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
 
-  <!-- Nome del prodotto -->
   <div class="row mb-3">
     <label for="prodname" class="col-sm-4 col-form-label form-label">Cerca per nome del prodotto</label>
     <div class="col-sm-8">
@@ -14,7 +13,6 @@ include_once("../lib/query_functions.php");
     </div>
   </div>
 
-    <!-- Negozio -->
     <div class="row mb-3">
         <label for="negozio" class="col-sm-4 col-form-label form-label">Filtra per negozio</label>
         <div class="col-sm-8">
@@ -25,7 +23,6 @@ include_once("../lib/query_functions.php");
         </div>
     </div>
 
-    <!-- Ordinamento -->
     <div class="row mb-3">
     <label for="sort" class="col-sm-4 col-form-label form-label">Ordina per</label>
     <div class="col-sm-8">

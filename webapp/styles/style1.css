@@ -279,3 +279,69 @@ body {
   font-weight: bold;
   font-size: 1.2em;
 }
+.form-personalizzata {
+    background: rgba(255,255,255,0.85);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 12px rgba(61, 169, 252, 0.07);
+    margin-bottom: 2rem;
+}
+
+.form-personalizzata .form-label,
+.form-personalizzata label {
+    font-weight: 600;
+    color: var(--colore-primario, #094067);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.03em;
+}
+
+.form-personalizzata input[type="text"],
+.form-personalizzata input[type="number"],
+.form-personalizzata input[type="email"],
+.form-personalizzata input[type="password"],
+.form-personalizzata input[type="date"],
+.form-personalizzata input[type="search"],
+.form-personalizzata select,
+.form-personalizzata textarea {
+    border: 1.5px solid var(--colore-bordo, #dfe4ea);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    color: var(--colore-testo, #344151);
+    background: #f8fafc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin-bottom: 1rem;
+    width: 100%;
+    outline: none;
+}
+
+.form-personalizzata input:focus,
+.form-personalizzata select:focus,
+.form-personalizzata textarea:focus {
+    border-color: var(--colore-primario, #094067);
+    box-shadow: 0 0 0 2px rgba(61, 169, 252, 0.15);
+    background: #fff;
+}
+
+.form-personalizzata button,
+.form-personalizzata input[type="submit"] {
+    background: linear-gradient(45deg, var(--colore-primario, #094067), var(--colore-accento, #6fa9ec));
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 8px rgba(61, 169, 252, 0.07);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.form-personalizzata button:hover,
+.form-personalizzata input[type="submit"]:hover {
+    background: linear-gradient(45deg, var(--colore-secondario, #3da9fc), var(--colore-primario, #094067));
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 18px rgba(61, 169, 252, 0.13);
+}
+
