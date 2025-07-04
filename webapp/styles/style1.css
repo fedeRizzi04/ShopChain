@@ -345,3 +345,9 @@ body {
     box-shadow: 0 6px 18px rgba(61, 169, 252, 0.13);
 }
 
+.contenuto-modale-grande {
+    max-width: 800px;
+    width: 100%;
+    min-width: 350px;
+    padding: 2.5rem 2.5rem 2rem 2.5rem;
+}

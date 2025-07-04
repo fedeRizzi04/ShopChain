@@ -15,9 +15,20 @@ include_once("../components/head.php");
 
 echo "<body>"; 
 
-include_once("../components/navbar_manager.php");
 ?>
 <div class="container mt-3">
+
+<h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb breadcrumb-personalizzata">
+        <li class="breadcrumb-item">
+        <a href="/manager/manageproducts.php">Gestisci prodotti</a>
+        </li>
+        
+        <li class="breadcrumb-item active" aria-current="page">Inserisci prodotti</li>
+    </ol>
+</nav>
 
 <?php  
 

@@ -538,4 +538,55 @@ function inserisci_prodotto($codice, $nome, $descrizione, $immagine){
     close_pg_connection($conn);
     return "";
 }
+
+// seleziona tutti i prodotti
+function select_tutti_prodotti($nome){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+    $sql = "
+        select *
+        from prodotto
+    ";
+
+    $params = [];
+
+    if(!empty($nome)){
+        $sql = $sql . " where nome ilike $1";
+        $params[] = "%" . $nome . "%";
+    }
+
+    $sql = $sql . " order by codice"; 
+
+    $result = pg_prepare($conn, "sel_prod", $sql);
+    $result = pg_execute($conn, "sel_prod", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+// funzione di modifica prodotto
+function modifica_prodotto($codicenew, $codiceold, $nome, $descrizione, $immagine){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        update prodotto set codice = $1, nome = $2, descrizione = $3, immagine = $4 where codice = $5
+    ";
+
+    $imm = empty($immagine) ? null : $immagine;
+    $params = array($codicenew, $nome, $descrizione, $imm, $codiceold);
+    $result = pg_prepare($conn, "upd_prod", $sql);
+    $result = @pg_execute($conn, "upd_prod", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
+}
+
 ?>

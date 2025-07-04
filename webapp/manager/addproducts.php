@@ -49,7 +49,7 @@ if(isset($_POST, $_POST['mostra_modale'])){
     ];
 
     $mostramodale = true;
-    unset($_POST['mostramodale']); 
+    unset($_POST['mostra_modale']); 
 
 }
 

@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </li>
               
                 <li class="nav-item">
-                  <a class="nav-link" href="/manager/insertproducts.php">Inserisci prodotti</a>
+                  <a class="nav-link" href="/manager/manageproducts.php">Gestisci prodotti</a>
                 </li>
 <!--   
                 <li class="nav-item">
