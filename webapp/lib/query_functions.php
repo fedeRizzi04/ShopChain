@@ -501,6 +501,7 @@ function aggiungi_prodotto_inventario($prodotto, $negozio, $prezzo, $qt){
 
     $conn = open_pg_connection();
     set_search_path($conn); 
+
     $sql = "
         insert into inventario values($1, $2, $3, $4)
     ";
@@ -511,5 +512,30 @@ function aggiungi_prodotto_inventario($prodotto, $negozio, $prezzo, $qt){
 
     close_pg_connection($conn);
     return $result;
+}
+
+// inserimento di un prodotto
+function inserisci_prodotto($codice, $nome, $descrizione, $immagine){
+
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        insert into prodotto values($1, $2, $3, $4)
+    ";
+    $params = array($codice, $nome, $descrizione, $immagine);
+
+    $result = pg_prepare($conn, "ins_prod", $sql);
+    $result = @pg_execute($conn, "ins_prod", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
 }
 ?>
