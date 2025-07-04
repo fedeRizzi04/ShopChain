@@ -16,6 +16,7 @@ $nomepers = isset($_SESSION['nomepers_filtri']) ? $_SESSION['nomepers_filtri'] :
 $cognomepers = isset($_SESSION['cognomepers_filtri']) ? $_SESSION['cognomepers_filtri'] : "";
 
 $mostramodale = false;
+$modalecreaaccount = false;
 
 
 $modelem = [];
@@ -59,6 +60,15 @@ if(isset($_POST, $_POST['modale_visualizza_tessera'])){
 
 }
 
+if(isset($_POST, $_POST['modale_crea_account'])){
+
+    $idcliente = $_POST['idcliente'];
+
+    $modalecreaaccount = true;
+
+    unset($_POST['modale_crea_account']);
+}
+
 ?>
 
 <div class="container mt-5"> 
@@ -70,7 +80,7 @@ if(isset($_POST, $_POST['modale_visualizza_tessera'])){
 
     <div class="d-flex justify-content-between mb-2">
 
-        <a href="/manager/insertcustomer.php" class="btn btn-success"> <!--oppure in registration controllando la sessione-->
+        <a href="/manager/insertcustomer.php" class="btn btn-success"> <!--oppure in registration controllando la sessione TODO-->
             <i class="bi bi-plus-square-fill"></i> Inserisci nuovi clienti
         </a>
 
@@ -130,6 +140,32 @@ if(isset($_POST, $_POST['abilita'])){
         <?php 
     } 
 }
+
+if(isset($_POST, $_POST['inserisci_utente_dopomod'])){
+
+    $idcliente = $_POST['idcliente'];
+    $username = $_POST['username_ins'];
+    $password = $_POST['password_ins'];
+
+    $res = inserisci_utente_cliente($username, $password, $idcliente);
+
+    if(empty($res)){
+        ?>
+        <div class="alert alert-success text-center mt-3" role="alert">
+            <p>Account creato correttamente</p>
+        </div>
+        <?php
+        
+    }else{
+        ?>
+        <div class="alert alert-danger text-center mt-3" role="alert">
+            <p><?php echo $res; ?></p>
+        </div>
+        <?php 
+    } 
+
+    unset($_POST['inserisci_utente_dopomod']);
+}
 ?>
 
 
@@ -175,7 +211,7 @@ if(pg_num_rows($res) == 0){ ?>
                             <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" >
                                 <input type="hidden" name="idcliente" value="<?php echo $record['id'];?>">
                                 <input type="hidden" name="cfcliente" value="<?php echo $record['cf'];?>">
-                                <button type="submit" name="/manager/opencard.php" class="btn btn-sm btn-info">Associa tessera</button>
+                                <button type="submit" name="/manager/opencard.php" class="btn btn-sm btn-info">Associa tessera</button> <!--Da fare open card TODO-->
                             </form>
                         <?php
                         }else{ ?>
@@ -244,8 +280,6 @@ if(pg_num_rows($res) == 0){ ?>
     
 
 
-
-
 if($mostramodale){?>
 
 <div class="overlay-modale">
@@ -274,6 +308,32 @@ if($mostramodale){?>
         </form>
     </div>
 </div>
+<?php
+}
+
+if($modalecreaaccount){ ?>
+
+<div class="overlay-modale">
+    <div class="contenuto-modale" >
+        <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" class="form-personalizzata">
+            <h5 class="text-center mb-3">Crea account per il cliente</h5>
+            <input type="hidden" name="idcliente" value="<?php echo $idcliente; ?>">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control"  name="username_ins" maxlength="32"  required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control"  name="password_ins" required>
+            </div>
+            <div class="mb-3">
+
+            <button type="submit" name="inserisci_utente_dopomod" class="btn btn-success">Conferma</button>
+            <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary ms-2">Annulla</a>
+        </form>
+    </div>
+</div>
+
 <?php
 }
 ?>

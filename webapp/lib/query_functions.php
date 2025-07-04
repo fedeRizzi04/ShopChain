@@ -627,7 +627,7 @@ function cliente_tessera($nome, $cognome){
 
 
 function abilita_disabilita_utente($username, $disabilitato){
-    
+
     if($disabilitato){
         $disabilitato = "true";
     }else{
@@ -646,5 +646,27 @@ function abilita_disabilita_utente($username, $disabilitato){
     return $result;
 
 }   
+
+
+// funzione per inserire un utente cliente
+function inserisci_utente_cliente($username, $password, $idcliente){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "insert into utente (username, password, cliente) values($1, crypt($2, gen_salt('bf')), $3)";
+    $params = array($username, $password, $idcliente);
+
+    $result = pg_prepare($conn, "ins_utente", $sql);
+    $result = @pg_execute($conn, "ins_utente", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
+}
 
 ?>
