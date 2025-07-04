@@ -452,4 +452,21 @@ function rifornimento_prodotto($negozio, $prodotto, $pezzi){
     close_pg_connection($conn);
     return $ritorno;
 }
+
+// rimozione di un prodotto dall'inventario di un negozio
+function rimuovi_prodotto_inventario($prodotto, $negozio){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "delete from inventario where prodotto = $1 and negozio = $2";
+    $params = array($prodotto, $negozio);
+
+    $result = pg_prepare($conn, "del_inv", $sql);
+    $result = pg_execute($conn, "del_inv", $params);
+
+    close_pg_connection($conn);
+    return $result;
+
+}
 ?>

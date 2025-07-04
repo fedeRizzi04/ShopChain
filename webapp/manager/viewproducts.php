@@ -16,6 +16,9 @@ $mostramodale = false;
 $modelem = [];
 
 
+$modalerimozione = false;
+
+
 echo "<body>";
 ?>
 
@@ -24,13 +27,44 @@ echo "<body>";
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
-      <li class="breadcrumb-item"><a href="/manager/home.php">Visualizza negozi</a></li>
+      <li class="breadcrumb-item"><a href="/manager/home.php">Gestisci negozi</a></li>
       <li class="breadcrumb-item active" aria-current="page">Inventario</li>
     </ol>
 </nav>
 
 
 <?php
+
+if(isset($_POST, $_POST['rimuovi_inventario'])){
+  $modalerimozione = true;
+  $modelem = [
+        'codnegozio'    => $_POST['codnegozio'],
+        'codprodotto' => $_POST['prodotto_rim']
+    ];
+  unset($_POST['rimuovi_inventario']);
+}
+
+if(isset($_POST, $_POST['rimozione_confermata'])){
+  $prodotto = $_POST['idprodotto_rim'];
+  $negozio = $_POST['idnegozio_rim'];
+
+  $res = rimuovi_prodotto_inventario($prodotto, $negozio);
+  if($res){?>
+    <div class="alert alert-success text-center" role="alert">
+      <p>Operazione completata con successo</p>
+    </div>
+  <?php
+  }else{ ?>
+
+    <div class="alert alert-danger text-center" role="alert">
+      <p>Errore nella rimozione del prodotto</p>
+    </div>
+    
+  <?php
+  }
+  unset($_POST['rimozione_confermata']);
+
+}
 
 if(isset($_POST, $_POST['rifornisci_prodotto'])){
 
@@ -128,6 +162,7 @@ if(isset($_POST, $_POST['codnegozio'])){
                 <th>Nome prodotto</th>
                 <th>Prezzo</th>
                 <th>Quantità</th>
+                <th>Rimuovi</th>
             </tr>
         </thead>
         <tbody>
@@ -155,6 +190,20 @@ if(isset($_POST, $_POST['codnegozio'])){
                   <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
                 </form>
               </td>
+
+              <td>
+                <?php if($record['pezzi'] == 0){?>
+                  <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+
+                    <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
+                    <input type="hidden" name="prodotto_rim" value="<?php echo $record['codice'];?>">
+                    <button type="submit" name="rimuovi_inventario" class="btn btn-sm btn-danger">Rimuovi</button>
+
+                  </form>
+                  <?php } ?>
+              </td>
+              
+
             </tr>
           <?php            
           }
@@ -206,6 +255,35 @@ if($mostramodale){
   </div>
 
 <?php
+}
+
+
+if($modalerimozione){?>
+  <div class="overlay-modale">
+    <div class="contenuto-modale">
+        <form method="POST" action="">
+          <input type="hidden" name="codnegozio" value="<?php $modelem['codnegozio']; ?>">
+
+            <h5 class="mb-2">Sei sicuro di voler rimuovere il prodotto con codice <?php echo $modelem['codprodotto'];?>?</h5>
+            
+            <input type="hidden" name="idprodotto_rim" value="<?php echo $modelem['codprodotto']; ?>">
+            <input type="hidden" name="idnegozio_rim" value="<?php echo $modelem['codnegozio']; ?>">
+            <div class="mb-3">
+                <label for="quantita">Dovrai poi riaggiungerlo e rifornire il prodotto tramite un fornitore</label>
+            </div>
+            <button type="submit" name="rimozione_confermata" class="btn btn-success">Conferma</button>
+            
+            <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" style="display:inline;">
+              <input type="hidden" name="codnegozio" value="<?php echo $modelem['codnegozio']; ?>">
+              <button type="submit" class="btn btn-secondary ms-2">Annulla</button>
+            </form>
+        </form>
+    </div>
+  </div>
+
+
+
+<?php 
 }
 
 ?>

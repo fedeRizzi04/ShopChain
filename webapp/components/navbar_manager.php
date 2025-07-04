@@ -12,7 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 
 
                 <li class="nav-item">
-                  <a class="nav-link" href="/manager/home.php">Visualizza negozi</a>
+                  <a class="nav-link" href="/manager/home.php">Gestisci negozi</a>
                 </li>
 <!--                
                 <li class="nav-item">
