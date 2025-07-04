@@ -28,7 +28,7 @@ echo "<body>";
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
       <li class="breadcrumb-item"><a href="/manager/home.php">Gestisci negozi</a></li>
-      <li class="breadcrumb-item active" aria-current="page">Inventario</li>
+      <li class="breadcrumb-item active" aria-current="page">Magazzino</li>
     </ol>
 </nav>
 
@@ -155,7 +155,7 @@ if(isset($_POST, $_POST['codnegozio'])){
   }else{ 
     
     ?>
-    <h3 class="stile-header">Inventario del negozio in <?php echo $negozio[0]['via_civico'] . ", " . $negozio[0]['citta']?></h3>
+    <h3 class="stile-header">Magazzino del negozio in <?php echo $negozio[0]['via_civico'] . ", " . $negozio[0]['citta']?></h3>
     <table class="table table-bordered table-striped">
         <thead class="table-dark">
             <tr>

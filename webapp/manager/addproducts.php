@@ -13,6 +13,10 @@ include_once("../lib/query_functions.php");
 include_once("../components/head.php"); 
 
 $nomeprod = isset($_SESSION['nomeprod_filtri']) ? $_SESSION['nomeprod_filtri'] : "";
+$codnegozio = $_SESSION['negozio_inventario']; 
+
+$mostramodale = false;
+$modelem = [];
 
 
 echo "<body>"; 
@@ -32,6 +36,23 @@ if(isset($_POST, $_POST['prodname']) ){
 
 $_SESSION['nomeprod_filtri'] = $nomeprod;
 
+
+
+if(isset($_POST, $_POST['mostra_modale'])){
+
+
+    $modelem = [
+        'idprod'    => $_POST['idprod'],
+        'idnegozio' => $_POST['idnegozio'],
+        'nome_prod' => $_POST['nomeprod'],
+        'immagine'  => $_POST['immagine'],
+    ];
+
+    $mostramodale = true;
+    unset($_POST['mostramodale']); 
+
+}
+
 ?>
 
 <div class="container mt-5"> 
@@ -44,9 +65,9 @@ $_SESSION['nomeprod_filtri'] = $nomeprod;
         </li>
         <li class="breadcrumb-item">
         <form action="/manager/viewproducts.php" method="POST" style="display:inline;">
-            <input type="hidden" name="codnegozio" value="<?php echo $_SESSION['negozio_inventario']; ?>">
+            <input type="hidden" name="codnegozio" value="<?php echo $codnegozio; ?>">
             <button type="submit" class="btn btn-link p-0 m-0 align-baseline fs-6" style="text-decoration:underline; color:#0d6efd;">
-            Inventario
+            Magazzino
             </button>
         </form>
         </li>
@@ -54,6 +75,29 @@ $_SESSION['nomeprod_filtri'] = $nomeprod;
     </ol>
 </nav>
 
+<?php
+if(isset($_POST, $_POST['aggiungi_inventario'])){
+
+    $negozio = $_POST['idnegozio'];
+    $prezzo = $_POST['prezzo'];
+    $prodotto = $_POST['idprod'];
+
+
+    $res = aggiungi_prodotto_inventario($prodotto, $negozio, floatval($prezzo), 0);
+    if($res){ ?>
+        <div class="alert alert-success text-center" role="alert">
+            <p>Operazione completata con successo</p>
+        </div>
+    <?php
+    }else{ ?>
+        <div class="alert alert-danger text-center" role="alert">
+            <p>Errore nell'inserimento del prodotto, riprovare</p>
+        </div>
+    <?php
+    }
+    unset($_POST['aggiungi_inventario']);
+}
+?>
 
 <div class="mt-4 contenitore-form-ricerca"> 
 
@@ -73,15 +117,80 @@ $_SESSION['nomeprod_filtri'] = $nomeprod;
 </div>
 
 
+<?php
+$res = select_prodotti_non_inventario($codnegozio, $nomeprod); 
+if(pg_num_rows($res) == 0){ ?>
+    <div class="alert alert-warning text-center" role="alert">
+      <p>Non sono presenti prodotti che il negozio non ha nel magazzino (anche in quantità nulla) con i seguenti filtri di ricerca sul nome: "<?php echo $nomeprod;?>"</p>
+    </div>
+<?php
+}else{
+    $prodotti = fetch_query($res); 
+    echo '<div class="container mt-5">
+            <div class="row gx-4 gy-5">';
+    foreach($prodotti as $record){ ?>
+        <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
+            <div class="card h-100 scheda-prodotto">
+                
+                <div class="scheda-immagine-wrapper">
+                    <?php if(!is_null($record['immagine'])){ ?>
+                        <img src="<?php echo $record['immagine']; ?>" alt="Immagine <?php echo $record['nome']; ?>">
+                    <?php } else { ?>
+                        <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile">
+                    <?php } ?>
+                </div>
+
+                <div class="card-body p-3 d-flex flex-column">
+                    <h5 class="scheda-titolo"><?php echo $record['nome']; ?></h5>
+                    <p class="scheda-descrizione"><?php echo $record['descrizione']; ?></p>
+                    
+                    <div class="scheda-pulsante-wrapper">
+                        <form method="POST" action="<?php $_SERVER['PHP_SELF'];?>">
+                            <input type="hidden" name="idprod" value="<?php echo $record['codice']; ?>">
+                            <input type="hidden" name="idnegozio" value="<?php echo $codnegozio; ?>">
+                            <input type="hidden" name="immagine" value="<?php echo $record['immagine']; ?>">
+                            <input type="hidden" name="nomeprod" value="<?php echo $record['nome']; ?>">
+                            <button type="submit" name="mostra_modale" class="btn">Aggiungi al magazzino</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+    echo '</div></div>';
+    
+}
 
 
 
+if($mostramodale){?>
 
-
-
-
-
-
+<div class="overlay-modale">
+    <div class="contenuto-modale">
+        <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>">
+            <div class="text-center mb-3">
+                <?php if(!empty($modelem['immagine'])){ ?>
+                    <img src="<?php echo $modelem['immagine']; ?>" alt="Immagine prodotto" style="max-height:120px;">
+                <?php }else{ ?>
+                    <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile" style="max-height:120px;">
+                <?php } ?>
+            </div>
+            <h5 class="mb-2"><?php echo $modelem['nome_prod']; ?></h5>
+            <div class="mb-3">
+                <label for="prezzo">Imposta il prezzo:</label>
+                <input type="number" name="prezzo" min="0" value="0" step="0.01" inputmode="decimal" class="form-control " style="width:120px;display:inline-block;" required> €
+            </div>
+            <input type="hidden" name="idprod" value="<?php echo $modelem['idprod']; ?>">
+            <input type="hidden" name="idnegozio" value="<?php echo $modelem['idnegozio']; ?>">
+            <button type="submit" name="aggiungi_inventario" class="btn btn-success">Conferma</button>
+            <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary ms-2">Annulla</a>
+        </form>
+    </div>
+</div>
+<?php
+}
+?>
 
 
 

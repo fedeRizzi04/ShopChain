@@ -472,9 +472,44 @@ function rimuovi_prodotto_inventario($prodotto, $negozio){
 
 //funzione che restituisce i prodotti che un negozio non ha nell'inventario (con un eventuale filtro sul nome)
 function select_prodotti_non_inventario($negozio, $nome){
-    
+
     // se nome è vuoto allora non c'è il filtro sul nome
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+    $sql = "
+        select p.*
+        from prodotto p left join inventario i on p.codice = i.prodotto and i.negozio = $1
+        where i.prodotto is null
+    ";
+    $params = [];
+    $params[] = $negozio;
 
+    if(!empty($nome)){
+        $sql = $sql . " and p.nome ilike $2"; 
+        $params[] = "%" . $nome . "%"; 
+    }
 
+    $result = pg_prepare($conn, "sel_prod", $sql);
+    $result = pg_execute($conn, "sel_prod", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+// aggiunge all'inventario di un negozio un prodotto
+function aggiungi_prodotto_inventario($prodotto, $negozio, $prezzo, $qt){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+    $sql = "
+        insert into inventario values($1, $2, $3, $4)
+    ";
+    $params = array($prodotto, $negozio, $prezzo, $qt);
+
+    $result = pg_prepare($conn, "ins_inv", $sql);
+    $result = pg_execute($conn, "ins_inv", $params);
+
+    close_pg_connection($conn);
+    return $result;
 }
 ?>

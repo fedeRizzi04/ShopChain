@@ -49,7 +49,7 @@ if(count($negozi) == 0){
                     <div class="scheda-pulsante-wrapper">
                         <form method="POST" action="/manager/viewproducts.php">
                             <input type="hidden" name="codnegozio" value="<?php echo $record['codice']; ?>">
-                            <button type="submit" name="mostraprodotti" class="btn">Mostra inventario</button>
+                            <button type="submit" name="mostraprodotti" class="btn">Mostra magazzino</button>
                         </form>
                     </div>
                 </div>
