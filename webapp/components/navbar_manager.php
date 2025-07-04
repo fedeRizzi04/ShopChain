@@ -18,11 +18,11 @@ if (session_status() === PHP_SESSION_NONE) {
                 <li class="nav-item">
                   <a class="nav-link" href="/manager/manageproducts.php">Gestisci prodotti</a>
                 </li>
-<!--   
+   
                 <li class="nav-item">
-                  <a class="nav-link" href="vieworders.php">Visualizza ordini</a>
+                  <a class="nav-link" href="/manager/managecustomers.php">Gestisci clienti</a>
                 </li>
--->
+
             </ul>
 
           <ul class="navbar-nav ms-auto mb-2 mb-lg-0">

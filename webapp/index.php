@@ -30,6 +30,7 @@ if(isset($_POST) && isset($_POST['usr']) && isset($_POST['psw'])){
 }
 
 if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
+
   unset($_SESSION['user']);
   unset($_SESSION['role']);
   unset($_SESSION['cid']);
@@ -39,6 +40,9 @@ if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
   unset($_SESSION['ordinamento_filtri']);
   unset($_SESSION['nomeprod_filtri']);
   unset($_SESSION['filtri_manager_addpr']);
+  unset($_SESSION['nomeprod_filtri_gestisci']);
+  unset($_SESSION['filtri_manager_cust']);
+
 
   $logged = null;
 }

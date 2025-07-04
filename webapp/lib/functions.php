@@ -36,13 +36,15 @@ function login($user, $pw) {
     $result = pg_execute($conn, "login_usr", $params); 
 
     if($row = pg_fetch_assoc($result)){
-        
         if(!is_null($row['id'])){
-            if($row['disabilitato'] === 'f' || !$row['disabilitato']){
+
+            if($row['disabilitato'] == 'f'){
                 $usr = $row['username'];
                 $role = ($row['cliente'] === null) ? "manager" : "customer"; 
                 $custid = $row['cliente']; 
             }else{
+                $usr = "";
+                $role = "";
                 $disabled_message = "L'utente è stato disabilitato";
             }
         }

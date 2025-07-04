@@ -589,4 +589,62 @@ function modifica_prodotto($codicenew, $codiceold, $nome, $descrizione, $immagin
     return "";
 }
 
+//funzione di ricerca clienti, con tessera
+function cliente_tessera($nome, $cognome){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select c.*, t.punti, t.data_richiesta, n.via_civico as via_negozio, n.citta as citta_negozio, u.username, u.disabilitato
+        from cliente c left join tessera t on c.id = t.cliente left join negozio n on t.negozio = n.codice left join utente u on c.id = u.cliente
+    ";
+
+    $params = [];
+
+    if(!empty($nome)){
+        $sql = $sql . " where c.nome ilike $1";
+        $params[] = "%" . $nome . "%";
+    }
+
+    if(!empty($cognome)){
+        if(count($params) == 0){
+            $sql = $sql . " where c.cognome ilike $1";
+        }else{
+            $sql = $sql . " and c.cognome ilike $2";
+        }
+        $params[] = "%" . $cognome . "%";
+    }
+
+    $sql = $sql . " order by c.cognome, c.nome"; 
+
+    $result = pg_prepare($conn, "sel_cli", $sql);
+    $result = pg_execute($conn, "sel_cli", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+
+function abilita_disabilita_utente($username, $disabilitato){
+    
+    if($disabilitato){
+        $disabilitato = "true";
+    }else{
+        $disabilitato = "false";
+    }
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "update utente set disabilitato = $1 where username = $2";
+    $params = array($disabilitato, $username);
+
+    $result = pg_prepare($conn, "upd_utente", $sql);
+    $result = pg_execute($conn, "upd_utente", $params);
+
+    close_pg_connection($conn);
+    return $result;
+
+}   
+
 ?>
