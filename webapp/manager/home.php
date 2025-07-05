@@ -12,6 +12,9 @@ include_once("../lib/query_functions.php");
 
 include_once("../components/head.php"); 
 
+$_SESSION['ultima_page_negozio'] = "home.php";
+
+
 echo "<body>";
 
 include_once("../components/navbar_manager.php");
@@ -41,7 +44,7 @@ if(isset($_POST, $_POST['archivia_negozio'])){
     }
 }
 
-$res = negozi_attivi();
+$res = negozi(true);
 $negozi = fetch_query($res); 
 
 if(count($negozi) == 0){
@@ -50,12 +53,13 @@ if(count($negozi) == 0){
 
 <div class="container mt-3">
         <div class="alert alert-warning text-center" role="alert">
-            <p>Nessun negozio disponibile con i filtri di ricerca impostati.</p>
+            <p>Nessun negozio attivo disponibile con i filtri di ricerca impostati.</p>
         </div>
 </div>
 
 <?php
 }else{
+    echo '<h5 class="stile-header container text-center">Negozi attivi</h5>';
     echo '<div class="container mt-3">
             <div class="row gx-4 gy-5">';
     foreach($negozi as $record){ 

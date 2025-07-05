@@ -42,7 +42,7 @@ if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
   unset($_SESSION['filtri_manager_addpr']);
   unset($_SESSION['nomeprod_filtri_gestisci']);
   unset($_SESSION['filtri_manager_cust']);
-
+  unset($_SESSION['ultima_page_negozio']);
 
   $logged = null;
 }

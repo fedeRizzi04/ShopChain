@@ -346,24 +346,25 @@ function restituisci_tessera($cliente){
 
 
 //restituisce i negozi attivi
-function negozi_attivi(){
+function negozi($attivo){
 
-    $conn = open_pg_connection();
+    $attivo = $attivo ? 'true' : 'false';    $conn = open_pg_connection();
     set_search_path($conn); 
-
 
     $sql = " 
         select codice, via_civico, citta, responsabile
         from negozio
-        where attivo = true
+        where attivo = $1
     "; 
+    $params = array($attivo);
 
     $result = pg_prepare($conn, "sel_negozi", $sql);
-    $result = pg_execute($conn, "sel_negozi", []);
+    $result = pg_execute($conn, "sel_negozi", $params);
 
     close_pg_connection($conn);
     return $result;
 }
+
 
 function info_negozio($negozio){
     $conn = open_pg_connection();
@@ -752,6 +753,28 @@ function tesserati_negozio($codicenegozio){
 
     close_pg_connection($conn);
     return $result;
+}
+
+// funzione per riaprire un negozio
+function riapri_negozio($codice){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "update negozio set attivo = true where codice = $1";
+    $params = array($codice);
+
+    $result = pg_prepare($conn, "upd_negozio", $sql);
+    $result = pg_execute($conn, "upd_negozio", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
 }
 
 

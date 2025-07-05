@@ -20,7 +20,7 @@ echo "<body>";
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
-        <li class="breadcrumb-item"> <a href="/manager/home.php">Gestisci negozi</a> </li>
+        <li class="breadcrumb-item"> <a href=<?php echo "/manager/" . $_SESSION['ultima_page_negozio'];?>>Gestisci negozi</a> </li>
         <li class="breadcrumb-item active" aria-current="page">Visualizza tesserati</li>
     </ol>
 </nav>

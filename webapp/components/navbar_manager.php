@@ -10,9 +10,22 @@ if (session_status() === PHP_SESSION_NONE) {
         <div class="container-fluid">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 
-
-                <li class="nav-item">
-                  <a class="nav-link" href="/manager/home.php">Gestisci negozi</a>
+                <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="/manager/home.php" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Gestisci negozi
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a class="dropdown-item" href="/manager/home.php">
+                        <i class="bi bi-shop"></i> Negozi attivi
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="/manager/closedstores.php">
+                        <i class="bi bi-door-closed"></i> Negozi chiusi
+                      </a>
+                    </li>
+                  </ul>
                 </li>
               
                 <li class="nav-item">
