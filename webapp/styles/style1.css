@@ -351,3 +351,8 @@ body {
     min-width: 350px;
     padding: 2.5rem 2.5rem 2rem 2.5rem;
 }
+
+.card .position-absolute {
+    z-index: 2;
+}
+

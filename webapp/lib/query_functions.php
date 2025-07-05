@@ -717,4 +717,26 @@ function inserisci_cliente($cf, $nome, $cognome, $via, $citta){
     return "";
 }
 
+// elimina (soft) un negozio:
+function elimina_negozio($codice){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "delete from negozio where codice = $1";
+    $params = array($codice);
+
+    $result = pg_prepare($conn, "del_negozio", $sql);
+    //si attiva il trigger per la soft delete del negozio
+    $result = @pg_execute($conn, "del_negozio", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+    close_pg_connection($conn); 
+    return "";
+
+}
+
 ?>

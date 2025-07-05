@@ -17,6 +17,30 @@ echo "<body>";
 include_once("../components/navbar_manager.php");
 
 
+
+
+
+if(isset($_POST, $_POST['archivia_negozio'])){
+    $codice = $_POST['codnegozio_archivia'];
+    $result = elimina_negozio($codice);
+
+    if(empty($result)){?>
+        <div class="container mt-3">
+            <div class="alert alert-success text-center" role="alert">
+                <p>Negozio archiviato con successo</p>
+            </div>
+        </div>
+    <?php
+    }else{ ?>
+        <div class="container mt-3">
+            <div class="alert alert-danger text-center" role="alert">
+                <p><?php echo $result;?></p>
+            </div>
+        </div>
+    <?php
+    }
+}
+
 $res = negozi_attivi();
 $negozi = fetch_query($res); 
 
@@ -24,8 +48,8 @@ if(count($negozi) == 0){
 
 ?>
 
-<div class="container mt-2">
-        <div class="alert alert-danger text-center" role="alert">
+<div class="container mt-3">
+        <div class="alert alert-warning text-center" role="alert">
             <p>Nessun negozio disponibile con i filtri di ricerca impostati.</p>
         </div>
 </div>
@@ -38,6 +62,15 @@ if(count($negozi) == 0){
 ?>
         <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
             <div class="card h-100 scheda-prodotto">
+                <div class="position-absolute top-0 end-0 m-2">
+                    <form method="POST" action="/manager/home.php">
+                        <input type="hidden" name="codnegozio_archivia" value="<?php echo $record['codice']; ?>">
+                        <button type="submit" name="archivia_negozio" class="btn btn-sm btn-danger">
+                            <i class="bi bi-archive-fill"></i> Archivia negozio
+                        </button>
+                    </form>
+                </div>
+
                 <div class="scheda-immagine-wrapper">
                     <img src="../images/negozio.png" alt="Immagine non disponibile">
                 </div>
