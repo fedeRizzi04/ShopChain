@@ -696,4 +696,25 @@ function associa_tessera($cliente, $data, $negozio){
     return "";
 }
 
+//inserisce un cliente nel database
+function inserisci_cliente($cf, $nome, $cognome, $via, $citta){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "insert into cliente (cf, nome, cognome, via_civico, citta) values ($1, $2, $3, $4, $5)";
+    $params = array($cf, $nome, $cognome, $via, $citta);
+
+    $result = pg_prepare($conn, "ins_cli", $sql);
+    $result = @pg_execute($conn, "ins_cli", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
+}
+
 ?>

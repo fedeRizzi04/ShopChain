@@ -80,7 +80,7 @@ if(isset($_POST, $_POST['modale_crea_account'])){
 
     <div class="d-flex justify-content-between mb-2">
 
-        <a href="/manager/insertcustomer.php" class="btn btn-success"> <!--oppure in registration controllando la sessione TODO-->
+        <a href="/registration.php" class="btn btn-success"> <!--oppure in registration controllando la sessione TODO-->
             <i class="bi bi-plus-square-fill"></i> Inserisci nuovi clienti
         </a>
 
@@ -213,7 +213,7 @@ if(pg_num_rows($res) == 0){ ?>
                                 <input type="hidden" name="cfcliente" value="<?php echo $record['cf'];?>">
                                 <input type="hidden" name="nomecliente" value="<?php echo $record['nome'];?>">
                                 <input type="hidden" name="cognomecliente" value="<?php echo $record['cognome'];?>">
-                                <button type="submit" name="associa_tessera" class="btn btn-sm btn-info">Associa tessera</button> <!--Da fare open card TODO-->
+                                <button type="submit" name="associa_tessera" class="btn btn-sm btn-info">Associa tessera</button> 
                             </form>
                         <?php
                         }else{ ?>
