@@ -99,7 +99,7 @@ if(isset($_POST, $_POST['cambia_password'])){
     <div class="row">
         <div class="card p-3 col-6">
 
-            <div class="mb-2">
+            <div class="mb-5">
                 <p>Le tue informazioni di consegna</p>
             </div>
             <div class="card-body text-center">

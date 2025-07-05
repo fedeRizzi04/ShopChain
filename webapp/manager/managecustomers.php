@@ -80,9 +80,15 @@ if(isset($_POST, $_POST['modale_crea_account'])){
 
     <div class="d-flex justify-content-between mb-2">
 
-        <a href="/registration.php" class="btn btn-success"> 
-            <i class="bi bi-plus-square-fill"></i> Inserisci nuovi clienti
-        </a>
+        <div class="d-flex">
+            <a href="/registration.php" class="btn btn-success"> 
+                <i class="bi bi-plus-square-fill"></i> Inserisci nuovi clienti
+            </a>
+
+            <a href="/manager/viewcards.php" class="btn btn-info ms-2">
+                <i class="bi bi-card-text"></i> Visualizza tessere
+            </a>
+        </div>
 
         <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
             <button type="submit" name="filtri_man_cust" class="btn btn-primary">

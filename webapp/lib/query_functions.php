@@ -777,5 +777,62 @@ function riapri_negozio($codice){
     return "";
 }
 
+// restituisce le tessere aperte, l'utente a cui è associata e il negozio in cui è stata aperta
+function info_tessere(){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select c.cf, c.nome, c.cognome, c.via_civico as viacliente, u.username, c.citta as cittacliente, t.punti, t.data_richiesta, n.via_civico as vianegozio, n.citta as cittanegozio, attivo
+        from tessera t inner join cliente c on t.cliente = c.id inner join negozio n on n.codice = t.negozio left join utente u on c.id = u.cliente
+        order by c.cognome, c.nome
+    ";
+
+    $result = pg_prepare($conn, "sel_tessere", $sql);
+    $result = pg_execute($conn, "sel_tessere", []);
+
+    close_pg_connection($conn);
+    return $result;
+
+}
+
+function info_tessere_chiuse(){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select c.cf, c.nome, c.cognome, c.via_civico as viacliente, c.citta as cittacliente, t.punti, t.data_richiesta, n.via_civico as vianegozio, n.citta as cittanegozio, attivo
+        from tessere_negozi_chiusi t inner join cliente c on t.cliente = c.id inner join negozio n on n.codice = t.negozio
+    ";
+
+    $result = pg_prepare($conn, "sel_tessere_chiuse", $sql);
+    $result = pg_execute($conn, "sel_tessere_chiuse", []);
+
+    close_pg_connection($conn);
+    return $result;
+
+}
+// TODO, FARLO CON VISTA
+function info_tessere_300punti(){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select c.cf, c.nome, c.cognome, c.via_civico as viacliente, c.citta as cittacliente, t.punti, t.data_richiesta, n.via_civico as vianegozio, n.citta as cittanegozio, attivo
+        from tessera t inner join cliente c on t.cliente = c.id inner join negozio n on n.codice = t.negozio
+        where t.punti > 300
+    ";
+
+    $result = pg_prepare($conn, "sel_tessere_300punti", $sql);
+    $result = pg_execute($conn, "sel_tessere_300punti", []);
+
+    close_pg_connection($conn);
+    return $result;
+
+}
+
 
 ?>

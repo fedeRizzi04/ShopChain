@@ -2,7 +2,7 @@
     <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
 
         <div class="mb-2">
-            <p>Vuoi modificare la tua password?</p>
+            <label >Vuoi modificare la tua password?</label>
         </div>
 
         <div class="card-body text-center">

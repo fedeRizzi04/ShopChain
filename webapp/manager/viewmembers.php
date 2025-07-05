@@ -16,17 +16,17 @@ echo "<body>";
 ?>
 
 <div class="container mt-5"> 
-  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+        <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
 
-  <nav aria-label="breadcrumb">
-    <ol class="breadcrumb breadcrumb-personalizzata">
-        <li class="breadcrumb-item"> <a href=<?php echo "/manager/" . $_SESSION['ultima_page_negozio'];?>>Gestisci negozi</a> </li>
-        <li class="breadcrumb-item active" aria-current="page">Visualizza tesserati</li>
-    </ol>
-</nav>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-personalizzata">
+                <li class="breadcrumb-item"> <a href=<?php echo "/manager/" . $_SESSION['ultima_page_negozio'];?>>Gestisci negozi</a> </li>
+                <li class="breadcrumb-item active" aria-current="page">Visualizza tesserati</li>
+            </ol>
+    </nav>
 
-<?php
-if(isset($_POST, $_POST['mostratesserati'])){
+<?php // arrivo qua da mostra tesserati nella card di un negozio
+if(isset($_POST, $_POST['mostratesserati'])){ 
     $codnegozio = $_POST['codnegozio']; 
     $vianegozio = $_POST['vianegozio'];
     $cittanegozio = $_POST['cittanegozio'];
@@ -76,8 +76,11 @@ if(isset($_POST, $_POST['mostratesserati'])){
         </table>
     <?php
     }
+    unset($_POST['mostratesserati']); 
 }
+
 ?>
+
 
 
 
