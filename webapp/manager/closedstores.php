@@ -16,7 +16,7 @@ $_SESSION['ultima_page_negozio'] = "closedstores.php";
 
 include_once("../components/navbar_manager.php");
 ?>
-<div class="container mt-5"> 
+<div class="container mt-3"> 
 
 <?php
 if(isset($_POST, $_POST['riapri_negozio'])){ 
@@ -65,7 +65,7 @@ if(pg_num_rows($res) == 0){
                     </div>
 
                     <div class="scheda-immagine-wrapper">
-                        <img src="../images/negozio.png" alt="Immagine non disponibile">
+                        <img src="../images/negozio_chiuso.png" alt="Immagine non disponibile">
                     </div>
                     <div class="card-body p-3 d-flex flex-column">
                         <h5 class="scheda-titolo"><?php echo $record['via_civico'] . ", " . $record['citta']; ?></h5>
