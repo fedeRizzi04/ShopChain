@@ -80,7 +80,7 @@ if(isset($_POST, $_POST['modale_crea_account'])){
 
     <div class="d-flex justify-content-between mb-2">
 
-        <a href="/registration.php" class="btn btn-success"> <!--oppure in registration controllando la sessione TODO-->
+        <a href="/registration.php" class="btn btn-success"> 
             <i class="bi bi-plus-square-fill"></i> Inserisci nuovi clienti
         </a>
 

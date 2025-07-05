@@ -21,8 +21,7 @@ echo "<body>";
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
-        <li class="breadcrumb-item">
-        <a href="/manager/managecustomers.php">Gestisci clienti</a>
+        <li class="breadcrumb-item"> <a href="/manager/managecustomers.php">Gestisci clienti</a> </li>
         <li class="breadcrumb-item active" aria-current="page">Associa tessera</li>
     </ol>
 </nav>

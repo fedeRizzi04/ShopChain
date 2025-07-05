@@ -739,4 +739,20 @@ function elimina_negozio($codice){
 
 }
 
+// lista dei tesserati dato un negozio:
+function tesserati_negozio($codicenegozio){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "select * from lista_tesserati_negozio($1)";
+    $params = array($codicenegozio);
+
+    $result = pg_prepare($conn, "sel_tess", $sql);
+    $result = pg_execute($conn, "sel_tess", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+
 ?>

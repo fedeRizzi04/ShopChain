@@ -104,7 +104,7 @@ function insert_customer($cf, $nome, $cognome, $via, $citta, $usr, $psw){
 function check_login(){
 
     if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+        session_start();
     }
 
     if(!isset($_SESSION['user']) || !isset($_SESSION['role'])){

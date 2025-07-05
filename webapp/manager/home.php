@@ -79,10 +79,16 @@ if(count($negozi) == 0){
                     <div class="scheda-dettagli">
                         <small><strong>Responsabile:</strong> <?php echo $record['responsabile']; ?></small>
                     </div>
-                    <div class="scheda-pulsante-wrapper">
-                        <form method="POST" action="/manager/viewproducts.php">
+                    <div class="scheda-pulsante-wrapper d-flex gap-2">
+                        <form method="POST" action="/manager/viewproducts.php" class="mb-0">
                             <input type="hidden" name="codnegozio" value="<?php echo $record['codice']; ?>">
-                            <button type="submit" name="mostraprodotti" class="btn">Mostra magazzino</button>
+                            <button type="submit" name="mostraprodotti" class="btn btn-primary btn-sm">Mostra magazzino</button>
+                        </form>
+                        <form method="POST" action="/manager/viewmembers.php" class="mb-0">
+                            <input type="hidden" name="codnegozio" value="<?php echo $record['codice']; ?>">
+                            <input type="hidden" name="vianegozio" value="<?php echo $record['via_civico']; ?>">
+                            <input type="hidden" name="cittanegozio" value="<?php echo $record['citta']; ?>">
+                            <button type="submit" name="mostratesserati" class="btn btn-info btn-sm">Mostra tesserati</button>
                         </form>
                     </div>
                 </div>
