@@ -13,15 +13,15 @@ include_once("../lib/query_functions.php");
     </div>
   </div>
 
-    <div class="row mb-3">
-        <label for="negozio" class="col-sm-4 col-form-label form-label">Filtra per negozio</label>
-        <div class="col-sm-8">
-            <select name="negozio" id="negozio" class="form-select">
-            <option value="">Tutti i negozi</option>
-            <?php option_negozio(); ?>
-            </select>
-        </div>
-    </div>
+  <div class="row mb-3">
+      <label for="negozio" class="col-sm-4 col-form-label form-label">Filtra per negozio</label>
+      <div class="col-sm-8">
+          <select name="negozio" id="negozio" class="form-select">
+          <option value="">Tutti i negozi</option>
+          <?php option_negozio(false); ?>
+          </select>
+      </div>
+  </div>
 
     <div class="row mb-3">
     <label for="sort" class="col-sm-4 col-form-label form-label">Ordina per</label>

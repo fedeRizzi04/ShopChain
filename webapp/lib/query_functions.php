@@ -49,7 +49,7 @@ function select_prodotti($negozio, $nomeprod, $ordinamento){
 
 
 
-function option_negozio(){
+function option_negozio($mostracodice){
 
     $conn = open_pg_connection();
 
@@ -66,7 +66,13 @@ function option_negozio(){
 
     if($result){
         while($row = pg_fetch_assoc($result)){
-            echo '<option value="' . $row['codice'] . '">' . $row['via_civico'] . " - " . $row['citta'] . "</option>";
+
+            $stringa = '<option value="' . $row['codice'] . '">';
+            if($mostracodice){
+                $stringa = $stringa . $row['codice'] . " | ";
+            }
+            $stringa = $stringa . $row['via_civico'] . " - " . $row['citta'] . "</option>";
+            echo $stringa;
         }
     }
 
@@ -658,6 +664,27 @@ function inserisci_utente_cliente($username, $password, $idcliente){
 
     $result = pg_prepare($conn, "ins_utente", $sql);
     $result = @pg_execute($conn, "ins_utente", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
+}
+
+//dato un cliente e le informazioni sulla tessera, apre una tessera al cliente
+function associa_tessera($cliente, $data, $negozio){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "insert into tessera values ($1, $2, 0, $3)";
+    $params = array($cliente, $data, $negozio);
+
+    $result = pg_prepare($conn, "ins_tes", $sql);
+    $result = @pg_execute($conn, "ins_tes", $params);
 
     if(!$result){
         $err = pg_last_error($conn);

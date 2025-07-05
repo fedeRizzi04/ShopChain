@@ -208,10 +208,12 @@ if(pg_num_rows($res) == 0){ ?>
                     <td> 
                         <?php 
                         if(is_null($record['punti'])){?>
-                            <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" >
+                            <form action="/manager/opencard.php" method="POST" >
                                 <input type="hidden" name="idcliente" value="<?php echo $record['id'];?>">
                                 <input type="hidden" name="cfcliente" value="<?php echo $record['cf'];?>">
-                                <button type="submit" name="/manager/opencard.php" class="btn btn-sm btn-info">Associa tessera</button> <!--Da fare open card TODO-->
+                                <input type="hidden" name="nomecliente" value="<?php echo $record['nome'];?>">
+                                <input type="hidden" name="cognomecliente" value="<?php echo $record['cognome'];?>">
+                                <button type="submit" name="associa_tessera" class="btn btn-sm btn-info">Associa tessera</button> <!--Da fare open card TODO-->
                             </form>
                         <?php
                         }else{ ?>
