@@ -3,20 +3,25 @@ set search_path to progettonegozi;
 
 -- Lista tesserati: dato un negozio è necessario sapere la lista dei clienti a cui è stata emessa una tessera da tale negozio
 
-create or replace function lista_tesserati_negozio(char(6)) returns setof cliente as 
+create or replace function lista_tesserati_negozio(char(6)) returns table (
+    id uuid,
+    cf char(16),
+    nome varchar(30),
+    cognome varchar(30), 
+    via_civico varchar(100),
+    citta varchar(30), 
+    username varchar(32)
+) as 
 $$ 
-declare
-    record cliente%ROWTYPE;
 begin
-
-    for record in
-        select c.*
-        from negozio n inner join tessera t on n.codice = t.negozio inner join cliente c on t.cliente = c.id
+    return query
+        select c.*, u.username
+        from negozio n 
+        inner join tessera t on n.codice = t.negozio 
+        inner join cliente c on t.cliente = c.id 
+        left join utente u on c.id = u.cliente
         where lower(n.codice) = lower($1)
-    loop
-        return next record;
-    end loop;
-    return;
+        order by c.cognome, c.nome;
 end;
 $$ language plpgsql; 
 
