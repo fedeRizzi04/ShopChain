@@ -875,6 +875,30 @@ function prodotti_fornitore($fornitore){
     return $result;
 }
 
+// dato un fornitore, restituisce le fatture a lui associate
+function fatture_fornitore($fornitore){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select dataora, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
+        p.codice as codprodotto, p.nome, f.pezzi, f.totale 
+        from ordini_fornitore($1) f inner join negozio n on f.negozio = n.codice
+        inner join prodotto p on f.prodotto = p.codice
+    "; 
+    $params = array($fornitore);
+
+    $result = pg_prepare($conn, "sel_fatture_forn", $sql);
+    $result = pg_execute($conn, "sel_fatture_forn", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+
+
+
+
 
 
 

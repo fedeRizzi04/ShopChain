@@ -38,7 +38,7 @@ if(pg_num_rows($res) == 0){ ?>
     echo '<h5 class="stile-header">Elenco dei clienti con una tessera associata</h5>';
     $tesserati = fetch_query($res);?>
     <table class="table table-bordered table-striped">
-        <thead>
+        <thead class="table-dark">
             <tr>
                 <th>CF Cliente</th>
                 <th>Nome</th>
