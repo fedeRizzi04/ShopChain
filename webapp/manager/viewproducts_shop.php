@@ -149,7 +149,7 @@ if(isset($_POST, $_POST['codnegozio'])){
 
   if(count($inventario) == 0){ ?>
     <div class="alert alert-warning text-center" role="alert">
-      <p>Il negozio in <?php echo $negozio[0]['via_civico'] . ", " . $negozio[0]['citta'];?> non ha alcun prodotto nell'inventario</p>
+      <p>Il negozio in <?php echo $negozio[0]['via_civico'] . ", " . $negozio[0]['citta'];?> non ha alcun prodotto nel magazzino</p>
     </div>
   <?php
   }else{ 

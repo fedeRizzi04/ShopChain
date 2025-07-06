@@ -84,7 +84,7 @@ if(count($negozi) == 0){
                         <small><strong>Responsabile:</strong> <?php echo $record['responsabile']; ?></small>
                     </div>
                     <div class="scheda-pulsante-wrapper d-flex gap-2">
-                        <form method="POST" action="/manager/viewproducts.php" class="mb-0">
+                        <form method="POST" action="/manager/viewproducts_shop.php" class="mb-0">
                             <input type="hidden" name="codnegozio" value="<?php echo $record['codice']; ?>">
                             <button type="submit" name="mostraprodotti" class="btn btn-primary btn-sm">Mostra magazzino</button>
                         </form>

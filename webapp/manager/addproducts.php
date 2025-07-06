@@ -64,7 +64,7 @@ if(isset($_POST, $_POST['mostra_modale'])){
         <a href="/manager/home.php">Gestisci negozi</a>
         </li>
         <li class="breadcrumb-item">
-        <form action="/manager/viewproducts.php" method="POST" style="display:inline;">
+        <form action="/manager/viewproducts_shop.php" method="POST" style="display:inline;">
             <input type="hidden" name="codnegozio" value="<?php echo $codnegozio; ?>">
             <button type="submit" class="btn btn-link p-0 m-0 align-baseline fs-6" style="text-decoration:underline; color:#0d6efd;">
             Magazzino

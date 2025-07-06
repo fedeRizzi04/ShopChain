@@ -835,5 +835,47 @@ function info_tessere_300punti(){
 
 }
 
+// funzione che restituisce i fornitori
+function fornitori(){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select *
+        from fornitore 
+        order by citta, via_civico 
+    ";
+
+    $result = pg_prepare($conn, "sel_fornitori", $sql);
+    $result = pg_execute($conn, "sel_fornitori", []);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+// dato un fornitore, restituisce i prodotti nel magazzino
+function prodotti_fornitore($fornitore){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select p.codice, p.nome, m.prezzo, m.pezzi
+        from magazzino m inner join prodotto p on m.prodotto = p.codice
+        where m.fornitore = $1
+        order by p.codice, p.nome
+    ";
+    $params = array($fornitore);
+
+    $result = pg_prepare($conn, "sel_prod_forn", $sql);
+    $result = pg_execute($conn, "sel_prod_forn", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+
+
 
 ?>
