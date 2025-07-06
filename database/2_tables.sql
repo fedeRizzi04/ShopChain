@@ -29,7 +29,10 @@ create table negozio(
     citta varchar(30) not null, 
     attivo boolean not null default true,
     responsabile varchar(50) not null,
-    check (codice ~ '^N[0-9]{4}[A-Z]')
+    email varchar(50) not null, 
+    check (codice ~ '^N[0-9]{4}[A-Z]'), 
+    check (email ~ '^[a-zA-Z0-9._%-]+@shopchain\.com$')
+
 );
 
 create table orario(

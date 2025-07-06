@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" version="27.2.0">
   <diagram name="Pagina-1" id="ZiIr8Vj-V1qC4vO0i04v">
-    <mxGraphModel dx="-534" dy="-84" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="none" math="0" shadow="0">
+    <mxGraphModel dx="-52" dy="146" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -728,14 +728,23 @@
         <mxCell id="qaF71idN75_3O8s0cThx-2" value="totale_scontato" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
           <mxGeometry x="1684" y="1090" width="60" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="xJ0_VKNbvyziiEK0wilR-1" value="" style="startArrow=oval;startFill=0;endArrow=none;html=1;rounded=0;strokeColor=#736CA8;curved=0;entryX=0.045;entryY=0.598;entryDx=0;entryDy=0;labelBackgroundColor=none;fontColor=default;entryPerimeter=0;" edge="1" parent="1" target="VUU7LEJLMwGjTE59Jv3k-59">
+        <mxCell id="xJ0_VKNbvyziiEK0wilR-1" value="" style="startArrow=oval;startFill=0;endArrow=none;html=1;rounded=0;strokeColor=#736CA8;curved=0;entryX=0.045;entryY=0.598;entryDx=0;entryDy=0;labelBackgroundColor=none;fontColor=default;entryPerimeter=0;" parent="1" target="VUU7LEJLMwGjTE59Jv3k-59" edge="1">
           <mxGeometry width="50" height="50" relative="1" as="geometry">
             <mxPoint x="2087" y="1620" as="sourcePoint" />
             <mxPoint x="2129" y="1623" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="xJ0_VKNbvyziiEK0wilR-2" value="data_consegna" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;labelBackgroundColor=none;fontColor=#1A1A1A;" vertex="1" parent="1">
+        <mxCell id="xJ0_VKNbvyziiEK0wilR-2" value="data_consegna" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;labelBackgroundColor=none;fontColor=#1A1A1A;" parent="1" vertex="1">
           <mxGeometry x="2019" y="1619" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="mAdTe9qlHMk7xvK6vdX8-1" value="" style="startArrow=oval;startFill=0;endArrow=none;html=1;rounded=0;strokeColor=#736CA8;curved=0;entryX=0.656;entryY=-0.005;entryDx=0;entryDy=0;entryPerimeter=0;labelBackgroundColor=none;fontColor=default;" edge="1" parent="1" target="VUU7LEJLMwGjTE59Jv3k-1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="1943" y="1323" as="sourcePoint" />
+            <mxPoint x="1988" y="1406" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mAdTe9qlHMk7xvK6vdX8-2" value="email" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="1914" y="1291" width="60" height="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

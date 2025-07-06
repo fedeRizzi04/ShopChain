@@ -352,7 +352,7 @@ function negozi($attivo){
     set_search_path($conn); 
 
     $sql = " 
-        select codice, via_civico, citta, responsabile
+        select codice, via_civico, citta, responsabile, email
         from negozio
         where attivo = $1
     "; 
