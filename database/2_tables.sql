@@ -95,6 +95,7 @@ create table fattura(
     fornitore char(11) references fornitore(PIVA) on update cascade, 
     prodotto char(6) references prodotto(codice) on update cascade, 
     dataora timestamp, 
+    data_consegna date not null,
     pezzi integer not null, 
     totale numeric(10, 2) not null, 
     primary key(negozio, fornitore, prodotto, dataora), 
