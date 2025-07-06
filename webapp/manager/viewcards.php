@@ -73,12 +73,16 @@ if(pg_num_rows($res) == 0){ ?>
     </table>
     
 <?php
-}
-// manca visualizzazione tesserati in negozi chiusi e visualizzazione dei tesserati con + di 300 punti
-?>
-
-
-
+}?>
+    <div class="d-flex justify-content-center mt-4 gap-3">
+        <form action="/manager/viewcardsfilter.php" method="POST">
+            <button type="submit" name="sopra300"  class="btn btn-primary">Visualizza clienti con più di 300 pt</button>
+        </form>
+        <form action="/manager/viewcardsfilter.php" method="POST">
+            <input type="hidden" name="filter" value="negozichiusi">
+            <button type="submit" name="negozi_chiusi" class="btn btn-secondary">Visualizza tessere associate a negozi chiusi</button>
+        </form>
+    </div>
 
 
 </div>

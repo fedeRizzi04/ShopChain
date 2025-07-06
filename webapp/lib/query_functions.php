@@ -797,14 +797,15 @@ function info_tessere(){
 
 }
 
-function info_tessere_chiuse(){
+function info_tessere_negozi_chiusi(){
 
     $conn = open_pg_connection();
     set_search_path($conn); 
 
     $sql = "
-        select c.cf, c.nome, c.cognome, c.via_civico as viacliente, c.citta as cittacliente, t.punti, t.data_richiesta, n.via_civico as vianegozio, n.citta as cittanegozio, attivo
-        from tessere_negozi_chiusi t inner join cliente c on t.cliente = c.id inner join negozio n on n.codice = t.negozio
+        select c.cf, c.nome, c.cognome, c.via_civico, c.citta, t.punti, t.data_richiesta, n.via_civico as vianegozio, n.citta as cittanegozio, attivo, u.username
+        from tessere_negozi_chiusi t inner join cliente c on t.cliente = c.id inner join negozio n on n.codice = t.negozio left join utente u on c.id = u.cliente
+        order by c.cognome, c.nome
     ";
 
     $result = pg_prepare($conn, "sel_tessere_chiuse", $sql);
@@ -814,16 +815,16 @@ function info_tessere_chiuse(){
     return $result;
 
 }
-// TODO, FARLO CON VISTA
+
 function info_tessere_300punti(){
 
     $conn = open_pg_connection();
     set_search_path($conn); 
 
     $sql = "
-        select c.cf, c.nome, c.cognome, c.via_civico as viacliente, c.citta as cittacliente, t.punti, t.data_richiesta, n.via_civico as vianegozio, n.citta as cittanegozio, attivo
-        from tessera t inner join cliente c on t.cliente = c.id inner join negozio n on n.codice = t.negozio
-        where t.punti > 300
+        select cs3.*, u.username 
+        from clienti_sopra_300_punti cs3 left join utente u on cs3.id = u.cliente 
+        order by cs3.cognome, cs3.nome
     ";
 
     $result = pg_prepare($conn, "sel_tessere_300punti", $sql);

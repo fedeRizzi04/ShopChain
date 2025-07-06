@@ -77,7 +77,7 @@ if(isset($_POST, $_POST['associa_tessera'])){
     </div>
 
     <div class="text-center">
-        <button type="submit" name="inserisci_tessera" class="btn btn-primary">Cerca</button>
+        <button type="submit" name="inserisci_tessera" class="btn btn-primary">Conferma</button>
     </div>
     <input type="hidden" name="idcliente" value="<?php echo $idcliente; ?>">
     </form>

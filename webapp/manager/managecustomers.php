@@ -86,7 +86,7 @@ if(isset($_POST, $_POST['modale_crea_account'])){
             </a>
 
             <a href="/manager/viewcards.php" class="btn btn-info ms-2">
-                <i class="bi bi-card-text"></i> Visualizza tessere
+                <i class="bi bi-card-text"></i> Visualizza tesserati
             </a>
         </div>
 
