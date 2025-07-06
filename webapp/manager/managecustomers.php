@@ -197,6 +197,7 @@ if(pg_num_rows($res) == 0){ ?>
                     <th>Tessera</th>
                     <th>Nome utente</th>
                     <th>Azioni</th>
+                    <th>Ordini</th>
                 </tr>
             </thead>
             <tbody>
@@ -274,6 +275,15 @@ if(pg_num_rows($res) == 0){ ?>
                         <?php
                         }
                         ?>
+                    </td>
+                        
+                    <td>
+                        <form action="/manager/custorder.php" method="POST">
+                            <input type="hidden" name="idcliente" value="<?php echo $record['id'];?>">
+                            <input type="hidden" name="nomecliente" value="<?php echo $record['nome'];?>">
+                            <input type="hidden" name="cognomecliente" value="<?php echo $record['cognome'];?>">
+                            <button type="submit" name="mostra_ordini_cliente" class="btn btn-sm btn-primary">Mostra ordini</button>
+                        </form>
                     </td>
 
                 </tr>
