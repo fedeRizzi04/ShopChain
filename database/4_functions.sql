@@ -35,6 +35,7 @@ begin
         select *
         from fattura f 
         where lower(f.fornitore) = lower($1)
+        order by dataora desc
     loop
         return next record;
     end loop;
@@ -70,8 +71,8 @@ begin
         return;
     end if;
 
-    insert into fattura (negozio, fornitore, prodotto, dataora, pezzi, totale)
-    values ($1, fornitoreFattura, $2, now()::timestamp, $3, prezzoProdotto * $3);
+    insert into fattura (negozio, fornitore, prodotto, dataora, pezzi, totale, data_consegna)
+    values ($1, fornitoreFattura, $2, now()::timestamp, $3, prezzoProdotto * $3, now()::date + 5);
 
 end;
 $$ language 'plpgsql'; 

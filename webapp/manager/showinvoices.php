@@ -92,6 +92,7 @@ if(!is_null($fatture) && count($fatture) > 0){ ?>
                 <tr>
                     <th>Data</th>
                     <th>Ora</th>
+                    <th>Data di consegna</th>
                     <th>Codice negozio</th>
                     <th>Via negozio</th>
                     <th>Città negozio</th>
@@ -107,6 +108,7 @@ if(!is_null($fatture) && count($fatture) > 0){ ?>
                 <tr>
                 <td><?php echo date('Y-m-d', strtotime($record['dataora'])); ?></td>
                 <td><?php echo date('H:i', strtotime($record['dataora'])); ?></td>
+                <td><?php echo date('Y-m-d', strtotime($record['data_consegna'])); ?></td>
                 <td><?php echo $record['codnegozio']; ?></td>
                 <td><?php echo $record['vianegozio']; ?></td>
                 <td><?php echo $record['cittanegozio']; ?></td>

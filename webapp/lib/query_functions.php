@@ -881,7 +881,7 @@ function fatture_fornitore($fornitore){
     set_search_path($conn); 
 
     $sql = "
-        select dataora, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
+        select dataora, data_consegna, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
         p.codice as codprodotto, p.nome, f.pezzi, f.totale 
         from ordini_fornitore($1) f inner join negozio n on f.negozio = n.codice
         inner join prodotto p on f.prodotto = p.codice
@@ -902,7 +902,7 @@ function fatture_negozio($negozio){
     set_search_path($conn); 
 
     $sql = "
-        select dataora, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
+        select dataora, data_consegna, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
         p.codice as codprodotto, p.nome, f.pezzi, f.totale 
         from fattura f inner join negozio n on f.negozio = n.codice inner join prodotto p on f.prodotto = p.codice
         where n.codice = $1
