@@ -209,6 +209,7 @@ create or replace function refresh_azioni_tessera_function() returns trigger as
 $$
 declare 
     attivoYN negozio.attivo%TYPE; 
+    app negozio.attivo%TYPE;
 begin
 
     if TG_OP = 'INSERT' then
@@ -222,9 +223,21 @@ begin
     else -- update
 
         if new.negozio = old.negozio then
-            return null;
+            select attivo into attivoYN
+            from negozio
+            where codice = old.negozio;   
         else
-            attivoYN := false; -- se passo da un negozio attivo ad uno non attivo o viceversa, devo aggiornare la matview
+            -- se il negozio non è lo stesso allora controllo se uno dei due non è attivo. In questo caso bisogna refreshare la mat view
+            select attivo into app
+            from negozio
+            where codice = old.negozio;  
+
+            select attivo into attivoYN
+            from negozio
+            where codice = new.negozio; 
+
+            attivoYN := app and attivoYN;
+
         end if;
     end if;
 
