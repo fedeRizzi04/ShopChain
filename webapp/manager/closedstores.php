@@ -55,11 +55,18 @@ if(pg_num_rows($res) == 0){
     foreach($negozi as $record){?>
         <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
                 <div class="card h-100 scheda-prodotto">
-                    <div class="position-absolute top-0 end-0 m-2">
+                    <div class="position-absolute top-0 end-0 m-2 d-flex flex-column align-items-end gap-2">
                         <form method="POST" action="<?php echo $_SERVER['PHP_SELF'];?>">
                             <input type="hidden" name="codnegozio_riapri" value="<?php echo $record['codice']; ?>">
                             <button type="submit" name="riapri_negozio" class="btn btn-sm btn-success">
                                 <i class="bi bi-door-open"></i> Riapri negozio
+                            </button>
+                        </form>
+
+                        <form method="POST" action="/manager/showinvoices.php">
+                            <input type="hidden" name="codnegozio" value="<?php echo $record['codice']; ?>">
+                            <button type="submit" name="visualizza_fatture_negozio" class="btn btn-sm btn-secondary">
+                                <i class="bi bi-receipt"></i> Visualizza fatture
                             </button>
                         </form>
                     </div>

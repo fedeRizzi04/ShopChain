@@ -896,6 +896,28 @@ function fatture_fornitore($fornitore){
 }
 
 
+// dato un negozio, restituisce le fatture associate (acquisti presso fornitori)
+function fatture_negozio($negozio){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select dataora, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
+        p.codice as codprodotto, p.nome, f.pezzi, f.totale 
+        from fattura f inner join negozio n on f.negozio = n.codice inner join prodotto p on f.prodotto = p.codice
+        where n.codice = $1
+        order by dataora desc
+    "; 
+    $params = array($negozio);
+
+    $result = pg_prepare($conn, "sel_fatture_neg", $sql);
+    $result = pg_execute($conn, "sel_fatture_neg", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+
 
 
 

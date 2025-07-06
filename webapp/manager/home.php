@@ -66,11 +66,19 @@ if(count($negozi) == 0){
 ?>
         <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
             <div class="card h-100 scheda-prodotto">
-                <div class="position-absolute top-0 end-0 m-2">
+                <div class="position-absolute top-0 end-0 m-2 d-flex flex-column align-items-end gap-2">
                     <form method="POST" action="/manager/home.php">
                         <input type="hidden" name="codnegozio_archivia" value="<?php echo $record['codice']; ?>">
                         <button type="submit" name="archivia_negozio" class="btn btn-sm btn-danger">
                             <i class="bi bi-archive-fill"></i> Archivia negozio
+                        </button>
+                    </form>
+                    <form method="POST" action="/manager/showinvoices.php">
+                        <input type="hidden" name="codnegozio" value="<?php echo $record['codice']; ?>">
+                        <input type="hidden" name="vianegozio" value="<?php echo $record['via_civico']; ?>">
+                        <input type="hidden" name="cittanegozio" value="<?php echo $record['citta']; ?>">
+                        <button type="submit" name="visualizza_fatture_negozio" class="btn btn-sm btn-secondary">
+                            <i class="bi bi-receipt"></i> Visualizza fatture
                         </button>
                     </form>
                 </div>
