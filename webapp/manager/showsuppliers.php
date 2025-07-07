@@ -42,29 +42,35 @@ if(count($fornitori) == 0){
         <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
             <div class="card h-100 scheda-prodotto">
 
-                <div class="scheda-immagine-wrapper">
-                    <img src="../images/fornitore.png" alt="Immagine non disponibile">
+            <div class="scheda-immagine-wrapper position-relative">
+                <img src="../images/fornitore.png" alt="Immagine non disponibile">
+                <?php if ($record['attivo'] == "t"){ ?>
+                    <span class="badge bg-success position-absolute top-0 start-0 m-2">Attivo</span>
+                <?php }else{ ?>
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-2">Non attivo</span>
+                <?php } ?>
+            </div>
+            <div class="card-body p-3 d-flex flex-column">
+                <h5 class="scheda-titolo"><?php echo $record['nome']; ?></h5>
+                <div class="scheda-dettagli">
+                <small><strong>Locazione:</strong> <?php echo $record['via_civico'] . ", " . $record['citta']; ?></small>                        
+                <small><strong>Partita IVA:</strong> <?php echo $record['piva']; ?></small>
                 </div>
-                <div class="card-body p-3 d-flex flex-column">
-                    <h5 class="scheda-titolo"><?php echo $record['via_civico'] . ", " . $record['citta']; ?></h5>
-                    <div class="scheda-dettagli">
-                        <small><strong>Partita IVA:</strong> <?php echo $record['piva']; ?></small>
-                    </div>
-                    <div class="scheda-pulsante-wrapper d-flex gap-2">
-                        <form method="POST" action="/manager/viewproducts_supplier.php" class="mb-0">
-                            <input type="hidden" name="codfornitore" value="<?php echo $record['piva']; ?>">
-                            <input type="hidden" name="viafornitore" value="<?php echo $record['via_civico']; ?>">
-                            <input type="hidden" name="cittafornitore" value="<?php echo $record['citta']; ?>">
-                            <button type="submit" name="mostraprodotti_fornitore" class="btn btn-primary btn-sm">Mostra magazzino</button>
-                        </form>
-                        <form method="POST" action="/manager/showinvoices.php" class="mb-0">
-                            <input type="hidden" name="codfornitore" value="<?php echo $record['piva']; ?>">
-                            <input type="hidden" name="viafornitore" value="<?php echo $record['via_civico']; ?>">
-                            <input type="hidden" name="cittafornitore" value="<?php echo $record['citta']; ?>">
-                            <button type="submit" name="mostra_fatture" class="btn btn-info btn-sm">Mostra fatture</button>
-                        </form>
-                    </div>
+                <div class="scheda-pulsante-wrapper d-flex gap-2">
+                <form method="POST" action="/manager/viewproducts_supplier.php" class="mb-0">
+                    <input type="hidden" name="codfornitore" value="<?php echo $record['piva']; ?>">
+                    <input type="hidden" name="viafornitore" value="<?php echo $record['via_civico']; ?>">
+                    <input type="hidden" name="cittafornitore" value="<?php echo $record['citta']; ?>">
+                    <button type="submit" name="mostraprodotti_fornitore" class="btn btn-primary btn-sm">Mostra magazzino</button>
+                </form>
+                <form method="POST" action="/manager/showinvoices.php" class="mb-0">
+                    <input type="hidden" name="codfornitore" value="<?php echo $record['piva']; ?>">
+                    <input type="hidden" name="viafornitore" value="<?php echo $record['via_civico']; ?>">
+                    <input type="hidden" name="cittafornitore" value="<?php echo $record['citta']; ?>">
+                    <button type="submit" name="mostra_fatture" class="btn btn-info btn-sm">Mostra fatture</button>
+                </form>
                 </div>
+            </div>
             </div>
         </div>
 <?php

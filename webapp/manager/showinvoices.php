@@ -90,6 +90,8 @@ if(!is_null($fatture) && count($fatture) > 0){ ?>
     <table class="table table-bordered table-striped">
             <thead class="table-dark">
                 <tr>
+                    <th>Numero</th>
+                    <th>Nome fornitore</th>
                     <th>Data</th>
                     <th>Ora</th>
                     <th>Data di consegna</th>
@@ -106,6 +108,8 @@ if(!is_null($fatture) && count($fatture) > 0){ ?>
             <?php
             foreach($fatture as $record){ ?>
                 <tr>
+                <td>#<?php echo $record['numero']; ?></td>
+                <td><?php echo $record['nomefornitore']; ?></td>
                 <td><?php echo date('Y-m-d', strtotime($record['dataora'])); ?></td>
                 <td><?php echo date('H:i', strtotime($record['dataora'])); ?></td>
                 <td><?php echo date('Y-m-d', strtotime($record['data_consegna'])); ?></td>

@@ -32,7 +32,6 @@ create table negozio(
     email varchar(50) not null, 
     check (codice ~ '^N[0-9]{4}[A-Z]'), 
     check (email ~ '^[a-zA-Z0-9._%-]+@shopchain\.com$')
-
 );
 
 create table orario(
@@ -80,7 +79,10 @@ create table prodotto(
 create table fornitore(
     PIVA char(11) primary key, 
     citta varchar(30) not null, 
-    via_civico varchar(100) not null 
+    via_civico varchar(100) not null,
+    nome varchar(50) not null, 
+    email varchar(50) not null, 
+    attivo boolean not null default true
 );
 
 create table magazzino(
@@ -101,6 +103,7 @@ create table fattura(
     data_consegna date not null,
     pezzi integer not null, 
     totale numeric(10, 2) not null, 
+    numero int generated always as identity (start with 1000) unique not null, 
     primary key(negozio, fornitore, prodotto, dataora), 
     check(pezzi > 0), 
     check(totale >= 0)

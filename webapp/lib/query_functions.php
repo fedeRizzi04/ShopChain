@@ -844,7 +844,7 @@ function fornitori(){
     $sql = "
         select *
         from fornitore 
-        order by citta, via_civico 
+        order by nome, citta 
     ";
 
     $result = pg_prepare($conn, "sel_fornitori", $sql);
@@ -881,9 +881,9 @@ function fatture_fornitore($fornitore){
     set_search_path($conn); 
 
     $sql = "
-        select dataora, data_consegna, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
-        p.codice as codprodotto, p.nome, f.pezzi, f.totale 
-        from ordini_fornitore($1) f inner join negozio n on f.negozio = n.codice
+        select dataora, data_consegna, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, fo.nome as nomefornitore,
+        p.codice as codprodotto, p.nome, f.pezzi, f.totale, f.numero
+        from ordini_fornitore($1) f inner join negozio n on f.negozio = n.codice inner join fornitore fo on f.fornitore = fo.piva
         inner join prodotto p on f.prodotto = p.codice
     "; 
     $params = array($fornitore);
@@ -902,9 +902,9 @@ function fatture_negozio($negozio){
     set_search_path($conn); 
 
     $sql = "
-        select dataora, data_consegna, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, 
-        p.codice as codprodotto, p.nome, f.pezzi, f.totale 
-        from fattura f inner join negozio n on f.negozio = n.codice inner join prodotto p on f.prodotto = p.codice
+        select dataora, data_consegna, n.codice as codnegozio, n.via_civico as vianegozio, n.citta as cittanegozio, fo.nome as nomefornitore,
+        p.codice as codprodotto, p.nome, f.pezzi, f.totale, f.numero
+        from fattura f inner join negozio n on f.negozio = n.codice inner join prodotto p on f.prodotto = p.codice inner join fornitore fo on f.fornitore = fo.piva
         where n.codice = $1
         order by dataora desc
     "; 

@@ -60,9 +60,9 @@ begin
         return;
     end if;
 
-    select fornitore, prezzo into fornitoreFattura, prezzoProdotto
-    from magazzino
-    where prodotto = $2 and pezzi >= $3
+    select m.fornitore, m.prezzo into fornitoreFattura, prezzoProdotto
+    from magazzino m inner join fornitore f on m.fornitore = f.piva
+    where prodotto = $2 and pezzi >= $3 and f.attivo = true
     order by prezzo asc
     limit 1; 
 
