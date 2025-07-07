@@ -6,20 +6,32 @@ include_once('functions.php');
 
 
 
-function select_prodotti($negozio, $nomeprod, $ordinamento){
+function select_prodotti($negozio, $nomeprod, $ordinamento, $categoria){
     $conn = open_pg_connection();
     set_search_path($conn);
-
-    $sql = "select i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
-            from inventario i inner join negozio n on i.negozio = n.codice
-            inner join prodotto p on i.prodotto = p.codice";
 
     $where = [];
     $params = [];
     $idparam = 1;
-
     $where[] = "i.pezzi > 0"; 
 
+    if(!empty($categoria)){
+        $sql = "select i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
+                from inventario i inner join negozio n on i.negozio = n.codice
+                inner join prodotto p on p.codice = i.prodotto
+                inner join classificazione c on c.prodotto = p.codice";
+
+        $where[] = "c.categoria = $".$idparam;
+        $params[] = $categoria;
+        $idparam++;
+    }else{
+
+        $sql = "select i.prodotto, i.negozio, i.prezzo, i.pezzi, p.nome as nome_prod, p.descrizione, p.immagine, n.via_civico as via, n.citta
+                from inventario i inner join negozio n on i.negozio = n.codice
+                inner join prodotto p on i.prodotto = p.codice";
+    }
+
+    
     if(!empty($negozio)){
         $where[] = "n.codice = $".$idparam;
         $params[] = $negozio;
@@ -77,6 +89,31 @@ function option_negozio($mostracodice){
     }
 
     close_pg_connection($conn);
+
+}
+
+function option_categoria(){
+
+    $conn = open_pg_connection();
+
+    set_search_path($conn);
+
+    $sql = "
+        select *
+        from categoria
+    ";
+
+    $result = pg_prepare($conn, "sel", $sql); 
+    $result = pg_execute($conn, "sel", []); 
+
+    if($result){
+        while($row = pg_fetch_assoc($result)){
+            echo '<option value="' . $row['codice'] . '">' . $row['nome'] . "</option>";
+        }
+    }
+
+    close_pg_connection($conn);
+
 
 }
 

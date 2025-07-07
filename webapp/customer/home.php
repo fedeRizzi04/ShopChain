@@ -9,7 +9,7 @@ if (session_status() === PHP_SESSION_NONE) {
 $negozio = isset($_SESSION['negozio_filtri']) ? $_SESSION['negozio_filtri'] : "";
 $nomeprod =isset($_SESSION['nomeprod_filtri']) ? $_SESSION['nomeprod_filtri'] : "";
 $ordinamento = isset($_SESSION['ordinamento_filtri']) ? $_SESSION['ordinamento_filtri'] : "";
-
+$categoria = isset($_SESSION['filtro_cat']) ? $_SESSION['filtro_cat'] : "";
 
 $mostramodale = false;
 $modelem = []; 
@@ -59,10 +59,11 @@ if(isset($_POST, $_POST['filtri'])){
 
 
 
-if(isset($_POST) && isset($_POST['sort'], $_POST['prodname'], $_POST['negozio'])){
+if(isset($_POST) && isset($_POST['sort'], $_POST['prodname'], $_POST['negozio'], $_POST['filtro_cat'])){
     $negozio = $_POST['negozio'];
     $nomeprod = $_POST['prodname'];
     $ordinamento = $_POST['sort'];
+    $categoria = $_POST['filtro_cat'];
 }
 
 if(isset($_POST['mostramodale'])){
@@ -122,8 +123,10 @@ if(!empty($error_msg)){?>
 $_SESSION['negozio_filtri'] = $negozio;
 $_SESSION['nomeprod_filtri'] = $nomeprod;
 $_SESSION['ordinamento_filtri'] = $ordinamento;
+$_SESSION['filtro_cat'] = $categoria;
 
-$result = select_prodotti($negozio, $nomeprod, $ordinamento); 
+
+$result = select_prodotti($negozio, $nomeprod, $ordinamento, $categoria); 
 if($result && pg_num_rows($result) > 0){
     echo '<div class="container mt-5">
             <div class="row gx-4 gy-5">';

@@ -53,8 +53,9 @@ if(count($fornitori) == 0){
             <div class="card-body p-3 d-flex flex-column">
                 <h5 class="scheda-titolo"><?php echo $record['nome']; ?></h5>
                 <div class="scheda-dettagli">
-                <small><strong>Locazione:</strong> <?php echo $record['via_civico'] . ", " . $record['citta']; ?></small>                        
-                <small><strong>Partita IVA:</strong> <?php echo $record['piva']; ?></small>
+                    <small><strong>Locazione:</strong> <?php echo $record['via_civico'] . ", " . $record['citta']; ?></small>                        
+                    <small><strong>Partita IVA:</strong> <?php echo $record['piva']; ?></small>
+                    <small><strong>Email</strong> <?php echo $record['email']; ?></small>
                 </div>
                 <div class="scheda-pulsante-wrapper d-flex gap-2">
                 <form method="POST" action="/manager/viewproducts_supplier.php" class="mb-0">

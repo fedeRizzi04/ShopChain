@@ -36,6 +36,16 @@ include_once("../lib/query_functions.php");
     </div>
     </div>
 
+    <div class="row mb-3">
+    <label for="sort" class="col-sm-4 col-form-label form-label">Filtra per categoria:</label>
+    <div class="col-sm-8">
+        <select name="filtro_cat" class="form-select">
+          <option value="">Tutte le categorie</option>
+          <?php option_categoria();?>
+        </select>
+    </div>
+    </div>
+
   
 
   <div class="text-center">
