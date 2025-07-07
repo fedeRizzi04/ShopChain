@@ -970,6 +970,87 @@ function aggiungi_categoria($codice, $nome){
 }
 
 
+// restituisce le categorie associate ad un prodotto
+function categorie_prodotto($codprodotto){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        select c.codice, c.nome
+        from classificazione cl inner join categoria c on cl.categoria = c.codice
+        where cl.prodotto = $1
+        order by c.nome
+    ";
+    $params = array($codprodotto);
+
+    $result = pg_prepare($conn, "sel_cat_prod", $sql);
+    $result = pg_execute($conn, "sel_cat_prod", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+// restituisce le categorie non associate ad un prodotto
+function categorie_non_associate_prodotto($codprodotto){
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $sql = "
+        select c.codice, c.nome
+        from categoria c left join classificazione cl on c.codice = cl.categoria and cl.prodotto = $1
+        where cl.categoria is null
+        order by c.nome
+    ";
+    $params = array($codprodotto);
+    $result = pg_prepare($conn, "sel_cat_non_prod", $sql);
+    $result = pg_execute($conn, "sel_cat_non_prod", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+
+// rimuove una categoria da un prodotto
+function rimuovi_categoria_prodotto($codprodotto, $codcategoria){
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        delete from classificazione where prodotto = $1 and categoria = $2
+    ";
+    $params = array($codprodotto, $codcategoria);
+
+    $result = pg_prepare($conn, "del_cat_prod", $sql);
+    $result = pg_execute($conn, "del_cat_prod", $params);
+
+    close_pg_connection($conn);
+    return $result;
+}
+
+// associa una categoria ad un prodotto
+function associa_categoria_prodotto($codprodotto, $codcategoria){
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $sql = "
+        insert into classificazione (prodotto, categoria) values ($1, $2)
+    ";
+    $params = array($codprodotto, $codcategoria);
+
+    $result = pg_prepare($conn, "ins_cat_prod", $sql);
+    $result = @pg_execute($conn, "ins_cat_prod", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
+}
+
+
 
 
 

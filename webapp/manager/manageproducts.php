@@ -44,7 +44,6 @@ if(isset($_POST, $_POST['mostra_modale'])){
     $modelem = [
         'codice'    => $_POST['idprod'],
         'nome' => $_POST['nomeprod'],
-        'immagine'  => $_POST['immagine'],
         'descrizione'  => $_POST['desc'],
         'immagine' => is_null($_POST['imm']) ? "" : $_POST['imm'],    
     ];
@@ -140,16 +139,20 @@ if(pg_num_rows($res) == 0){ ?>
                     <h5 class="scheda-titolo"><?php echo $record['nome']; ?></h5>
                     <p class="scheda-descrizione"><?php echo $record['descrizione']; ?></p>
                     
-                    <div class="scheda-pulsante-wrapper">
+                    <div class="scheda-pulsante-wrapper d-flex gap-2">
                         <form method="POST" action="<?php $_SERVER['PHP_SELF'];?>">
                             <input type="hidden" name="idprod" value="<?php echo $record['codice']; ?>">
-                            <input type="hidden" name="immagine" value="<?php echo $record['immagine']; ?>">
                             <input type="hidden" name="nomeprod" value="<?php echo $record['nome']; ?>">
                             <input type="hidden" name="desc" value="<?php echo $record['descrizione']; ?>">
                             <input type="hidden" name="imm" value="<?php echo $record['immagine']; ?>">
-
-
                             <button type="submit" name="mostra_modale" class="btn">Modifica prodotto</button>
+                        </form>
+
+                        <form method="POST" action="/manager/productscategories.php" class="mb-0">
+                            <input type="hidden" name="idprod" value="<?php echo $record['codice']; ?>">
+                            <input type="hidden" name="nomeprod" value="<?php echo $record['nome']; ?>">
+                            <input type="hidden" name="imm" value="<?php echo $record['immagine']; ?>">
+                            <button type="submit" name="prod_cat" class="btn">Gestisci categorie</button>
                         </form>
                     </div>
                 </div>
