@@ -77,7 +77,9 @@ if(pg_num_rows($res) == 0){
                     <div class="card-body p-3 d-flex flex-column">
                         <h5 class="scheda-titolo"><?php echo $record['via_civico'] . ", " . $record['citta']; ?></h5>
                         <div class="scheda-dettagli">
+                            <small><strong>Codice:</strong> <?php echo $record['codice']; ?></small>
                             <small><strong>Ex responsabile:</strong> <?php echo $record['responsabile']; ?></small>
+                            <small><strong>Email:</strong> <?php echo $record['email']; ?></small>
                         </div>
                         <div class="scheda-pulsante-wrapper d-flex gap-2">
                             <form method="POST" action="/manager/viewproducts_shop.php" class="mb-0">

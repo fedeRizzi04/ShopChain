@@ -25,6 +25,12 @@ if (session_status() === PHP_SESSION_NONE) {
                         <i class="bi bi-door-closed"></i> Negozi chiusi
                       </a>
                     </li>
+
+                    <li>
+                        <a class="dropdown-item" href="/manager/addshop.php">    
+                            <i class="bi bi-plus-circle-fill"></i> Aggiungi negozio
+                        </a>                    
+                    </li>
                   </ul>
                 </li>
               

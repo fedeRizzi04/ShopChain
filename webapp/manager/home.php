@@ -89,6 +89,7 @@ if(count($negozi) == 0){
                 <div class="card-body p-3 d-flex flex-column">
                     <h5 class="scheda-titolo"><?php echo $record['via_civico'] . ", " . $record['citta']; ?></h5>
                     <div class="scheda-dettagli">
+                        <small><strong>Codice:</strong> <?php echo $record['codice']; ?></small>
                         <small><strong>Responsabile:</strong> <?php echo $record['responsabile']; ?></small> 
                         <small><strong>Email:</strong> <?php echo $record['email']; ?></small>
                     </div>

@@ -917,7 +917,31 @@ function fatture_negozio($negozio){
     return $result;
 }
 
+// funzione per aggiungere un negozio
+function aggiungi_negozio($codice, $via_civico, $citta, $attivo, $responsabile, $email){
 
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        insert into negozio (codice, via_civico, citta, attivo, responsabile, email) 
+        values ($1, $2, $3, $4, $5, $6)
+    ";
+    $attivo = $attivo == "1" ? true : false;
+    $params = array($codice, $via_civico, $citta, $attivo, $responsabile, $email);
+
+    $result = pg_prepare($conn, "ins_negozio", $sql);
+    $result = @pg_execute($conn, "ins_negozio", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
+}
 
 
 
