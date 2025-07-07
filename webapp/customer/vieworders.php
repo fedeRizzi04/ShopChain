@@ -21,7 +21,7 @@ if(isset($_POST, $_POST['ordine_id'])){
     $tot = 0;
 
     $det_prod = fetch_query($arr[0]);
-    $det_cliente = fetch_query($arr[1]); // solo una riga ha, $det_cliente[0] contiene le informazioni.
+    $det_cliente = fetch_query($arr[1]); 
 
     if(count($det_prod) == 0){
     ?>    

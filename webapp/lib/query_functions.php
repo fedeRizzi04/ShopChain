@@ -198,13 +198,16 @@ function modifica_pezzi_carrello($pezzi, $cliente, $negozio, $prodotto){
 }
 
 
-function piazza_ordine($cliente, $sconto){
+function piazza_ordine($cliente, $sconto, $data){
+
     $conn = open_pg_connection();
     set_search_path($conn);
     $ritorno = null;
 
-    $sql = "select * from ordine_utente_carrello($1, $2)";
-    $params = array($cliente, $sconto); 
+    $data = empty($data) ? null : date('Y-m-d', strtotime($data));
+
+    $sql = "select * from ordine_utente_carrello($1, $2, $3)";
+    $params = array($cliente, $sconto, $data); 
 
     $result = @pg_prepare($conn, "sel_cmd", $sql);
     $result = @pg_execute($conn, "sel_cmd", $params);
@@ -276,7 +279,8 @@ function visualizza_ordini($cliente){
         $params[] = $cliente;
     }
 
-    $sql = $sql . " order by codice"; 
+    $sql = $sql . " order by codice desc"; 
+
 
     $result = pg_prepare($conn, "sel_ord", $sql);
     $result = pg_execute($conn, "sel_ord", $params);
@@ -1089,6 +1093,29 @@ function associa_categoria_prodotto($codprodotto, $codcategoria){
 
 
 
+// query che restituisce i prossimi 6 giorni (a partire da 2 giorni dopo), per far scegliere la consegna al cliente
+function prossimi_giorni_consegna(){
 
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+    with recursive giorni (giorno, distanza) as (
+	
+        select now() :: date + 2, 0
+        union
+        select giorno + 1, distanza + 1
+        from  giorni
+        where distanza < 5
+    )
+    select giorno from giorni; 
+    ";
+
+    $result = pg_prepare($conn, "sel_giorni", $sql);
+    $result = pg_execute($conn, "sel_giorni", []);
+
+    close_pg_connection($conn);
+    return $result;
+}
 
 ?>

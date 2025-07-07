@@ -27,7 +27,8 @@ if(isset($_POST, $_POST['modifica_quant'])){
 if(isset($_POST, $_POST['piazza_ordine'])){
 
     $sconto = isset($_POST['sconto_ordine']) ? intval($_POST['sconto_ordine']) : 0;  
-    $msg = piazza_ordine($_POST['cid'], $sconto); 
+    $data = $_POST['data_consegna_ordine'];
+    $msg = piazza_ordine($_POST['cid'], $sconto, $data); 
     unset($_POST['piazza_ordine']);
     if(empty($msg)){
     ?>
@@ -126,7 +127,20 @@ if(count($cart) == 0){
     <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="d-flex align-items-center gap-3 mt-3">
         <input type="hidden" name="cid" value="<?php echo $_SESSION['cid'];?>">
         <button type="submit" name="piazza_ordine" class="btn btn-success">Conferma ordine</button>
-
+        <div class="ms-2">
+            <label for="data_consegna_ordine">Scegli la data di consegna: </label>
+            <select name="data_consegna_ordine" id="data_consegna_ordine" class="form-select d-inline-block" style="width:auto; min-width:180px;">
+                <option value=""></option>
+                <?php
+                $res = prossimi_giorni_consegna();
+                if($res && pg_num_rows($res) > 0){
+                    while($row = pg_fetch_assoc($res)){ ?>
+                        <option value="<?php echo $row['giorno'];?>"><?php echo $row['giorno'];?></option>
+                    <?php }
+                }
+                ?>
+            </select>
+        </div>
         <?php
         $puntitessera = punti_tessera_cliente($_SESSION['cid']);
 
