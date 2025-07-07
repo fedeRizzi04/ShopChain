@@ -142,4 +142,18 @@ create table dettaglio(
     check (pezzi > 0)
 ); 
 
+create table categoria(
+
+    codice char(4) primary key,
+    nome varchar(30) unique not null,
+    check(codice ~ '^C[A-Z0-9]{3}')
+);
+
+create table classificazione(
+
+    prodotto char(6) references prodotto(codice) on update cascade on delete cascade,
+    categoria char(4) references categoria(codice) on update cascade on delete cascade,
+    primary key (prodotto, categoria)
+); 
+
 

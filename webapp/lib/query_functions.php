@@ -944,6 +944,31 @@ function aggiungi_negozio($codice, $via_civico, $citta, $attivo, $responsabile, 
 }
 
 
+// inserisce una nuova cateogoria:
+function aggiungi_categoria($codice, $nome){
+
+    $conn = open_pg_connection();
+    set_search_path($conn); 
+
+    $sql = "
+        insert into categoria (codice, nome) 
+        values ($1, $2)
+    ";
+    $params = array($codice, $nome);
+
+    $result = pg_prepare($conn, "ins_cat", $sql);
+    $result = @pg_execute($conn, "ins_cat", $params);
+
+    if(!$result){
+        $err = pg_last_error($conn);
+        close_pg_connection($conn);
+        return strtok($err, "\n");
+    }
+
+    close_pg_connection($conn);
+    return "";
+}
+
 
 
 

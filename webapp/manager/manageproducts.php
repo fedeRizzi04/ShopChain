@@ -86,10 +86,16 @@ if(isset($_POST, $_POST['modifica_prod'])){
 <div class="mt-4 contenitore-form-ricerca"> 
 
     <div class="d-flex justify-content-between mb-2">
+        <div class="d-flex">
+            <a href="/manager/insertproducts.php" class="btn btn-success">
+                <i class="bi bi-plus-square-fill"></i> Inserisci nuovi prodotti
+            </a>
+            
+            <a href="/manager/addcategories.php" class="btn btn-info ms-2">
+                <i class="bi bi-plus-square-fill"></i> Inserisci nuove categorie
+            </a>
 
-        <a href="/manager/insertproducts.php" class="btn btn-success">
-            <i class="bi bi-plus-square-fill"></i> Inserisci nuovi prodotti
-        </a>
+        </div>
 
         <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
             <button type="submit" name="filtri_man_prod" class="btn btn-primary">
