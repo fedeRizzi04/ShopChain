@@ -318,3 +318,19 @@ $$ language 'plpgsql';
 create trigger aggiornamento_inventario_trigger 
 before insert on dettaglio
 for each row execute procedure aggiornamento_inventario_function(); 
+
+
+-- trigger per soft delete di fornitori
+create or replace function soft_delete_fornitore_function() returns trigger as
+$$
+begin
+    if old.attivo = true then
+        update fornitore set attivo = false where piva = old.piva;
+    end if;
+    return null; 
+end;
+$$ language 'plpgsql'; 
+
+create trigger soft_delete_fornitore_trigger
+before delete on fornitore
+for each row execute procedure soft_delete_fornitore_function();
