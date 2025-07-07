@@ -113,14 +113,22 @@ $$ language 'plpgsql';
 
 
 -- funzione per far piazzare un ordine ad un utente. Tutto ciò che ha nel carrello viene ordinato
-create or replace function ordine_utente_carrello(uuid, integer) returns boolean as
+create or replace function ordine_utente_carrello(uuid, integer, date) returns boolean as
 $$
 declare
     citta_cliente cliente.citta%TYPE;
     via_cliente cliente.via_civico%TYPE;
     codice_ordine ordine.codice%TYPE;
     r record;
+    data_consegna_cliente date;
+
 begin
+
+    if $3 is null then
+        data_consegna_cliente := now()::date + 5;
+    else
+        data_consegna_cliente := $3;
+    end if;
 
     select citta, via_civico into citta_cliente, via_cliente
     from cliente
@@ -142,7 +150,7 @@ begin
     end if;
 
     insert into ordine(citta, via_civico, data_ordine, data_consegna, sconto, cliente) 
-    values (citta_cliente, via_cliente, NOW()::date, NOW()::date + 5, $2, $1) returning codice into codice_ordine;
+    values (citta_cliente, via_cliente, now()::date, data_consegna_cliente, $2, $1) returning codice into codice_ordine;
 
     if codice_ordine is null then
         raise exception 'Valore dello sconto non valido';
