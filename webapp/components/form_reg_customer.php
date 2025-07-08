@@ -1,4 +1,4 @@
-<h3 class="text-center mb-4">Registrazione</h3>
+<h3 class="text-center mb-4">Registrazione nuovo cliente</h3>
 
 <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" 
       class="container form-personalizzata">

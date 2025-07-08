@@ -90,21 +90,27 @@ if(!empty($success_msg)){
 </div>
 <?php 
 }
-
+?>
+<div class="container mt-5">
+  <div class="border rounded p-4 shadow-sm mx-auto contenitore-form-ricerca">
+<?php
 if(!isset($_SESSION['user']) && !isset($_SESSION['role'])){
     include_once('components/form_reg_customer.php'); ?>
     <div class="mt-3 container">
         <span>Hai già un account?</span>
-        <a href="index.php" class="btn btn-outline-secondary ms-2">Accedi</a>
+        <a href="index.php" class="btn btn-info ms-2">Accedi</a>
     </div>
 <?php
 }else if(isset($_SESSION['role']) && $_SESSION['role'] == "manager"){
     include_once('components/form_reg_cust_manager.php');
 }  
+?>
+    </div>
+</div>
 
-
+<?php
 include_once('components/script_bstrp.php');
 ?>
-    
+
 </div>
 </body>

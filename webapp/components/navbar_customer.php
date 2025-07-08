@@ -32,7 +32,7 @@ if (session_status() === PHP_SESSION_NONE) {
             </li>
 
             <li class="nav-item">
-              <a class="nav-link" href="/index.php?log=del"><i class="bi bi-box-arrow-right icona-account"></i></a>
+              <a class="nav-link" href="/index.php?log=del"><i class="bi bi-box-arrow-right icona-account "></i></a>
             </li>
 
         </ul>

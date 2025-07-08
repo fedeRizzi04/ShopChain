@@ -88,18 +88,12 @@ if(isset($_POST['aggiungi_carrello'])){
     $res = aggiungicarrello($_SESSION['cid'], $array['idnegozio'], $array['idprod'], $array['qt']);
 
     unset($_POST['aggiungi_carrello']);
-    $_SESSION['msg'] = $res;
-    redirect($_SERVER['PHP_SELF']); 
-}
 
-if(isset($_SESSION['msg'])){
-
-    if(!$_SESSION['msg']){
+    if($res || empty($res)){
         $success_msg = "Prodotto inserito nel carrello con successo";
     }else{
         $error_msg = "Errore: " . $res; 
     }
-    unset($_SESSION['msg']); 
 }
 
 if(!empty($success_msg)){?>
@@ -164,7 +158,7 @@ if($result && pg_num_rows($result) > 0){
                             <input type="hidden" name="immagine" value="<?php echo $row['immagine']; ?>">
                             <input type="hidden" name="nomeprod" value="<?php echo $row['nome_prod']; ?>">
                             <input type="hidden" name="pezzi" value="<?php echo $row['pezzi']; ?>">
-                            <button type="submit" name="mostramodale" class="btn">Aggiungi al carrello</button>
+                            <button type="submit" name="mostramodale" class="btn"><i class="bi bi-cart-plus-fill"></i> Aggiungi al carrello</button>
                         </form>
                     </div>
                 </div>

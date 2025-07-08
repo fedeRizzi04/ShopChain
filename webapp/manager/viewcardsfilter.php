@@ -97,7 +97,7 @@ if(!is_null($res) && pg_num_rows($res) > 0){
                         <td><?php echo $row['data_richiesta']; ?></td>
                         <td><?php echo $row['vianegozio']; ?></td>
                         <td><?php echo $row['cittanegozio']; ?></td>
-                        <td><?php echo ($row['attivo'] ? 'Sì' : 'No'); ?></td>
+                        <td><?php echo ($row['attivo'] == "t" ? 'Sì' : 'No'); ?></td>
                     </tr>
                 <?php
                 } 

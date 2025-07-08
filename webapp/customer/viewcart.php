@@ -126,11 +126,10 @@ if(count($cart) == 0){
 
     <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="d-flex align-items-center gap-3 mt-3">
         <input type="hidden" name="cid" value="<?php echo $_SESSION['cid'];?>">
-        <button type="submit" name="piazza_ordine" class="btn btn-success">Conferma ordine</button>
+        <button type="submit" name="piazza_ordine" class="btn btn-success"><i class="bi bi-cart-check"></i> Conferma ordine</button>
         <div class="ms-2">
-            <label for="data_consegna_ordine">Scegli la data di consegna: </label>
             <select name="data_consegna_ordine" id="data_consegna_ordine" class="form-select d-inline-block" style="width:auto; min-width:180px;">
-                <option value=""></option>
+                <option value="">Scegli la data di consegna</option>
                 <?php
                 $res = prossimi_giorni_consegna();
                 if($res && pg_num_rows($res) > 0){
@@ -146,10 +145,8 @@ if(count($cart) == 0){
 
         if($puntitessera >= 100){ ?>
             <div class="ms-2">
-                <label for="sconto_ordine" class="form-label mb-0 me-2">Applica sconto:</label>
-
                 <select name="sconto_ordine" id="sconto_ordine" class="form-select d-inline-block" style="width:auto; min-width:180px;">
-                    <option value="0">Nessuno</option>
+                    <option value="0">Applica sconto (nessuno)</option>
                     <?php option_sconto($puntitessera);?> 
                 </select>
             </div>
