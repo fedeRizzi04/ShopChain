@@ -1118,4 +1118,23 @@ function prossimi_giorni_consegna(){
     return $result;
 }
 
+// dato un cliente, cancella il suo carrello
+function cancella_carrello($cliente){
+
+    $conn = open_pg_connection();
+    set_search_path($conn);
+
+    $sql = "delete from carrello where cliente = $1";
+    $params = array($cliente);
+
+    $result = pg_prepare($conn, "del_car", $sql);
+    $result = pg_execute($conn, "del_car", $params);
+
+    close_pg_connection($conn); 
+
+    return $result;
+
+
+}
+
 ?>

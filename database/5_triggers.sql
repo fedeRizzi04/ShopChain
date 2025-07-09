@@ -110,7 +110,6 @@ create trigger inserimento_sconto_ordine_trigger
 before insert on ordine
 for each row execute procedure inserimento_sconto_ordine_function(); 
 
--- decidere se metterlo anche in update per aggiornare i punti. 
 
 
 

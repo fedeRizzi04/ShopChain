@@ -14,6 +14,11 @@ include_once("../components/navbar_customer.php");
 
 echo "<body>"; 
 
+if(isset($_POST, $_POST['rimuovi_tutto_carrello'])){
+    cancella_carrello($_POST['cliente_id_rimozione']);
+    unset($_POST['rimuovi_tutto_carrello']);
+}
+
 if(isset($_POST, $_POST['rimuovi_carrello'])){
     rimozione_elementi_carrello($_POST['cliente_id_rimozione'], $_POST['negozio_id'], $_POST['prod_id']);
     unset($_POST['rimuovi_carrello']);
@@ -117,6 +122,12 @@ if(count($cart) == 0){
             <tr>
                 <th colspan="4" class="text-end table-secondary">Totale</th>
                 <th class="table-secondary"><?php echo number_format($totale, 2) . "€"; ?></th>
+                <th>
+                    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+                        <input type="hidden" name="cliente_id_rimozione" value="<?php echo $_SESSION['cid'];?>">
+                        <button type="submit" name="rimuovi_tutto_carrello" class="btn btn-danger btn-sm">Rimuovi tutto</button>
+                    </form>
+                </th>
                 <th colspan="2" class="table-secondary"></th>
             </tr>
         </tfoot>
