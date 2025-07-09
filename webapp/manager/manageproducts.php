@@ -124,7 +124,7 @@ if(pg_num_rows($res) == 0){ ?>
     echo '<div class="container mt-5">
             <div class="row gx-4 gy-5">';
     foreach($prodotti as $record){ ?>
-        <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
+        <div class="col-sm-6 col-md-6 col-lg-4 d-flex">
             <div class="card h-100 scheda-prodotto">
                 
                 <div class="scheda-immagine-wrapper">
@@ -139,7 +139,7 @@ if(pg_num_rows($res) == 0){ ?>
                     <h5 class="scheda-titolo"><?php echo $record['nome']; ?></h5>
                     <p class="scheda-descrizione"><?php echo $record['descrizione']; ?></p>
                     
-                    <div class="scheda-pulsante-wrapper d-flex gap-2">
+                    <div class="scheda-pulsante-wrapper d-grid gap-2">
                         <form method="POST" action="<?php $_SERVER['PHP_SELF'];?>">
                             <input type="hidden" name="idprod" value="<?php echo $record['codice']; ?>">
                             <input type="hidden" name="nomeprod" value="<?php echo $record['nome']; ?>">
