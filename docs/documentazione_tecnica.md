@@ -93,50 +93,81 @@ Il tipo uuid è inoltre generabile casualmente (tramite una funzione dell'estens
 
 A seguito della ristrutturazione, la traduzione dal modello concettuale ristrutturato al modello logico è la seguente:
 
-```
-Giorno(giorno)
-Cliente(id, cf, nome, cognome, via_civico, citta)
-Utente(username, password, disabilitato, cliente*)
-Negozio(codice, via_civico, citta, attivo, responsabile, email)
-Orario(negozio, giorno, apertura, chiusura)
-Tessera(cliente, data_richiesta, punti, negozio)
-Ordine(codice, citta, via_civico, data_ordine, data_consegna, sconto, totale_scontato, cliente)
-Prodotto(codice, nome, descrizione, immagine*)
-Fornitore(piva, citta, via_civico, email, attivo)
-Magazzino(prodotto, fornitore, prezzo, pezzi)
-Fattura(negozio, fornitore, prodotto, dataora, pezzi, totale, data_consegna, numero)
-Inventario(prodotto, negozio, prezzo, pezzi)
-Carrello(cliente, negozio, prodotto, pezzi)
-Dettaglio(ordine, negozio, prodotto, prezzo_totale, pezzi)
-Categoria(codice, nome)
-Classificazione(prodotto, categoria)
-```
+**Giorno**(___giorno___)
 
-**Vincoli di integrità referenziale:**
+**Cliente**(___id___, cf, nome, cognome, via_civico, citta)
 
-```
+**Utente**(___username___, password, disabilitato, cliente*)
+
+**Negozio**(___codice___, via_civico, citta, attivo, responsabile, email)
+
+**Orario**(___negozio, giorno___, apertura, chiusura)
+
+**Tessera**(___cliente___, data_richiesta, punti, negozio)
+
+**Ordine**(___codice___, citta, via_civico, data_ordine, data_consegna, sconto, totale_scontato, cliente)
+
+**Prodotto**(___codice___, nome, descrizione, immagine*)
+
+**Fornitore**(___piva___, citta, via_civico, email, attivo)
+
+**Magazzino**(___prodotto, fornitore___, prezzo, pezzi)
+
+**Fattura**(___negozio, fornitore, prodotto, dataora___, pezzi, totale, data_consegna, numero)
+
+**Inventario**(___prodotto, negozio___, prezzo, pezzi)
+
+**Carrello**(___cliente, negozio, prodotto___, pezzi)
+
+**Dettaglio**(___ordine, negozio, prodotto___, prezzo_totale, pezzi)
+
+**Categoria**(___codice___, nome)
+
+**Classificazione**(___prodotto, categoria___)
+
+**Vincoli di Integrità Referenziale**
+
 Utente.cliente → Cliente.id
+
 Orario.negozio → Negozio.codice
+
 Orario.giorno → Giorno.giorno
+
 Tessera.cliente → Cliente.id
+
 Tessera.negozio → Negozio.codice
+
 Ordine.cliente → Cliente.id
+
 Fornisce.fornitore → Fornitore.PIVA
+
 Fornisce.prodotto → Prodotto.codice
+
 Fattura.negozio → Negozio.codice
+
 Fattura.fornitore → Fornitore.PIVA
+
 Fattura.prodotto → Prodotto.codice
+
 Inventario.negozio → Negozio.codice
+
 Inventario.prodotto → Prodotto.codice
+
 Carrello.cliente → Cliente.id
+
 Carrello.negozio → Negozio.codice
+
 Carrello.prodotto → Prodotto.codice
+
 Dettaglio.ordine → Ordine.codice
+
 Dettaglio.negozio → Negozio.codice
+
 Dettaglio.prodotto → Prodotto.codice
+
 Classificazione.prodotto → Prodotto.codice
+
 Classificazione.categoria → Categoria.codice
-```
 
 ### 3.1 Spiegazione delle scelte progettuali
 
