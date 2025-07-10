@@ -40,7 +40,6 @@ Questo file contiene la documentazione di tutte le scelte di progettazione per l
     <figcaption>Figura 1</figcaption>
 </figure>
 
-
 Se lo schema ER non è visibile in modo chiaro è possibile farlo aprendo il file `er_logico/diagramma_ER.html` presente nella cartella di questo file.
 
 ### 2.1 Considerazioni sulle scelte progettuali
