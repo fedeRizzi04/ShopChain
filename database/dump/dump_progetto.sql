@@ -75,7 +75,7 @@ begin
         from tessera t 
         where cliente = idcliente;
         if found then
-            update tessera set punti = punti + (puntiOra - puntiPrima); 
+            update tessera set punti = punti + (puntiOra - puntiPrima) where cliente = idcliente;
         end if;
     end if;
     return new; 

@@ -48,7 +48,9 @@ function select_prodotti($negozio, $nomeprod, $ordinamento, $categoria){
     }
 
     
-    if(!empty($ordinamento)){
+    // order by non può essere parametrizzato: si accettano solo i valori previsti dal form (evita SQL injection)
+    $ordinamenti_ammessi = ["prezzo asc", "prezzo desc", "pezzi asc", "pezzi desc"];
+    if(in_array($ordinamento, $ordinamenti_ammessi, true)){
         $sql .= " order by " . $ordinamento;
     }
 
