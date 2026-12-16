@@ -107,7 +107,7 @@ function check_login(){
         session_start();
     }
 
-    if(!isset($_SESSION['user']) || !isset($_SESSION['role'])){
+    if(!isset($_SESSION['user']) || !isset($_SESSION['role']) || basename(dirname($_SERVER['SCRIPT_NAME'])) !== $_SESSION['role']){
         redirect("/index.php");
     }
 }

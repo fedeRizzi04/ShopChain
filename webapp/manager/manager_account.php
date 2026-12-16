@@ -40,7 +40,7 @@ if(isset($_POST, $_POST['cambia_password'])){
         ?>
         <div class="container">
             <div class="alert alert-danger text-center mt-2" role="alert">
-                <p><?php echo $error_msg; ?></p>
+                <p><?php echo htmlspecialchars($error_msg); ?></p>
             </div>
         </div>
         <?php

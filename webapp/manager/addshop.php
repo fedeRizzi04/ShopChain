@@ -44,7 +44,7 @@ if(isset($_POST, $_POST['inserisci_negozio'])){
     }else{
         ?>
         <div class="alert alert-danger text-center mt-3" role="alert">
-            <p><?php echo $res; ?></p>
+            <p><?php echo htmlspecialchars($res); ?></p>
         </div>
         <?php
     } 

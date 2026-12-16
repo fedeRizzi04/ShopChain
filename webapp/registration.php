@@ -55,7 +55,7 @@ if(isset($_POST, $_POST['reg_cust_man'])){
 if(!empty($error_msg)){
 ?>
 <div class="alert alert-danger text-center" role="alert">
-    <p><?php echo $error_msg; ?></p>
+    <p><?php echo htmlspecialchars($error_msg); ?></p>
 </div>
 <?php 
 }
@@ -70,7 +70,7 @@ if(isset($_SESSION['user']) && isset($_SESSION['role'])){
     if($_SESSION['role'] == "customer"){
         redirect($_SESSION['role'] . "/home.php");  
     }else{?>
-    <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+    <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb breadcrumb-personalizzata">

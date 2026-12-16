@@ -1,4 +1,4 @@
-<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
+<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" class="form-personalizzata">
 
   <label for="codice" class="form-label">Codice prodotto*</label>
   <input type="text" class="form-control" name="codice" placeholder="Es: P123AB" pattern="^P[A-Z0-9]{5}" maxlength="6" required>

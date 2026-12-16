@@ -27,7 +27,7 @@ if(isset($_POST, $_POST['modale_indirizzo'])){
 }
 
 if(isset($_POST, $_POST['modifica_indirizzo'])){
-    $res = modifica_indirizzo_cliente($_POST['idcliente'], $_POST['via_civico'], $_POST['citta']);
+    $res = modifica_indirizzo_cliente($_SESSION['cid'], $_POST['via_civico'], $_POST['citta']);
     if($res){?>
        <div class="container mt-2">
             <div class="alert alert-success text-center" role="alert">
@@ -64,7 +64,7 @@ if(isset($_POST, $_POST['cambia_password'])){
         ?>
         <div class="container">
             <div class="alert alert-danger text-center mt-2" role="alert">
-                <p><?php echo $error_msg; ?></p>
+                <p><?php echo htmlspecialchars($error_msg); ?></p>
             </div>
         </div>
         <?php
@@ -105,14 +105,14 @@ if(isset($_POST, $_POST['cambia_password'])){
             <div class="card-body text-center">
                 <div class="mb-2">
                     <strong>Indirizzo:</strong>
-                    <span><?php echo $indirizzo[0]['via_civico']; ?></span>
+                    <span><?php echo htmlspecialchars($indirizzo[0]['via_civico']); ?></span>
                 </div>
                 <div class="mb-2">
                     <strong>Città:</strong>
-                    <span><?php echo $indirizzo[0]['citta']; ?></span>
+                    <span><?php echo htmlspecialchars($indirizzo[0]['citta']); ?></span>
                 </div>
                 <div class="scheda-pulsante-wrapper">
-                    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
+                    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" class="form-personalizzata">
                         <button type="submit" name="modale_indirizzo" class="btn btn-primary btn-sm">
                             Modifica indirizzo
                         </button>
@@ -145,11 +145,11 @@ if($mostramodale){ ?>
                     <input type="text" id="citta" name="citta" maxlength="30" class="form-control" placeholder="Inserisci la città">
                 </div>
 
-                <input type="hidden" name="idcliente" value="<?php echo $_SESSION['cid']; ?>">
+                <input type="hidden" name="idcliente" value="<?php echo htmlspecialchars($_SESSION['cid']); ?>">
 
                 <div class="d-flex justify-content-center">
                     <input type="submit" name="modifica_indirizzo" class="btn btn-success me-2" value="Salva">
-                    <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary">Annulla</a>
+                    <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="btn btn-secondary">Annulla</a>
                 </div>
             </form>
         </div>
@@ -175,12 +175,12 @@ if(pg_num_rows($res) > 0){
                         
                         
                         <div class="scheda-dettagli">
-                            <small><strong>Tessera emessa dal negozio in </strong> <?php echo $record_tessera[0]['via_civico']; ?>, <?php echo $record_tessera[0]['citta']; ?></small>
-                            <small><strong>Emessa in data:</strong> <?php echo $record_tessera[0]['data_richiesta']; ?></small>
+                            <small><strong>Tessera emessa dal negozio in </strong> <?php echo htmlspecialchars($record_tessera[0]['via_civico']); ?>, <?php echo htmlspecialchars($record_tessera[0]['citta']); ?></small>
+                            <small><strong>Emessa in data:</strong> <?php echo htmlspecialchars($record_tessera[0]['data_richiesta']); ?></small>
                         </div>
 
                         <div class="scheda-prezzo">
-                            <?php echo $record_tessera[0]['punti']; ?> pt
+                            <?php echo htmlspecialchars($record_tessera[0]['punti'] ?? ''); ?> pt
                         </div>
                     </div>
                 </div>

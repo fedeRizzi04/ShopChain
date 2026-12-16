@@ -15,17 +15,17 @@ include_once("../components/navbar_customer.php");
 echo "<body>"; 
 
 if(isset($_POST, $_POST['rimuovi_tutto_carrello'])){
-    cancella_carrello($_POST['cliente_id_rimozione']);
+    cancella_carrello($_SESSION['cid']);
     unset($_POST['rimuovi_tutto_carrello']);
 }
 
 if(isset($_POST, $_POST['rimuovi_carrello'])){
-    rimozione_elementi_carrello($_POST['cliente_id_rimozione'], $_POST['negozio_id'], $_POST['prod_id']);
+    rimozione_elementi_carrello($_SESSION['cid'], $_POST['negozio_id'], $_POST['prod_id']);
     unset($_POST['rimuovi_carrello']);
 }
 
 if(isset($_POST, $_POST['modifica_quant'])){
-    modifica_pezzi_carrello(intval($_POST['pezzi_modifica']), $_POST['cliente_modifica'], $_POST['negozio_modifica'], $_POST['prod_modifica']);
+    modifica_pezzi_carrello(intval($_POST['pezzi_modifica']), $_SESSION['cid'], $_POST['negozio_modifica'], $_POST['prod_modifica']);
     unset($_POST['modifica_quant']);
 }
 
@@ -33,7 +33,7 @@ if(isset($_POST, $_POST['piazza_ordine'])){
 
     $sconto = isset($_POST['sconto_ordine']) ? intval($_POST['sconto_ordine']) : 0;  
     $data = $_POST['data_consegna_ordine'];
-    $msg = piazza_ordine($_POST['cid'], $sconto, $data); 
+    $msg = piazza_ordine($_SESSION['cid'], $sconto, $data); 
     unset($_POST['piazza_ordine']);
     if(empty($msg)){
     ?>
@@ -46,7 +46,7 @@ if(isset($_POST, $_POST['piazza_ordine'])){
     <?php } else{ ?> 
         <div class="container mt-4">
             <div class="alert alert-danger text-center" role="alert">
-                <p><?php echo $msg;?></p>
+                <p><?php echo htmlspecialchars($msg);?></p>
             </div>
         </div> 
     <?php } ?> 
@@ -91,24 +91,24 @@ if(count($cart) == 0){
             <?php
             foreach($cart as $record){ ?>
                 <tr>
-                    <td> <?php echo $record['nomeprod'];?> </td>
-                    <td> <?php echo $record['via_civico'] . ", " . $record['citta'];?> </td>
-                    <td> <?php echo $record['prezzo'] . "€";?> </td>
+                    <td> <?php echo htmlspecialchars($record['nomeprod']);?> </td>
+                    <td> <?php echo htmlspecialchars($record['via_civico'] . ", " . $record['citta']);?> </td>
+                    <td> <?php echo htmlspecialchars($record['prezzo'] . "€");?> </td>
                     <td> 
-                        <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                            <input type="hidden" name="prod_modifica" value=<?php echo $record['prodotto'];?>>
-                            <input type="hidden" name="negozio_modifica" value=<?php echo $record['negozio'];?>>
-                            <input type="hidden" name="cliente_modifica" value=<?php echo $_SESSION['cid'];?>>
-                            <input type="number" name="pezzi_modifica" value="<?php echo $record['pezzi'];?>" min="1" max="<?php echo $record['disp'];?>" class="input-piccolo">
+                        <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
+                            <input type="hidden" name="prod_modifica" value="<?php echo htmlspecialchars($record['prodotto']);?>">
+                            <input type="hidden" name="negozio_modifica" value="<?php echo htmlspecialchars($record['negozio']);?>">
+                            <input type="hidden" name="cliente_modifica" value="<?php echo htmlspecialchars($_SESSION['cid']);?>">
+                            <input type="number" name="pezzi_modifica" value="<?php echo htmlspecialchars($record['pezzi']);?>" min="1" max="<?php echo htmlspecialchars($record['disp']);?>" class="input-piccolo">
                             <button type="submit" name="modifica_quant" class="btn btn-sm btn-warning">Modifica</button>
                         </form>    
                     </td>
-                    <td> <?php echo number_format($record['prezzo'] * $record['pezzi'], 2) .  "€";?> </td>
+                    <td> <?php echo htmlspecialchars(number_format($record['prezzo'] * $record['pezzi'], 2) .  "€");?> </td>
                     <td>
-                        <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                            <input type="hidden" name="prod_id" value="<?php echo $record['prodotto'];?>">
-                            <input type="hidden" name="negozio_id" value="<?php echo $record['negozio'];?>">
-                            <input type="hidden" name="cliente_id_rimozione" value="<?php echo $_SESSION['cid'];?>">
+                        <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
+                            <input type="hidden" name="prod_id" value="<?php echo htmlspecialchars($record['prodotto']);?>">
+                            <input type="hidden" name="negozio_id" value="<?php echo htmlspecialchars($record['negozio']);?>">
+                            <input type="hidden" name="cliente_id_rimozione" value="<?php echo htmlspecialchars($_SESSION['cid']);?>">
                             <button type="submit" name="rimuovi_carrello" class="btn btn-sm btn-danger">Rimuovi</button>
                         </form>
                     </td>
@@ -121,10 +121,10 @@ if(count($cart) == 0){
         <tfoot>
             <tr>
                 <th colspan="4" class="text-end table-secondary">Totale</th>
-                <th class="table-secondary"><?php echo number_format($totale, 2) . "€"; ?></th>
+                <th class="table-secondary"><?php echo htmlspecialchars(number_format($totale, 2) . "€"); ?></th>
                 <th>
-                    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                        <input type="hidden" name="cliente_id_rimozione" value="<?php echo $_SESSION['cid'];?>">
+                    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
+                        <input type="hidden" name="cliente_id_rimozione" value="<?php echo htmlspecialchars($_SESSION['cid']);?>">
                         <button type="submit" name="rimuovi_tutto_carrello" class="btn btn-danger btn-sm">Rimuovi tutto</button>
                     </form>
                 </th>
@@ -135,8 +135,8 @@ if(count($cart) == 0){
 
 
 
-    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="d-flex align-items-center gap-3 mt-3">
-        <input type="hidden" name="cid" value="<?php echo $_SESSION['cid'];?>">
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" class="d-flex align-items-center gap-3 mt-3">
+        <input type="hidden" name="cid" value="<?php echo htmlspecialchars($_SESSION['cid']);?>">
         <button type="submit" name="piazza_ordine" class="btn btn-success"><i class="bi bi-cart-check"></i> Conferma ordine</button>
         <div class="ms-2">
             <select name="data_consegna_ordine" id="data_consegna_ordine" class="form-select d-inline-block" style="width:auto; min-width:180px;">
@@ -145,7 +145,7 @@ if(count($cart) == 0){
                 $res = prossimi_giorni_consegna();
                 if($res && pg_num_rows($res) > 0){
                     while($row = pg_fetch_assoc($res)){ ?>
-                        <option value="<?php echo $row['giorno'];?>"><?php echo $row['giorno'];?></option>
+                        <option value="<?php echo htmlspecialchars($row['giorno']);?>"><?php echo htmlspecialchars($row['giorno']);?></option>
                     <?php }
                 }
                 ?>

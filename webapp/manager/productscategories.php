@@ -17,7 +17,7 @@ echo "<body>";
 ?>
 <div class="container mt-3">
 
-<h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+<h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
@@ -62,7 +62,7 @@ if(isset($_POST, $_POST['aggiungi_cat'])){
     }else{
         ?>
         <div class="alert alert-danger text-center mt-3" role="alert">
-            <p><?php echo $res; ?></p>
+            <p><?php echo htmlspecialchars($res); ?></p>
         </div>
         <?php
     } 
@@ -75,8 +75,8 @@ if(isset($_POST, $_POST['idprod'], $_POST['nomeprod'], $_POST['imm'])){
     $immagine = empty($_POST['imm']) ? "/images/placeholder_prodnondisp.png" : $_POST['imm'];
 ?>
 <div class="mt-5">
-    <h3 class="stile-header text-center">Gestione categorie per il prodotto: <?php echo $nomeprodotto; ?></h3>
-    <img src="<?php echo $immagine; ?>" alt="Immagine del prodotto" class="img-fluid mx-auto d-block mb-3" style="max-width: 300px;">
+    <h3 class="stile-header text-center">Gestione categorie per il prodotto: <?php echo htmlspecialchars($nomeprodotto); ?></h3>
+    <img src="<?php echo htmlspecialchars($immagine); ?>" alt="Immagine del prodotto" class="img-fluid mx-auto d-block mb-3" style="max-width: 300px;">
 </div>
 <?php
     $res = categorie_prodotto($codprodotto);
@@ -97,12 +97,12 @@ if(isset($_POST, $_POST['idprod'], $_POST['nomeprod'], $_POST['imm'])){
             <ul class="list-group">
             <?php while($record = pg_fetch_assoc($res)){ ?>
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                <?php echo $record['nome']; ?>
-                <form method="post" action="<?php echo $_SERVER['PHP_SELF'];?>" class="mb-0">
-                    <input type="hidden" name="idprod" value="<?php echo $codprodotto; ?>">
-                    <input type="hidden" name="idcat" value="<?php echo $record['codice']; ?>">
-                    <input type="hidden" name="imm" value="<?php echo $immagine; ?>">
-                    <input type="hidden" name="nomeprod" value="<?php echo $nomeprodotto; ?>">
+                <?php echo htmlspecialchars($record['nome']); ?>
+                <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" class="mb-0">
+                    <input type="hidden" name="idprod" value="<?php echo htmlspecialchars($codprodotto); ?>">
+                    <input type="hidden" name="idcat" value="<?php echo htmlspecialchars($record['codice']); ?>">
+                    <input type="hidden" name="imm" value="<?php echo htmlspecialchars($immagine); ?>">
+                    <input type="hidden" name="nomeprod" value="<?php echo htmlspecialchars($nomeprodotto); ?>">
 
                     <button type="submit" name="rimuovi_cat" class="btn btn-danger btn-sm" title="Rimuovi categoria">
                     &times;
@@ -136,12 +136,12 @@ if(isset($_POST, $_POST['idprod'], $_POST['nomeprod'], $_POST['imm'])){
             <ul class="list-group">
             <?php while($record = pg_fetch_assoc($res)){ ?>
                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                <?php echo $record['nome']; ?>
-                <form method="post" action="<?php echo $_SERVER['PHP_SELF'];?>" class="mb-0">
-                    <input type="hidden" name="idprod" value="<?php echo $codprodotto; ?>">
-                    <input type="hidden" name="idcat" value="<?php echo $record['codice']; ?>">
-                    <input type="hidden" name="imm" value="<?php echo $immagine; ?>">
-                    <input type="hidden" name="nomeprod" value="<?php echo $nomeprodotto; ?>">
+                <?php echo htmlspecialchars($record['nome']); ?>
+                <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" class="mb-0">
+                    <input type="hidden" name="idprod" value="<?php echo htmlspecialchars($codprodotto); ?>">
+                    <input type="hidden" name="idcat" value="<?php echo htmlspecialchars($record['codice']); ?>">
+                    <input type="hidden" name="imm" value="<?php echo htmlspecialchars($immagine); ?>">
+                    <input type="hidden" name="nomeprod" value="<?php echo htmlspecialchars($nomeprodotto); ?>">
 
                     <button type="submit" name="aggiungi_cat" class="btn btn-success btn-sm" title="Aggiungi categoria">
                     +

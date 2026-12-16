@@ -74,7 +74,7 @@ if(isset($_POST, $_POST['modifica_prod'])){
     }else{
         ?>
         <div class="alert alert-danger text-center mt-3" role="alert">
-            <p>Errore durante la modifica del prodotto: <?php echo $res; ?></p>
+            <p>Errore durante la modifica del prodotto: <?php echo htmlspecialchars($res); ?></p>
         </div>
         <?php
     }
@@ -96,7 +96,7 @@ if(isset($_POST, $_POST['modifica_prod'])){
 
         </div>
 
-        <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+        <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
             <button type="submit" name="filtri_man_prod" class="btn btn-primary">
                 <i class="bi bi-filter"></i>
             </button>
@@ -116,7 +116,7 @@ if(isset($_POST, $_POST['modifica_prod'])){
 $res = select_tutti_prodotti($nomeprod);
 if(pg_num_rows($res) == 0){ ?>
     <div class="alert alert-warning text-center" role="alert">
-      <p>Non sono presenti prodotti che il negozio non ha nel magazzino (anche in quantità nulla) con i seguenti filtri di ricerca sul nome: "<?php echo $nomeprod;?>"</p>
+      <p>Non sono presenti prodotti che il negozio non ha nel magazzino (anche in quantità nulla) con i seguenti filtri di ricerca sul nome: "<?php echo htmlspecialchars($nomeprod);?>"</p>
     </div>
 <?php
 }else{
@@ -129,29 +129,29 @@ if(pg_num_rows($res) == 0){ ?>
                 
                 <div class="scheda-immagine-wrapper">
                     <?php if(!is_null($record['immagine'])){ ?>
-                        <img src="<?php echo $record['immagine']; ?>" alt="Immagine <?php echo $record['nome']; ?>">
+                        <img src="<?php echo htmlspecialchars($record['immagine'] ?? ''); ?>" alt="Immagine <?php echo htmlspecialchars($record['nome']); ?>">
                     <?php } else { ?>
                         <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile">
                     <?php } ?>
                 </div>
 
                 <div class="card-body p-3 d-flex flex-column">
-                    <h5 class="scheda-titolo"><?php echo $record['nome']; ?></h5>
-                    <p class="scheda-descrizione"><?php echo $record['descrizione']; ?></p>
+                    <h5 class="scheda-titolo"><?php echo htmlspecialchars($record['nome']); ?></h5>
+                    <p class="scheda-descrizione"><?php echo htmlspecialchars($record['descrizione']); ?></p>
                     
                     <div class="scheda-pulsante-wrapper d-grid gap-2">
                         <form method="POST" action="<?php $_SERVER['PHP_SELF'];?>">
-                            <input type="hidden" name="idprod" value="<?php echo $record['codice']; ?>">
-                            <input type="hidden" name="nomeprod" value="<?php echo $record['nome']; ?>">
-                            <input type="hidden" name="desc" value="<?php echo $record['descrizione']; ?>">
-                            <input type="hidden" name="imm" value="<?php echo $record['immagine']; ?>">
+                            <input type="hidden" name="idprod" value="<?php echo htmlspecialchars($record['codice']); ?>">
+                            <input type="hidden" name="nomeprod" value="<?php echo htmlspecialchars($record['nome']); ?>">
+                            <input type="hidden" name="desc" value="<?php echo htmlspecialchars($record['descrizione']); ?>">
+                            <input type="hidden" name="imm" value="<?php echo htmlspecialchars($record['immagine'] ?? ''); ?>">
                             <button type="submit" name="mostra_modale" class="btn">Modifica prodotto</button>
                         </form>
 
                         <form method="POST" action="/manager/productscategories.php" class="mb-0">
-                            <input type="hidden" name="idprod" value="<?php echo $record['codice']; ?>">
-                            <input type="hidden" name="nomeprod" value="<?php echo $record['nome']; ?>">
-                            <input type="hidden" name="imm" value="<?php echo $record['immagine']; ?>">
+                            <input type="hidden" name="idprod" value="<?php echo htmlspecialchars($record['codice']); ?>">
+                            <input type="hidden" name="nomeprod" value="<?php echo htmlspecialchars($record['nome']); ?>">
+                            <input type="hidden" name="imm" value="<?php echo htmlspecialchars($record['immagine'] ?? ''); ?>">
                             <button type="submit" name="prod_cat" class="btn">Gestisci categorie</button>
                         </form>
                     </div>
@@ -170,10 +170,10 @@ if($mostramodale){?>
 
 <div class="overlay-modale">
     <div class="contenuto-modale contenuto-modale-grande" >
-        <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" class="form-personalizzata">
+        <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="form-personalizzata">
             <div class="text-center mb-3">
                 <?php if(!empty($modelem['immagine'])){ ?>
-                    <img src="<?php echo $modelem['immagine']; ?>" alt="Immagine prodotto" style="max-height:120px;">
+                    <img src="<?php echo htmlspecialchars($modelem['immagine'] ?? ''); ?>" alt="Immagine prodotto" style="max-height:120px;">
                 <?php }else{ ?>
                     <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile" style="max-height:120px;">
                 <?php } ?>
@@ -182,24 +182,24 @@ if($mostramodale){?>
             
             <div class="mb-3">
                 <label for="codice_mod">Codice prodotto</label> <br>
-                <input type="text" name="codice_mod"  class="form-control" value="<?php echo $modelem['codice'];?>" pattern="^P[A-Z0-9]{5}" maxlength="6"  required>
+                <input type="text" name="codice_mod"  class="form-control" value="<?php echo htmlspecialchars($modelem['codice']);?>" pattern="^P[A-Z0-9]{5}" maxlength="6"  required>
             </div>
             
             <div class="mb-3">
                 <label for="nome_prod_mod">Nome prodotto</label> <br>
-                <input type="text" name="nome_prod_mod"  class="form-control" value="<?php echo $modelem['nome'];?>" maxlength="30"  required>
+                <input type="text" name="nome_prod_mod"  class="form-control" value="<?php echo htmlspecialchars($modelem['nome']);?>" maxlength="30"  required>
             </div>
             <div class="mb-3">
                 <label for="desc_mod">Descrizione</label> <br>
-                <input type="text-area" name="desc_mod"  class="form-control" value="<?php echo $modelem['descrizione'];?>"  required>
+                <input type="text-area" name="desc_mod"  class="form-control" value="<?php echo htmlspecialchars($modelem['descrizione']);?>"  required>
             </div>
             <div class="mb-3">
                 <label for="imm_mod">Immagine</label> <br>
-                <input type="text" name="imm_mod"  class="form-control" value="<?php echo $modelem['immagine'];?>">
+                <input type="text" name="imm_mod"  class="form-control" value="<?php echo htmlspecialchars($modelem['immagine'] ?? '');?>">
             </div>
-            <input type="hidden" name="idprod" value="<?php echo $modelem['codice']; ?>">
+            <input type="hidden" name="idprod" value="<?php echo htmlspecialchars($modelem['codice']); ?>">
             <button type="submit" name="modifica_prod" class="btn btn-success">Conferma</button>
-            <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary ms-2">Annulla</a>
+            <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="btn btn-secondary ms-2">Annulla</a>
         </form>
     </div>
 </div>

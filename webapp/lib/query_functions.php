@@ -48,7 +48,6 @@ function select_prodotti($negozio, $nomeprod, $ordinamento, $categoria){
     }
 
     
-    // order by non può essere parametrizzato: si accettano solo i valori previsti dal form (evita SQL injection)
     $ordinamenti_ammessi = ["prezzo asc", "prezzo desc", "pezzi asc", "pezzi desc"];
     if(in_array($ordinamento, $ordinamenti_ammessi, true)){
         $sql .= " order by " . $ordinamento;
@@ -81,11 +80,11 @@ function option_negozio($mostracodice){
     if($result){
         while($row = pg_fetch_assoc($result)){
 
-            $stringa = '<option value="' . $row['codice'] . '">';
+            $stringa = '<option value="' . htmlspecialchars($row['codice']) . '">';
             if($mostracodice){
-                $stringa = $stringa . $row['codice'] . " | ";
+                $stringa = $stringa . htmlspecialchars($row['codice']) . " | ";
             }
-            $stringa = $stringa . $row['via_civico'] . " - " . $row['citta'] . "</option>";
+            $stringa = $stringa . htmlspecialchars($row['via_civico'] . " - " . $row['citta']) . "</option>";
             echo $stringa;
         }
     }
@@ -110,7 +109,7 @@ function option_categoria(){
 
     if($result){
         while($row = pg_fetch_assoc($result)){
-            echo '<option value="' . $row['codice'] . '">' . $row['nome'] . "</option>";
+            echo '<option value="' . htmlspecialchars($row['codice']) . '">' . htmlspecialchars($row['nome']) . "</option>";
         }
     }
 

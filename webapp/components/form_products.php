@@ -4,7 +4,7 @@
 include_once("../lib/query_functions.php");
 ?>
 
-<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
+<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" class="form-personalizzata">
 
   <div class="row mb-3">
     <label for="prodname" class="col-sm-4 col-form-label form-label">Cerca per nome del prodotto</label>

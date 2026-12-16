@@ -51,7 +51,7 @@ if(isset($_GET) && isset($_GET['log']) && $_GET['log'] === "del"){
 if(!empty($error_msg)){
 ?>
  <div class="alert alert-danger text-center" role="alert">
-    <p><?php echo $error_msg; ?></p>
+    <p><?php echo htmlspecialchars($error_msg); ?></p>
   </div>
   <?php 
 }
@@ -86,7 +86,7 @@ if(is_null($logged)){
   <div class="border rounded p-4 shadow-sm mx-auto contenitore-form-ricerca">
     <h3 class="text-center mb-4">Autenticazione</h3>
 
-    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" class="form-personalizzata">
 
         <input type="text" class="form-control" id="user-usr" name="usr" placeholder="username" required>
 

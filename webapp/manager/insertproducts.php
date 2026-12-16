@@ -18,7 +18,7 @@ echo "<body>";
 ?>
 <div class="container mt-3">
 
-<h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+<h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
@@ -46,7 +46,7 @@ if(isset($_POST, $_POST['inserisci_prodotto'])){
     }else{
         ?>
         <div class="alert alert-danger text-center" role="alert">
-            <p><?php echo $res; ?></p>
+            <p><?php echo htmlspecialchars($res); ?></p>
         </div>
         <?php
     } 

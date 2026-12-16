@@ -23,11 +23,11 @@ echo "<body>";
 ?>
 
 <div class="container mt-5"> 
-  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
-      <li class="breadcrumb-item"><a href=<?php echo "/manager/" . $_SESSION['ultima_page_negozio'];?>>Gestisci negozi</a></li>
+      <li class="breadcrumb-item"><a href="<?php echo htmlspecialchars("/manager/" . $_SESSION['ultima_page_negozio']);?>">Gestisci negozi</a></li>
       <li class="breadcrumb-item active" aria-current="page">Magazzino</li>
     </ol>
 </nav>
@@ -82,7 +82,7 @@ if(isset($_POST, $_POST['rifornisci_prodotto'])){
   }else{ ?>
 
     <div class="alert alert-danger text-center" role="alert">
-      <p><?php echo $res; ?></p>
+      <p><?php echo htmlspecialchars($res); ?></p>
     </div>
     
   <?php
@@ -149,13 +149,13 @@ if(isset($_POST, $_POST['codnegozio'])){
 
   if(count($inventario) == 0){ ?>
     <div class="alert alert-warning text-center" role="alert">
-      <p>Il negozio in <?php echo $negozio[0]['via_civico'] . ", " . $negozio[0]['citta'];?> non ha alcun prodotto nel magazzino</p>
+      <p>Il negozio in <?php echo htmlspecialchars($negozio[0]['via_civico'] . ", " . $negozio[0]['citta']);?> non ha alcun prodotto nel magazzino</p>
     </div>
   <?php
   }else{ 
     
     ?>
-    <h3 class="stile-header">Magazzino del negozio in <?php echo $negozio[0]['via_civico'] . ", " . $negozio[0]['citta']?></h3>
+    <h3 class="stile-header">Magazzino del negozio in <?php echo htmlspecialchars($negozio[0]['via_civico'] . ", " . $negozio[0]['citta'])?></h3>
     <table class="table table-bordered table-striped">
         <thead class="table-dark">
             <tr>
@@ -170,34 +170,34 @@ if(isset($_POST, $_POST['codnegozio'])){
           <?php
           foreach($inventario as $record){ ?>
             <tr>
-              <td><?php echo $record['codice'];?></td>
-              <td><?php echo $record['nome'];?></td>
+              <td><?php echo htmlspecialchars($record['codice']);?></td>
+              <td><?php echo htmlspecialchars($record['nome']);?></td>
               <td>
-                <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                  <input type="number" name="nuovo_prezzo" value="<?php echo $record['prezzo'];?>" min="0" step="0.01" inputmode="decimale" class="input-piccolo">
-                  <input type="hidden" name="negozio_modifica" value="<?php echo $record['negozio'];?>">
-                  <input type="hidden" name="prodotto_modifica" value="<?php echo $record['codice'];?>">
+                <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
+                  <input type="number" name="nuovo_prezzo" value="<?php echo htmlspecialchars($record['prezzo']);?>" min="0" step="0.01" inputmode="decimale" class="input-piccolo">
+                  <input type="hidden" name="negozio_modifica" value="<?php echo htmlspecialchars($record['negozio']);?>">
+                  <input type="hidden" name="prodotto_modifica" value="<?php echo htmlspecialchars($record['codice']);?>">
                   <button type="submit" name="modifica_prezzo" class="btn btn-sm btn-warning">Modifica</button>
-                  <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
+                  <input type="hidden" name="codnegozio" value="<?php echo htmlspecialchars($codnegozio);?>">
                 </form>
               </td>
 
               <td class="d-flex justify-content-between align-items-center">
-                <?php echo $record['pezzi'];?>
-                <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
-                  <input type="hidden" name="negozio_rif" value="<?php echo $record['negozio'];?>">
-                  <input type="hidden" name="prodotto_rif" value="<?php echo $record['codice'];?>">
+                <?php echo htmlspecialchars($record['pezzi']);?>
+                <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
+                  <input type="hidden" name="negozio_rif" value="<?php echo htmlspecialchars($record['negozio']);?>">
+                  <input type="hidden" name="prodotto_rif" value="<?php echo htmlspecialchars($record['codice']);?>">
                   <button type="submit" name="modale_rif" class="btn btn-sm btn-success">Rifornisci</button>
-                  <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
+                  <input type="hidden" name="codnegozio" value="<?php echo htmlspecialchars($codnegozio);?>">
                 </form>
               </td>
 
               <td>
                 <?php if($record['pezzi'] == 0){?>
-                  <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+                  <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
 
-                    <input type="hidden" name="codnegozio" value=<?php echo $codnegozio;?>>
-                    <input type="hidden" name="prodotto_rim" value="<?php echo $record['codice'];?>">
+                    <input type="hidden" name="codnegozio" value="<?php echo htmlspecialchars($codnegozio);?>">
+                    <input type="hidden" name="prodotto_rim" value="<?php echo htmlspecialchars($record['codice']);?>">
                     <button type="submit" name="rimuovi_inventario" class="btn btn-sm btn-danger">Rimuovi</button>
 
                   </form>
@@ -242,23 +242,23 @@ if($mostramodale){
 
             <div class="text-center mb-3">
                 <?php if(!empty($prod[0]['immagine'])){ ?>
-                    <img src="<?php echo $prod[0]['immagine']; ?>" alt="Immagine prodotto" style="max-height:120px;">
+                    <img src="<?php echo htmlspecialchars($prod[0]['immagine'] ?? ''); ?>" alt="Immagine prodotto" style="max-height:120px;">
                 <?php }else{ ?>
                     <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile" style="max-height:120px;">
                 <?php } ?>
             </div>
-            <h5 class="mb-2"><?php echo $prod[0]['nome']; ?></h5>
+            <h5 class="mb-2"><?php echo htmlspecialchars($prod[0]['nome']); ?></h5>
             <div class="mb-3">
                 <label for="quantita">Quantità da rifornire:</label>
                 <input type="number" name="quantita_rif" id="quantita" min="1" value="1" class="form-control" style="width:100px;display:inline-block;" required>
             </div>
 
-            <input type="hidden" name="idprodotto_rif" value="<?php echo $modelem['codprodotto']; ?>">
-            <input type="hidden" name="idnegozio_rif" value="<?php echo $modelem['codnegozio']; ?>">
+            <input type="hidden" name="idprodotto_rif" value="<?php echo htmlspecialchars($modelem['codprodotto']); ?>">
+            <input type="hidden" name="idnegozio_rif" value="<?php echo htmlspecialchars($modelem['codnegozio']); ?>">
             <button type="submit" name="rifornisci_prodotto" class="btn btn-success">Conferma</button>
 
-            <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" style="display:inline;">
-              <input type="hidden" name="codnegozio" value="<?php echo $modelem['codnegozio']; ?>">
+            <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" style="display:inline;">
+              <input type="hidden" name="codnegozio" value="<?php echo htmlspecialchars($modelem['codnegozio']); ?>">
               <button type="submit" class="btn btn-secondary ms-2">Annulla</button>
             </form>
         </form>
@@ -275,17 +275,17 @@ if($modalerimozione){?>
         <form method="POST" action="">
           <input type="hidden" name="codnegozio" value="<?php $modelem['codnegozio']; ?>">
 
-            <h5 class="mb-2">Sei sicuro di voler rimuovere il prodotto con codice <?php echo $modelem['codprodotto'];?>?</h5>
+            <h5 class="mb-2">Sei sicuro di voler rimuovere il prodotto con codice <?php echo htmlspecialchars($modelem['codprodotto']);?>?</h5>
             
-            <input type="hidden" name="idprodotto_rim" value="<?php echo $modelem['codprodotto']; ?>">
-            <input type="hidden" name="idnegozio_rim" value="<?php echo $modelem['codnegozio']; ?>">
+            <input type="hidden" name="idprodotto_rim" value="<?php echo htmlspecialchars($modelem['codprodotto']); ?>">
+            <input type="hidden" name="idnegozio_rim" value="<?php echo htmlspecialchars($modelem['codnegozio']); ?>">
             <div class="mb-3">
                 <label for="quantita">Dovrai poi riaggiungerlo e rifornire il prodotto tramite un fornitore</label>
             </div>
             <button type="submit" name="rimozione_confermata" class="btn btn-success">Conferma</button>
             
-            <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" style="display:inline;">
-              <input type="hidden" name="codnegozio" value="<?php echo $modelem['codnegozio']; ?>">
+            <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" style="display:inline;">
+              <input type="hidden" name="codnegozio" value="<?php echo htmlspecialchars($modelem['codnegozio']); ?>">
               <button type="submit" class="btn btn-secondary ms-2">Annulla</button>
             </form>
         </form>

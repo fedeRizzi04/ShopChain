@@ -16,7 +16,7 @@ echo "<body>";
 ?>
 
 <div class="container mt-5"> 
-        <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+        <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb breadcrumb-personalizzata">
@@ -56,17 +56,17 @@ if(pg_num_rows($res) == 0){ ?>
         <tbody>
             <?php foreach ($tesserati as $row): ?>
                 <tr>
-                    <td><?php echo $row['cf']; ?></td>
-                    <td><?php echo $row['nome']; ?></td>
-                    <td><?php echo $row['cognome']; ?></td>
-                    <td><?php echo $row['viacliente']; ?></td>
-                    <td><?php echo $row['username']; ?></td>
-                    <td><?php echo $row['cittacliente']; ?></td>
-                    <td><?php echo $row['punti']; ?></td>
-                    <td><?php echo $row['data_richiesta']; ?></td>
-                    <td><?php echo $row['vianegozio']; ?></td>
-                    <td><?php echo $row['cittanegozio']; ?></td>
-                    <td><?php echo $row['attivo'] == "t"? 'Sì' : 'No'; ?></td>
+                    <td><?php echo htmlspecialchars($row['cf'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($row['nome']); ?></td>
+                    <td><?php echo htmlspecialchars($row['cognome']); ?></td>
+                    <td><?php echo htmlspecialchars($row['viacliente']); ?></td>
+                    <td><?php echo htmlspecialchars($row['username'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($row['cittacliente']); ?></td>
+                    <td><?php echo htmlspecialchars($row['punti'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($row['data_richiesta']); ?></td>
+                    <td><?php echo htmlspecialchars($row['vianegozio']); ?></td>
+                    <td><?php echo htmlspecialchars($row['cittanegozio']); ?></td>
+                    <td><?php echo htmlspecialchars($row['attivo'] == "t"? 'Sì' : 'No'); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

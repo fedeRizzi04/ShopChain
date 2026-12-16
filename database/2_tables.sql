@@ -1,4 +1,4 @@
-set search_path to progetto_negozi;
+set search_path to progettonegozi;
 
 create table giorno(
     giorno integer primary key,

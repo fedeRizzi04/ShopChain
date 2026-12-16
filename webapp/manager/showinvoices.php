@@ -21,7 +21,7 @@ echo "<body>";
 
 
 <div class="container mt-5"> 
-  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
 <?php
 
@@ -47,13 +47,13 @@ if(isset($_POST, $_POST['mostra_fatture'])){ ?>
 
   if(count($fatture) == 0){ ?>
     <div class="alert alert-warning text-center" role="alert">
-      <p>Non ci sono fatture associate al fornitore in <?php echo $viafornitore . ", " . $cittafornitore;?> </p>
+      <p>Non ci sono fatture associate al fornitore in <?php echo htmlspecialchars($viafornitore . ", " . $cittafornitore);?> </p>
     </div>
   <?php
   }else{ 
     
     ?>
-    <h3 class="stile-header">Fatture associate al fornitore in <?php echo $viafornitore . ", " . $cittafornitore;?></h3>
+    <h3 class="stile-header">Fatture associate al fornitore in <?php echo htmlspecialchars($viafornitore . ", " . $cittafornitore);?></h3>
   <?php
   }
 }
@@ -61,7 +61,7 @@ if(isset($_POST, $_POST['mostra_fatture'])){ ?>
 if(isset($_POST, $_POST['visualizza_fatture_negozio'])){ ?>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
-      <li class="breadcrumb-item"> <a href=<?php echo "/manager/" . $_SESSION['ultima_page_negozio'];?>>Gestisci negozi</a> </li>
+      <li class="breadcrumb-item"> <a href="<?php echo htmlspecialchars("/manager/" . $_SESSION['ultima_page_negozio']);?>">Gestisci negozi</a> </li>
       <li class="breadcrumb-item active" aria-current="page">Fatture negozio</li>
     </ol>
 </nav>
@@ -75,13 +75,13 @@ if(isset($_POST, $_POST['visualizza_fatture_negozio'])){ ?>
     
     if(count($fatture) == 0){ ?>
         <div class="alert alert-warning text-center" role="alert">
-            <p>Non ci sono fatture associate al negozio in <?php echo $vianegozio . ", " . $cittanegozio;?> </p>
+            <p>Non ci sono fatture associate al negozio in <?php echo htmlspecialchars($vianegozio . ", " . $cittanegozio);?> </p>
         </div>
     <?php
     }else{ 
         
         ?>
-        <h3 class="stile-header">Fatture associate al negozio in <?php echo $vianegozio . ", " . $cittanegozio;?></h3>
+        <h3 class="stile-header">Fatture associate al negozio in <?php echo htmlspecialchars($vianegozio . ", " . $cittanegozio);?></h3>
     <?php
 }
 }
@@ -108,18 +108,18 @@ if(!is_null($fatture) && count($fatture) > 0){ ?>
             <?php
             foreach($fatture as $record){ ?>
                 <tr>
-                <td>#<?php echo $record['numero']; ?></td>
-                <td><?php echo $record['nomefornitore']; ?></td>
-                <td><?php echo date('Y-m-d', strtotime($record['dataora'])); ?></td>
-                <td><?php echo date('H:i', strtotime($record['dataora'])); ?></td>
-                <td><?php echo date('Y-m-d', strtotime($record['data_consegna'])); ?></td>
-                <td><?php echo $record['codnegozio']; ?></td>
-                <td><?php echo $record['vianegozio']; ?></td>
-                <td><?php echo $record['cittanegozio']; ?></td>
-                <td><?php echo $record['codprodotto']; ?></td>
-                <td><?php echo $record['nome']; ?></td>
-                <td><?php echo $record['pezzi']; ?></td>
-                <td><?php echo $record['totale']; ?> €</td>
+                <td>#<?php echo htmlspecialchars($record['numero']); ?></td>
+                <td><?php echo htmlspecialchars($record['nomefornitore']); ?></td>
+                <td><?php echo htmlspecialchars(date('Y-m-d', strtotime($record['dataora']))); ?></td>
+                <td><?php echo htmlspecialchars(date('H:i', strtotime($record['dataora']))); ?></td>
+                <td><?php echo htmlspecialchars(date('Y-m-d', strtotime($record['data_consegna']))); ?></td>
+                <td><?php echo htmlspecialchars($record['codnegozio']); ?></td>
+                <td><?php echo htmlspecialchars($record['vianegozio']); ?></td>
+                <td><?php echo htmlspecialchars($record['cittanegozio']); ?></td>
+                <td><?php echo htmlspecialchars($record['codprodotto']); ?></td>
+                <td><?php echo htmlspecialchars($record['nome']); ?></td>
+                <td><?php echo htmlspecialchars($record['pezzi']); ?></td>
+                <td><?php echo htmlspecialchars($record['totale']); ?> €</td>
                 </tr>
             <?php            
             }

@@ -90,7 +90,7 @@ if(isset($_POST, $_POST['modale_crea_account'])){
             </a>
         </div>
 
-        <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+        <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
             <button type="submit" name="filtri_man_cust" class="btn btn-primary">
                 <i class="bi bi-filter"></i>
             </button>
@@ -165,7 +165,7 @@ if(isset($_POST, $_POST['inserisci_utente_dopomod'])){
     }else{
         ?>
         <div class="alert alert-danger text-center mt-3" role="alert">
-            <p><?php echo $res; ?></p>
+            <p><?php echo htmlspecialchars($res); ?></p>
         </div>
         <?php 
     } 
@@ -180,7 +180,7 @@ if(isset($_POST, $_POST['inserisci_utente_dopomod'])){
 $res = cliente_tessera($nomepers, $cognomepers);
 if(pg_num_rows($res) == 0){ ?>
     <div class="alert alert-warning text-center" role="alert">
-      <p>Non sono presenti clienti con i seguenti filtri di ricerca sul nome: "<?php echo $nomepers;?>" e sul cognome: "<?php echo $cognomepers;?>"</p>
+      <p>Non sono presenti clienti con i seguenti filtri di ricerca sul nome: "<?php echo htmlspecialchars($nomepers);?>" e sul cognome: "<?php echo htmlspecialchars($cognomepers);?>"</p>
     </div>
 <?php
 }else{
@@ -204,36 +204,36 @@ if(pg_num_rows($res) == 0){ ?>
             <?php
             foreach($clienti as $record){ ?>
                 <tr>
-                    <td><?php echo $record['cf'];?></td>
-                    <td><?php echo $record['nome'];?></td>
-                    <td><?php echo $record['cognome'];?></td>
+                    <td><?php echo htmlspecialchars($record['cf'] ?? '');?></td>
+                    <td><?php echo htmlspecialchars($record['nome']);?></td>
+                    <td><?php echo htmlspecialchars($record['cognome']);?></td>
 
-                    <td> <?php echo $record['via_civico'];?></td>
+                    <td> <?php echo htmlspecialchars($record['via_civico']);?></td>
 
-                    <td> <?php echo $record['citta'];?></td>
+                    <td> <?php echo htmlspecialchars($record['citta']);?></td>
 
                     <td> 
                         <?php 
                         if(is_null($record['punti'])){?>
                             <form action="/manager/opencard.php" method="POST" >
-                                <input type="hidden" name="idcliente" value="<?php echo $record['id'];?>">
-                                <input type="hidden" name="cfcliente" value="<?php echo $record['cf'];?>">
-                                <input type="hidden" name="nomecliente" value="<?php echo $record['nome'];?>">
-                                <input type="hidden" name="cognomecliente" value="<?php echo $record['cognome'];?>">
+                                <input type="hidden" name="idcliente" value="<?php echo htmlspecialchars($record['id']);?>">
+                                <input type="hidden" name="cfcliente" value="<?php echo htmlspecialchars($record['cf'] ?? '');?>">
+                                <input type="hidden" name="nomecliente" value="<?php echo htmlspecialchars($record['nome']);?>">
+                                <input type="hidden" name="cognomecliente" value="<?php echo htmlspecialchars($record['cognome']);?>">
                                 <button type="submit" name="associa_tessera" class="btn btn-sm btn-info">Associa tessera</button> 
                             </form>
                         <?php
                         }else{ ?>
 
-                            <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" >
+                            <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" >
 
-                                <input type="hidden" name="idcliente" value="<?php echo $record['id'];?>">
-                                <input type="hidden" name="cfcliente" value="<?php echo $record['cf'];?>">
-                                <input type="hidden" name="nome" value="<?php echo $record['nome'];?>">
-                                <input type="hidden" name="cognome" value="<?php echo $record['cognome'];?>">
-                                <input type="hidden" name="puntitessera" value="<?php echo $record['punti'];?>">
-                                <input type="hidden" name="vianegozio" value="<?php echo $record['via_negozio'];?>">
-                                <input type="hidden" name="cittanegozio" value="<?php echo $record['citta_negozio'];?>">
+                                <input type="hidden" name="idcliente" value="<?php echo htmlspecialchars($record['id']);?>">
+                                <input type="hidden" name="cfcliente" value="<?php echo htmlspecialchars($record['cf'] ?? '');?>">
+                                <input type="hidden" name="nome" value="<?php echo htmlspecialchars($record['nome']);?>">
+                                <input type="hidden" name="cognome" value="<?php echo htmlspecialchars($record['cognome']);?>">
+                                <input type="hidden" name="puntitessera" value="<?php echo htmlspecialchars($record['punti'] ?? '');?>">
+                                <input type="hidden" name="vianegozio" value="<?php echo htmlspecialchars($record['via_negozio'] ?? '');?>">
+                                <input type="hidden" name="cittanegozio" value="<?php echo htmlspecialchars($record['citta_negozio'] ?? '');?>">
 
                                 <button type="submit" name="modale_visualizza_tessera" class="btn btn-sm btn-light">Visualizza tessera</button>
                             </form>
@@ -247,13 +247,13 @@ if(pg_num_rows($res) == 0){ ?>
                     <td>
                         <?php 
                         if(is_null($record['username'])){ ?>
-                            <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="POST">
-                                <input type="hidden" name="idcliente" value="<?php echo $record['id'];?>">
+                            <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="POST">
+                                <input type="hidden" name="idcliente" value="<?php echo htmlspecialchars($record['id']);?>">
                                 <button type="submit" name="modale_crea_account" class="btn btn-sm btn-secondary">Crea account</button>
                             </form>
                         <?php
                         }else{ ?>
-                            <?php echo $record['username'];?>
+                            <?php echo htmlspecialchars($record['username'] ?? '');?>
                         <?php
                         }
                         ?>
@@ -262,14 +262,14 @@ if(pg_num_rows($res) == 0){ ?>
                     <td>
                         <?php
                         if($record['disabilitato'] == "t"){?>
-                            <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="POST">
-                                <input type="hidden" name="usercliente" value="<?php echo $record['username'];?>">
+                            <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="POST">
+                                <input type="hidden" name="usercliente" value="<?php echo htmlspecialchars($record['username'] ?? '');?>">
                                 <button type="submit" name="abilita" class="btn btn-sm btn-success">Abilita</button>
                             </form>
                         <?php
                         }else if($record['disabilitato'] == "f" && !is_null($record['username'])){?>
-                            <form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="POST">
-                                <input type="hidden" name="usercliente" value="<?php echo $record['username'];?>">
+                            <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="POST">
+                                <input type="hidden" name="usercliente" value="<?php echo htmlspecialchars($record['username'] ?? '');?>">
                                 <button type="submit" name="disabilita" class="btn btn-sm btn-danger">Disabilita</button>
                             </form>
                         <?php
@@ -279,9 +279,9 @@ if(pg_num_rows($res) == 0){ ?>
                         
                     <td>
                         <form action="/manager/custorder.php" method="POST">
-                            <input type="hidden" name="idcliente" value="<?php echo $record['id'];?>">
-                            <input type="hidden" name="nomecliente" value="<?php echo $record['nome'];?>">
-                            <input type="hidden" name="cognomecliente" value="<?php echo $record['cognome'];?>">
+                            <input type="hidden" name="idcliente" value="<?php echo htmlspecialchars($record['id']);?>">
+                            <input type="hidden" name="nomecliente" value="<?php echo htmlspecialchars($record['nome']);?>">
+                            <input type="hidden" name="cognomecliente" value="<?php echo htmlspecialchars($record['cognome']);?>">
                             <button type="submit" name="mostra_ordini_cliente" class="btn btn-sm btn-primary">Mostra ordini</button>
                         </form>
                     </td>
@@ -302,7 +302,7 @@ if($mostramodale){?>
 
 <div class="overlay-modale">
     <div class="contenuto-modale" >
-        <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" class="form-personalizzata">
+        <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="form-personalizzata">
             <div class="text-center mb-3">
             
                 <img src="../images/tessera.png" alt="Immagine non disponibile" style="max-height:120px;">
@@ -311,14 +311,14 @@ if($mostramodale){?>
             <h5 class="scheda-titolo">Informazioni sulla tessera del cliente:</h5>
 
             <div class="scheda-dettagli">
-                <p><strong>Nome:</strong> <?php echo $modelem['nome']; ?></p>
-                <p><strong>Cognome:</strong> <?php echo $modelem['cognome']; ?></p>
-                <p><strong>Codice Fiscale:</strong> <?php echo $modelem['cfcliente']; ?></p>
-                <p><strong>Negozio associato:</strong> <?php echo $modelem['vianegozio'] . ", " . $modelem['cittanegozio']; ?></p>
+                <p><strong>Nome:</strong> <?php echo htmlspecialchars($modelem['nome']); ?></p>
+                <p><strong>Cognome:</strong> <?php echo htmlspecialchars($modelem['cognome']); ?></p>
+                <p><strong>Codice Fiscale:</strong> <?php echo htmlspecialchars($modelem['cfcliente']); ?></p>
+                <p><strong>Negozio associato:</strong> <?php echo htmlspecialchars($modelem['vianegozio'] . ", " . $modelem['cittanegozio']); ?></p>
             </div>
 
             <div class="scheda-prezzo">
-                <p><strong>Punti accumulati:</strong> <?php echo $modelem['puntitessera']; ?></p>
+                <p><strong>Punti accumulati:</strong> <?php echo htmlspecialchars($modelem['puntitessera']); ?></p>
             </div>
             <div class="text-center">
                 <button type="submit" name="chiudi_modale" class="btn btn-secondary">Chiudi</button>
@@ -333,9 +333,9 @@ if($modalecreaaccount){ ?>
 
 <div class="overlay-modale">
     <div class="contenuto-modale" >
-        <form method="POST" action="<?php echo $_SERVER['PHP_SELF']; ?>" class="form-personalizzata">
+        <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="form-personalizzata">
             <h5 class="text-center mb-3">Crea account per il cliente</h5>
-            <input type="hidden" name="idcliente" value="<?php echo $idcliente; ?>">
+            <input type="hidden" name="idcliente" value="<?php echo htmlspecialchars($idcliente); ?>">
             <div class="mb-3">
                 <label for="username" class="form-label">Username</label>
                 <input type="text" class="form-control"  name="username_ins" maxlength="32"  required>
@@ -347,7 +347,7 @@ if($modalecreaaccount){ ?>
             <div class="mb-3">
 
             <button type="submit" name="inserisci_utente_dopomod" class="btn btn-success">Conferma</button>
-            <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary ms-2">Annulla</a>
+            <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="btn btn-secondary ms-2">Annulla</a>
         </form>
     </div>
 </div>

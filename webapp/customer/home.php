@@ -41,7 +41,7 @@ if(isset($_POST, $_POST['filtri'])){
 <div class="container mt-4 contenitore-form-ricerca"> 
 
     <div class="d-flex justify-content-end mb-2">
-        <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+        <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
             <button type="submit" name="filtri" class="btn btn-primary">
                 <i class="bi bi-filter"></i>
             </button>
@@ -99,7 +99,7 @@ if(isset($_POST['aggiungi_carrello'])){
 if(!empty($success_msg)){?>
 <div class="container mt-5">
         <div class="alert alert-success text-center" role="alert">
-            <p><?php echo $success_msg;?> </p>
+            <p><?php echo htmlspecialchars($success_msg);?> </p>
         </div>
     </div>
 <?php
@@ -108,7 +108,7 @@ if(!empty($success_msg)){?>
 if(!empty($error_msg)){?>
 <div class="container mt-5">
         <div class="alert alert-danger text-center" role="alert">
-            <p><?php echo $error_msg;?> </p>
+            <p><?php echo htmlspecialchars($error_msg);?> </p>
         </div>
     </div>
 <?php
@@ -132,32 +132,32 @@ if($result && pg_num_rows($result) > 0){
                 
                 <div class="scheda-immagine-wrapper">
                     <?php if(!is_null($row['immagine'])){ ?>
-                        <img src="<?php echo $row['immagine']; ?>" alt="Immagine <?php echo $row['nome_prod']; ?>">
+                        <img src="<?php echo htmlspecialchars($row['immagine'] ?? ''); ?>" alt="Immagine <?php echo htmlspecialchars($row['nome_prod']); ?>">
                     <?php } else { ?>
                         <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile">
                     <?php } ?>
                 </div>
 
                 <div class="card-body p-3 d-flex flex-column">
-                    <h5 class="scheda-titolo"><?php echo $row['nome_prod']; ?></h5>
-                    <p class="scheda-descrizione"><?php echo $row['descrizione']; ?></p>
+                    <h5 class="scheda-titolo"><?php echo htmlspecialchars($row['nome_prod']); ?></h5>
+                    <p class="scheda-descrizione"><?php echo htmlspecialchars($row['descrizione']); ?></p>
                     
                     <div class="scheda-dettagli">
-                        <small><strong>Negozio in:</strong> <?php echo $row['via']; ?>, <?php echo $row['citta']; ?></small>
-                        <small><strong>Disponibilità:</strong> <?php echo $row['pezzi']; ?> pz.</small>
+                        <small><strong>Negozio in:</strong> <?php echo htmlspecialchars($row['via']); ?>, <?php echo htmlspecialchars($row['citta']); ?></small>
+                        <small><strong>Disponibilità:</strong> <?php echo htmlspecialchars($row['pezzi']); ?> pz.</small>
                     </div>
 
                     <div class="scheda-prezzo">
-                        <?php echo number_format($row['prezzo'], 2, ',', '.'); ?> €
+                        <?php echo htmlspecialchars(number_format($row['prezzo'], 2, ',', '.')); ?> €
                     </div>
                 
                     <div class="scheda-pulsante-wrapper">
                         <form method="POST" action="<?php $_SERVER['PHP_SELF'];?>">
-                            <input type="hidden" name="idprod" value="<?php echo $row['prodotto']; ?>">
-                            <input type="hidden" name="idnegozio" value="<?php echo $row['negozio']; ?>">
-                            <input type="hidden" name="immagine" value="<?php echo $row['immagine']; ?>">
-                            <input type="hidden" name="nomeprod" value="<?php echo $row['nome_prod']; ?>">
-                            <input type="hidden" name="pezzi" value="<?php echo $row['pezzi']; ?>">
+                            <input type="hidden" name="idprod" value="<?php echo htmlspecialchars($row['prodotto']); ?>">
+                            <input type="hidden" name="idnegozio" value="<?php echo htmlspecialchars($row['negozio']); ?>">
+                            <input type="hidden" name="immagine" value="<?php echo htmlspecialchars($row['immagine'] ?? ''); ?>">
+                            <input type="hidden" name="nomeprod" value="<?php echo htmlspecialchars($row['nome_prod']); ?>">
+                            <input type="hidden" name="pezzi" value="<?php echo htmlspecialchars($row['pezzi']); ?>">
                             <button type="submit" name="mostramodale" class="btn"><i class="bi bi-cart-plus-fill"></i> Aggiungi al carrello</button>
                         </form>
                     </div>
@@ -187,21 +187,21 @@ if($mostramodale){ ?>
         <form method="POST" action="" class="form-personalizzata">
             <div class="text-center mb-3">
                 <?php if(!empty($modelem['immagine'])){ ?>
-                    <img src="<?php echo $modelem['immagine']; ?>" alt="Immagine prodotto" style="max-height:120px;">
+                    <img src="<?php echo htmlspecialchars($modelem['immagine'] ?? ''); ?>" alt="Immagine prodotto" style="max-height:120px;">
                 <?php }else{ ?>
                     <img src="../images/placeholder_prodnondisp.png" alt="Immagine non disponibile" style="max-height:120px;">
                 <?php } ?>
             </div>
-            <h5 class="mb-2"><?php echo $modelem['nome_prod']; ?></h5>
+            <h5 class="mb-2"><?php echo htmlspecialchars($modelem['nome_prod']); ?></h5>
             <div class="mb-3">
                 <label for="quantita">Quantità:</label>
-                <input type="number" name="quantita" id="quantita" min="1" max="<?php echo $modelem['pezzi']; ?>" value="1" class="form-control" style="width:100px;display:inline-block;" required>
-                <strong class="ms-2">Disponibilità: <?php echo $modelem['pezzi']; ?></strong>
+                <input type="number" name="quantita" id="quantita" min="1" max="<?php echo htmlspecialchars($modelem['pezzi']); ?>" value="1" class="form-control" style="width:100px;display:inline-block;" required>
+                <strong class="ms-2">Disponibilità: <?php echo htmlspecialchars($modelem['pezzi']); ?></strong>
             </div>
-            <input type="hidden" name="idprod" value="<?php echo $modelem['idprod']; ?>">
-            <input type="hidden" name="idnegozio" value="<?php echo $modelem['idnegozio']; ?>">
+            <input type="hidden" name="idprod" value="<?php echo htmlspecialchars($modelem['idprod']); ?>">
+            <input type="hidden" name="idnegozio" value="<?php echo htmlspecialchars($modelem['idnegozio']); ?>">
             <button type="submit" name="aggiungi_carrello" class="btn btn-success">Conferma</button>
-            <a href="<?php echo $_SERVER['PHP_SELF']; ?>" class="btn btn-secondary ms-2">Annulla</a>
+            <a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" class="btn btn-secondary ms-2">Annulla</a>
         </form>
     </div>
 </div>

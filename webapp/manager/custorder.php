@@ -16,7 +16,7 @@ echo "<body>";
 
 <div class="container mt-3">
 
-    <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+    <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb breadcrumb-personalizzata">
@@ -27,7 +27,7 @@ echo "<body>";
 <?php
 if(isset($_POST, $_POST['ordine_id'])){ ?>
 
-            <li class="breadcrumb-item"><a href="<?php echo $_SERVER['PHP_SELF'];?>">Ordini cliente</a></li>
+            <li class="breadcrumb-item"><a href="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>">Ordini cliente</a></li>
             <li class="breadcrumb-item active" aria-current="page">Dettagli ordine</li>
         </ol>
     </nav>
@@ -64,15 +64,15 @@ if(isset($_POST, $_POST['ordine_id'])){ ?>
                     foreach($det_prod as $record){ 
                         $tot += $record['pezzi'] * $record['prezzo_unitario']; ?>
                         <tr>
-                            <td><?php echo $record['nome']; ?></td>
-                            <td><?php echo $record['via_civico'] . ", " . $record['citta']; ?></td>
-                            <td><?php echo $record['prezzo_unitario']; ?> €</td>
-                            <td><?php echo $record['pezzi']; ?></td>
+                            <td><?php echo htmlspecialchars($record['nome']); ?></td>
+                            <td><?php echo htmlspecialchars($record['via_civico'] . ", " . $record['citta']); ?></td>
+                            <td><?php echo htmlspecialchars($record['prezzo_unitario']); ?> €</td>
+                            <td><?php echo htmlspecialchars($record['pezzi']); ?></td>
                         </tr>
                     <?php } ?>
                     <tr class="table-secondary">
                         <td colspan="3" class="text-end">Totale:</td>
-                        <td><?php echo number_format($tot, 2, ',', '.'); ?> €</td>
+                        <td><?php echo htmlspecialchars(number_format($tot, 2, ',', '.')); ?> €</td>
                     </tr>
 
                 </tbody>
@@ -81,13 +81,13 @@ if(isset($_POST, $_POST['ordine_id'])){ ?>
             <div class="alert alert-info text-center" role="alert">
                 <?php
                 if($det_cliente[0]['sconto'] > 0){ ?>
-                    <p>Sconto applicato: <?php echo $det_cliente[0]['sconto']; ?>%</p>
-                    <p>Totale scontato: <?php echo $det_cliente[0]['totale_scontato']?> €</p>
+                    <p>Sconto applicato: <?php echo htmlspecialchars($det_cliente[0]['sconto']); ?>%</p>
+                    <p>Totale scontato: <?php echo htmlspecialchars($det_cliente[0]['totale_scontato'])?> €</p>
                 <?php }else{ ?>
                     <p>Nessuno sconto applicato</p>
                 <?php } ?>
-                <p>Consegna in: <?php echo $det_cliente[0]['via_civico'] . ", " . $det_cliente[0]['citta']; ?></p>
-                <p>Intestatario: <?php echo $det_cliente[0]['nome'] . " " . $det_cliente[0]['cognome']; ?></p>
+                <p>Consegna in: <?php echo htmlspecialchars($det_cliente[0]['via_civico'] . ", " . $det_cliente[0]['citta']); ?></p>
+                <p>Intestatario: <?php echo htmlspecialchars($det_cliente[0]['nome'] . " " . $det_cliente[0]['cognome']); ?></p>
             </div>
         </div>
     <?php    
@@ -125,11 +125,11 @@ if(isset($_POST, $_POST['ordine_id'])){ ?>
 
     if(count($ordini) == 0){ ?>
         <div class="alert alert-warning text-center" role="alert">
-                <p>Il cliente <?php echo $nomecliente . " " . $cognomecliente; ?> non ha effettuato ordini</p>
+                <p>Il cliente <?php echo htmlspecialchars($nomecliente . " " . $cognomecliente); ?> non ha effettuato ordini</p>
         </div>
     <?php
     }else{ ?>
-        <h5 class="stile-header container text-center">Ordini di <?php echo $nomecliente . " " . $cognomecliente; ?></h5>
+        <h5 class="stile-header container text-center">Ordini di <?php echo htmlspecialchars($nomecliente . " " . $cognomecliente); ?></h5>
 
         <table class="table table-bordered table-striped text-center">
             <thead class="table-dark">
@@ -146,13 +146,13 @@ if(isset($_POST, $_POST['ordine_id'])){ ?>
                     <tr>
 
                         <td>
-                            <form method="POST" action="<?php echo $_SERVER['PHP_SELF'];?>">
-                                <input type="hidden" name="ordine_id" value="<?php echo $record['codice'];?>">
-                                <button type="submit" class="btn btn-link p-0"><?php echo "#" . $record['codice']; ?></button>
+                            <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>">
+                                <input type="hidden" name="ordine_id" value="<?php echo htmlspecialchars($record['codice']);?>">
+                                <button type="submit" class="btn btn-link p-0"><?php echo htmlspecialchars("#" . $record['codice']); ?></button>
                             </form>
                         </td>
-                        <td><?php echo $record['data_ordine']; ?></td>
-                        <td><?php echo $record['data_consegna']; ?></td>
+                        <td><?php echo htmlspecialchars($record['data_ordine']); ?></td>
+                        <td><?php echo htmlspecialchars($record['data_consegna']); ?></td>
                     </tr>
                     
         <?php } ?>

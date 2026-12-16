@@ -14,7 +14,7 @@ include_once("../components/navbar_customer.php");
 
 echo "<body>"; 
 
-if(isset($_POST, $_POST['ordine_id'])){
+if(isset($_POST['ordine_id']) && in_array($_POST['ordine_id'], array_column(fetch_query(visualizza_ordini($_SESSION['cid'])), 'codice'), true)){
 
 
     $arr = dettagli_ordine($_POST['ordine_id']); 
@@ -46,15 +46,15 @@ if(isset($_POST, $_POST['ordine_id'])){
                     foreach($det_prod as $record){ 
                         $tot += $record['pezzi'] * $record['prezzo_unitario']; ?>
                         <tr>
-                            <td><?php echo $record['nome']; ?></td>
-                            <td><?php echo $record['via_civico'] . ", " . $record['citta']; ?></td>
-                            <td><?php echo $record['prezzo_unitario']; ?> €</td>
-                            <td><?php echo $record['pezzi']; ?></td>
+                            <td><?php echo htmlspecialchars($record['nome']); ?></td>
+                            <td><?php echo htmlspecialchars($record['via_civico'] . ", " . $record['citta']); ?></td>
+                            <td><?php echo htmlspecialchars($record['prezzo_unitario']); ?> €</td>
+                            <td><?php echo htmlspecialchars($record['pezzi']); ?></td>
                         </tr>
                     <?php } ?>
                     <tr class="table-secondary">
                         <td colspan="3" class="text-end">Totale:</td>
-                        <td><?php echo number_format($tot, 2, ',', '.'); ?> €</td>
+                        <td><?php echo htmlspecialchars(number_format($tot, 2, ',', '.')); ?> €</td>
                     </tr>
 
                 </tbody>
@@ -63,16 +63,16 @@ if(isset($_POST, $_POST['ordine_id'])){
             <div class="alert alert-info text-center" role="alert">
                 <?php
                 if($det_cliente[0]['sconto'] > 0){ ?>
-                    <p>Sconto applicato: <?php echo $det_cliente[0]['sconto']; ?>%</p>
-                    <p>Totale scontato: <?php echo $det_cliente[0]['totale_scontato']?> €</p>
+                    <p>Sconto applicato: <?php echo htmlspecialchars($det_cliente[0]['sconto']); ?>%</p>
+                    <p>Totale scontato: <?php echo htmlspecialchars($det_cliente[0]['totale_scontato'])?> €</p>
                 <?php }else{ ?>
                     <p>Nessuno sconto applicato</p>
                 <?php } ?>
-                <p>Consegna in: <?php echo $det_cliente[0]['via_civico'] . ", " . $det_cliente[0]['citta']; ?></p>
-                <p>Intestatario: <?php echo $det_cliente[0]['nome'] . " " . $det_cliente[0]['cognome']; ?></p>
+                <p>Consegna in: <?php echo htmlspecialchars($det_cliente[0]['via_civico'] . ", " . $det_cliente[0]['citta']); ?></p>
+                <p>Intestatario: <?php echo htmlspecialchars($det_cliente[0]['nome'] . " " . $det_cliente[0]['cognome']); ?></p>
             </div>
                 
-            <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST">
+            <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST">
                 <button type="submit" class="btn btn-link p-0 "><i class="bi bi-arrow-left freccia-indietro"></i></button>
             </form>
 
@@ -117,13 +117,13 @@ if(isset($_POST, $_POST['ordine_id'])){
                     <tr>
 
                         <td>
-                            <form method="POST" action="<?php echo $_SERVER['PHP_SELF'];?>">
-                                <input type="hidden" name="ordine_id" value="<?php echo $record['codice'];?>">
-                                <button type="submit" class="btn btn-link p-0"><?php echo "#" . $record['codice']; ?></button>
+                            <form method="POST" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>">
+                                <input type="hidden" name="ordine_id" value="<?php echo htmlspecialchars($record['codice']);?>">
+                                <button type="submit" class="btn btn-link p-0"><?php echo htmlspecialchars("#" . $record['codice']); ?></button>
                             </form>
                         </td>
-                        <td><?php echo $record['data_ordine']; ?></td>
-                        <td><?php echo $record['data_consegna']; ?></td>
+                        <td><?php echo htmlspecialchars($record['data_ordine']); ?></td>
+                        <td><?php echo htmlspecialchars($record['data_consegna']); ?></td>
                     </tr>
                     
         <?php } ?>

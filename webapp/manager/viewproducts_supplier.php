@@ -18,7 +18,7 @@ echo "<body>";
 ?>
 
 <div class="container mt-5"> 
-  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
@@ -43,13 +43,13 @@ if(isset($_POST, $_POST['mostraprodotti_fornitore'])){
 
   if(count($prodotti) == 0){ ?>
     <div class="alert alert-warning text-center" role="alert">
-      <p>Il fornitore in <?php echo $viafornitore . ", " . $cittafornitore;?> non ha alcun prodotto nel magazzino</p>
+      <p>Il fornitore in <?php echo htmlspecialchars($viafornitore . ", " . $cittafornitore);?> non ha alcun prodotto nel magazzino</p>
     </div>
   <?php
   }else{ 
     
     ?>
-    <h3 class="stile-header">Magazzino del fornitore in <?php echo $viafornitore . ", " . $cittafornitore;?></h3>
+    <h3 class="stile-header">Magazzino del fornitore in <?php echo htmlspecialchars($viafornitore . ", " . $cittafornitore);?></h3>
     <table class="table table-bordered table-striped">
         <thead class="table-dark">
             <tr>
@@ -63,10 +63,10 @@ if(isset($_POST, $_POST['mostraprodotti_fornitore'])){
           <?php
           foreach($prodotti as $record){ ?>
             <tr>
-              <td><?php echo $record['codice'];?></td>
-              <td><?php echo $record['nome'];?></td>
-              <td><?php echo $record['prezzo'];?></td>
-              <td><?php echo $record['pezzi'];?></td>
+              <td><?php echo htmlspecialchars($record['codice']);?></td>
+              <td><?php echo htmlspecialchars($record['nome']);?></td>
+              <td><?php echo htmlspecialchars($record['prezzo']);?></td>
+              <td><?php echo htmlspecialchars($record['pezzi']);?></td>
             </tr>
           <?php            
           }

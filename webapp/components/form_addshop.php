@@ -1,4 +1,4 @@
-<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
+<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" class="form-personalizzata">
 
     <label for="codice">Codice:</label>
     <input type="text" id="codice" name="codice" maxlength="6" pattern="^N[0-9]{4}[A-Z]$" placeholder="es: N1234A" required>

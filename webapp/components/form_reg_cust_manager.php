@@ -1,4 +1,4 @@
-<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" 
+<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" 
       class="container form-personalizzata">
 
     <label for="cf" class="col-sm-4 col-form-label">Codice fiscale*</label> <br>

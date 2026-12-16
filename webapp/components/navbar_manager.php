@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 ?>
 
 <div class="container mt-5">
-    <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+    <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
     <nav class="navbar navbar-expand-lg bg-body-tertiary navbar-personalizzata">
         <div class="container-fluid">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">

@@ -17,7 +17,7 @@ echo "<body>";
 ?>
 
 <div class="container mt-5"> 
-  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+  <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
   <nav aria-label="breadcrumb">
     <ol class="breadcrumb breadcrumb-personalizzata">
@@ -44,7 +44,7 @@ if(isset($_POST, $_POST['inserisci_tessera'])){
     }else{
         ?>
         <div class="alert alert-danger text-center" role="alert">
-            <p>Errore nell'associazione della tessera: <?php echo $res; ?></p>
+            <p>Errore nell'associazione della tessera: <?php echo htmlspecialchars($res); ?></p>
         </div>
         <?php
     }    
@@ -57,8 +57,8 @@ if(isset($_POST, $_POST['associa_tessera'])){
     $cognomecliente = $_POST['cognomecliente'];
     ?>
     
-    <h5 class="stile-header">Inserisci i dati per la tessera del cliente <?php echo $nomecliente . $cognomecliente ?></h5>
-    <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="POST" class="form-personalizzata">
+    <h5 class="stile-header">Inserisci i dati per la tessera del cliente <?php echo htmlspecialchars($nomecliente . $cognomecliente) ?></h5>
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="POST" class="form-personalizzata">
 
     <div class="row mb-3">
         <label for="datarichiesta" class="col-sm-4 col-form-label form-label">Inserisci la data della richiesta della tessera</label>
@@ -79,7 +79,7 @@ if(isset($_POST, $_POST['associa_tessera'])){
     <div class="text-center">
         <button type="submit" name="inserisci_tessera" class="btn btn-primary">Conferma</button>
     </div>
-    <input type="hidden" name="idcliente" value="<?php echo $idcliente; ?>">
+    <input type="hidden" name="idcliente" value="<?php echo htmlspecialchars($idcliente); ?>">
     </form>
 
 <?php

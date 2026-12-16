@@ -16,11 +16,11 @@ echo "<body>";
 ?>
 
 <div class="container mt-5"> 
-        <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo $_SESSION['user']?></h1>
+        <h1 class="text-center banner-benvenuto"> Benvenuto <?php echo htmlspecialchars($_SESSION['user'])?></h1>
 
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb breadcrumb-personalizzata">
-                <li class="breadcrumb-item"> <a href=<?php echo "/manager/" . $_SESSION['ultima_page_negozio'];?>>Gestisci negozi</a> </li>
+                <li class="breadcrumb-item"> <a href="<?php echo htmlspecialchars("/manager/" . $_SESSION['ultima_page_negozio']);?>">Gestisci negozi</a> </li>
                 <li class="breadcrumb-item active" aria-current="page">Visualizza tesserati</li>
             </ol>
     </nav>
@@ -35,12 +35,12 @@ if(isset($_POST, $_POST['mostratesserati'])){
     if(pg_num_rows($res) == 0){ ?>
         
         <div class="alert alert-warning text-center" role="alert">
-            <p>Nessun cliente ha una tessera associata al negozio in <?php echo $vianegozio . ", " . $cittanegozio;?></p>
+            <p>Nessun cliente ha una tessera associata al negozio in <?php echo htmlspecialchars($vianegozio . ", " . $cittanegozio);?></p>
         </div>
 
     <?php
     }else{
-        echo '<h5 class="stile-header">Tesserati del negozio ' . $codnegozio . ' in ' . $vianegozio . ', ' . $cittanegozio . '</h5>';
+        echo '<h5 class="stile-header">Tesserati del negozio ' . htmlspecialchars($codnegozio) . ' in ' . htmlspecialchars($vianegozio) . ', ' . htmlspecialchars($cittanegozio) . '</h5>';
         $tesserati = fetch_query($res);?> 
 
         <table class="table table-bordered table-striped">
@@ -58,15 +58,15 @@ if(isset($_POST, $_POST['mostratesserati'])){
                 <?php
                 foreach($tesserati as $record){ ?>
                     <tr>
-                        <td><?php echo $record['cf']; ?></td>
-                        <td><?php echo $record['nome']; ?></td>
-                        <td><?php echo $record['cognome']; ?></td>
-                        <td><?php echo $record['via_civico']; ?></td>
-                        <td><?php echo $record['citta']; ?></td>
+                        <td><?php echo htmlspecialchars($record['cf'] ?? ''); ?></td>
+                        <td><?php echo htmlspecialchars($record['nome']); ?></td>
+                        <td><?php echo htmlspecialchars($record['cognome']); ?></td>
+                        <td><?php echo htmlspecialchars($record['via_civico']); ?></td>
+                        <td><?php echo htmlspecialchars($record['citta']); ?></td>
                         <td>
                         <?php
                          $stampa = !is_null($record['username']) ? $record['username'] : ""; 
-                         echo $stampa;
+                         echo htmlspecialchars($stampa);
                          ?>  
                         </td>
                     </tr>
